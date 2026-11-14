@@ -75,39 +75,45 @@
         <li class="collapsed">
             <div class="report">Report text</div>
             <div class="result">Result</div>
-            <code class="exception">Exception</code>
-            <aside aria-label="Further detail about the current reportable item">
-                <div class="reportableInfo">
-                    <div>
-                        <table>
-                            <colgroup>
-                                <col class="property">
-                                <col class="value">
-                            </colgroup>
-                            <tbody>
-                                <tr>
-                                    <th>Kind</th>
-                                    <td class="kind">ActorCreatedReport</td>
-                                </tr>
-                                <tr>
-                                    <th>Phase</th>
-                                    <td class="phase">Given</td>
-                                </tr>
-                                <tr>
-                                    <th>.NET type</th>
-                                    <td class="dotnetType">Not applicable</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="assets" title="Assets produced from this performable"><ul></ul></div>
+            <div class="error"><em>Error message</em> <i>exception &amp; call stack available in reportable details</i></div>
+            <aside aria-label="Reportable details">
+                <section class="properties">
+                    <h5>Properties</h5>
+                    <table>
+                        <colgroup>
+                            <col class="property">
+                            <col class="value">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th>Kind</th>
+                                <td class="kind">ActorCreatedReport</td>
+                            </tr>
+                            <tr>
+                                <th>Phase</th>
+                                <td class="phase">Given</td>
+                            </tr>
+                            <tr>
+                                <th>.NET type</th>
+                                <td class="dotnetType">Not applicable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="assets">
+                    <h5>Assets</h5>
+                    <ul></ul>
+                </section>
+                <section class="exception">
+                    <h5>Exception</h5>
+                    <code></code>
+                </section>
             </aside>
             <ol class="reportableList collapsible"></ol>
         </li>
     </template>
     <template id="assetTemplate">
-        <li><a href="Asset path" class="image" title="Download/view this asset">Asset summary</a></li>
+        <li class="image"><a href="Asset path" title="Download/view this asset">Asset summary</a></li>
     </template>
     <script type="module" src="./index.ts"></script>
 </body>

@@ -1,10 +1,10 @@
 import "./css/index";
-import { getReportLoader } from "./js/ReportLoader";
-import { activatePage } from "./js/activatePage";
-import { updateReportTime } from "./js/updateReportTime";
-import { getScenarioAggregator } from "./js/ScenarioAggregator";
-import { getReportWriter } from "./js/ReportWriter";
-import { getLitebox } from "./js/Litebox";
+import { getReportLoader } from "./ts/ReportLoader";
+import { activatePage } from "./ts/activatePage";
+import { updateReportTime } from "./ts/updateReportTime";
+import { getScenarioAggregator } from "./ts/ScenarioAggregator";
+import { getReportWriter } from "./ts/ReportWriter";
+import { getLitebox } from "./ts/Litebox";
 
 document.onreadystatechange = () => {
     if (document.readyState !== "complete") return;
