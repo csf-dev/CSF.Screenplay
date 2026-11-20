@@ -36,7 +36,7 @@ export const getImageProvider : () => ShowsImages = () => {
     return new ImageProvider();
 }
 
-const getBlobUrl = (asset : PerformableAsset) {
+const getBlobUrl = (asset : PerformableAsset) => {
     const dataBytes = Buffer.from(asset.Data, 'base64');
     const blob = new Blob([dataBytes], { type: asset.ContentType });
     return URL.createObjectURL(blob);

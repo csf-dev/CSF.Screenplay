@@ -1,14 +1,14 @@
-import { ImageInfo, imageProvider } from "../../ts/Assets";
+import { ImageInfo, ShowsImages } from "../../ts/Assets";
 import { Litebox } from "./Litebox";
 
-export const LiteboxContainer = () => {
-    if(!imageProvider.isActive) return null;
+export const LiteboxContainer = (props : ShowsImages) => {
+    if(!props.isActive) return null;
 
     const lbProps = {
-        active: imageProvider.isActive,
-        image: imageProvider.image!,
-        downloadClicked: () => download(imageProvider.image!),
-        closeClicked: () => imageProvider.onClose()
+        active: props.isActive,
+        image: props.image!,
+        downloadClicked: () => download(props.image!),
+        closeClicked: () => props.onClose()
     };
     return Litebox(lbProps);
 }

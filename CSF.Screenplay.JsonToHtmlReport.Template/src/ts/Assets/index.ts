@@ -1,3 +1,3 @@
-export { imageProvider } from './imageProviderSingleton';
-export { ShowsImages } from './ShowsImages';
-export { ImageInfo } from './ImageInfo';
+export type { ShowsImages } from './ShowsImages';
+export type { ImageInfo } from './ImageInfo';
+export { getImageProvider } from './ImageProvider';

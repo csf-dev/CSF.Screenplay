@@ -1,8 +1,8 @@
-@use 'scss/pageMask';
-@use 'scss/_variables';
+@use '../../scss/pageMask';
+@use '../../scss/variables' as vars;
 
 .mask {
-    @include pageMask;
+    @include pageMask.pageMask;
 }
 
 .litebox {
@@ -42,10 +42,10 @@
             display: none;
         }
         .download {
-            background-image: url($fa-svg-path + 'download.svg');
+            background-image: url(vars.$fa-svg-path + 'download.svg');
         }
         .close {
-            background-image: url($fa-svg-path + 'circle-xmark.svg');
+            background-image: url(vars.$fa-svg-path + 'circle-xmark.svg');
         }
     }
 

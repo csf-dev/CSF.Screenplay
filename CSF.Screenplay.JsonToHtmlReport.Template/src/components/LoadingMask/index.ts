@@ -1,2 +1,2 @@
 export { LoadingMask } from './LoadingMask';
-export { LoadingMaskProps } from './LoadingMaskProps';
+export type { LoadingMaskProps } from './LoadingMaskProps';
