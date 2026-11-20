@@ -1,0 +1,11 @@
+@mixin pageMask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF88;
+    backdrop-filter: blur(3px);
+    z-index: 100;
+    display: none;
+}

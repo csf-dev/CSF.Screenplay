@@ -1,7 +1,7 @@
 import { DisplaysImage } from "../Litebox";
 import { PerformableAsset } from "../Models";
 import { querySelectorNotNull } from "../Utils";
-import { imageTypes } from "./ImageTypes";
+import { imageTypes } from "../Assets/imageTypes";
 
 export class AssetBehaviour {
     readonly #linkElement : HTMLAnchorElement;

@@ -1,2 +1,2 @@
 export { AssetBehaviour } from "./AssetBehaviour";
-export { imageTypes } from "./ImageTypes";
+export { imageTypes } from "../Assets/imageTypes";
