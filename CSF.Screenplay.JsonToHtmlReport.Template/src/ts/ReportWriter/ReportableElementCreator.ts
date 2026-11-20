@@ -21,8 +21,9 @@ export class ReportableElementCreator {
             querySelectorNotNull('.report', reportableElement).classList.add('hasPhase');
             querySelectorNotNull('.report', reportableElement).classList.add(`phase_${reportable.Phase}`);
         }
-        setContentOrRemove(reportableElement, reportable, '.exception', r => !!r.Exception && !r.ExceptionIsBubbling, r => r.Exception);
+
         this.#setupResult(reportableElement, reportable);
+        this.#setupError(reportableElement, reportable);
         this.#setupPerformableType(reportableElement, reportable);
         this.#setupAssets(reportableElement, reportable, litebox);
         this.#setupContainedReportables(reportableElement, reportable, litebox);
@@ -31,9 +32,11 @@ export class ReportableElementCreator {
     }
 
     #setupReportableKind(reportableElement : HTMLElement, reportable : ReportableModel) : reportable is PerformableReport {
-        const infoElement = querySelectorNotNull('.reportableInfo', reportableElement);
+        const infoElement = querySelectorNotNull<HTMLButtonElement>('.toggleDetails', reportableElement);
+        const humanReadableKind = this.#getHumanReadableKind(reportable.Kind);
         infoElement.classList.add(reportable.Kind);
-        querySelectorNotNull('.kind', reportableElement).textContent = this.#getHumanReadableKind(reportable.Kind);
+        querySelectorNotNull('.kind', reportableElement).textContent = humanReadableKind;
+        infoElement.title = `Click/tap for more details about this '${humanReadableKind}' report`;
         return reportable.Kind == 'PerformableReport';
     }
 
@@ -58,6 +61,11 @@ export class ReportableElementCreator {
         const resultElement = querySelectorNotNull('.result', reportableElement);
         if (reportable.HasResult) resultElement.textContent = reportable.Result ?? '<null>';
         else resultElement.remove();
+    }
+
+    #setupError(reportableElement : HTMLElement, reportable : PerformableReport) {
+        if(!reportable.Exception || reportable.ExceptionIsBubbling)
+            querySelectorNotNull('.error', reportableElement).remove();
     }
 
     #setupPerformableType(reportableElement : HTMLElement, reportable : PerformableReport) {
@@ -96,7 +104,7 @@ export class ReportableElementCreator {
     }
 
     #removeNonPerformableElements(reportableElement : HTMLElement) {
-        querySelectorNotNull('.exception', reportableElement).remove();
+        querySelectorNotNull('.error', reportableElement).remove();
         querySelectorNotNull('.result', reportableElement).remove();
         const performableTypeElement = querySelectorNotNull('.dotnetType', reportableElement);
         performableTypeElement.textContent = 'Not applicable';

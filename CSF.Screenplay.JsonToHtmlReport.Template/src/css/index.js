@@ -7,3 +7,5 @@ import "./header.css";
 import "./features.css";
 import "./litebox.css";
 import "./viewMode.css";
+import "./reportable.css";
+import "./reportableDetails.css";

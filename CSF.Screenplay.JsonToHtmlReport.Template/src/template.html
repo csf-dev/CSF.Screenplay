@@ -72,11 +72,12 @@
         </li>
     </template>
     <template id="reportableTemplate">
-        <li class="collapsed">
+        <li class="collapsed reportable">
             <div class="report">Report text</div>
             <div class="result">Result</div>
-            <div class="error"><em>Error message</em> <i>exception &amp; call stack available in reportable details</i></div>
-            <aside aria-label="Reportable details">
+            <div class="error">This step failed<i>; the exception and stack trace are available in the details view.</i></div>
+            <button class="toggleDetails"><i>Details</i></button>
+            <aside aria-label="Reportable details" class="reportableDetails">
                 <section class="properties">
                     <h5>Properties</h5>
                     <table>
