@@ -1,22 +1,22 @@
 import { LoadingMask } from "../LoadingMask"; 
 import { Litebox } from "../Litebox";
-import { useState } from "preact/hooks";
 import { Header } from "../Header";
 import { Navigation, FeaturesAndScenarios } from "../Navigation";
 import { getImageProvider } from "../../ts/Assets";
 import { MainContentArea } from "../MainContent";
+import { AppProps } from "./AppProps";
 
-export const App = () => {
-    const [stillLoading, setStillLoading] = useState(true);
+export const App = (props : AppProps) => {
+    const stillLoading = !props.report;
     const imageProvider = getImageProvider();
 
     return (
         <div>
             <LoadingMask visible={stillLoading} />
             {Litebox(imageProvider)}
-            <Header />
+            <Header reportTimestamp={props.report?.Metadata.Timestamp} />
             {Navigation(FeaturesAndScenarios)}
-            <MainContentArea />
+            <MainContentArea {...props} />
         </div>
     );
 }

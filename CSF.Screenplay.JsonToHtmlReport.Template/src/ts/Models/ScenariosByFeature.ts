@@ -1,4 +1,4 @@
-import { IdentifierAndNameModel, PerformanceReport } from "./ScreenplayReport"
+import { IdentifierAndNameModel, PerformanceReport } from "../ReportLoader/ScreenplayReport"
 
 export interface HasScenarios {
     scenarios: ScenarioContainer[]

@@ -1,4 +1,4 @@
 
 export type HeaderProps = {
-    reportTimestamp: string;
+    reportTimestamp?: string;
 };

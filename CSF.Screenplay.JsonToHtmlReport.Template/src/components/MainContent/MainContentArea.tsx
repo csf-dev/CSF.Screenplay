@@ -1,17 +1,17 @@
 import { AssetsLister } from '../AssetsLister';
 import { ErrorsLister } from '../ErrorsLister';
 import { FeaturesAndScenariosLister } from '../FeaturesAndScenariosLister';
-import type { ViewMode } from '../Navigation'
 import { FeaturesAndScenarios, Assets, Errors, Performables } from '../Navigation';
 import { PerformablesLister } from '../PerformablesLister';
+import { AppProps } from '../App';
 
-export const MainContentArea = (props : ViewMode) => {
+export const MainContentArea = (props : AppProps) => {
     const mainContent = getMainContent(props);
     return (<main>{mainContent}</main>);
 }
 
-const getMainContent = (viewMode : ViewMode) => {
-    switch(viewMode)
+const getMainContent = (props : AppProps) => {
+    switch(props.viewMode)
     {
         case FeaturesAndScenarios:
             return (<FeaturesAndScenariosLister />);

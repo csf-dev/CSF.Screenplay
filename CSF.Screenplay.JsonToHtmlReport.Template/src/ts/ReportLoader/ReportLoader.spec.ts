@@ -1,8 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import { ReportLoader } from "./ReportLoader";
-import { getElementByIdNotNull } from './Utils';
+import { getElementByIdNotNull } from '../Utils';
 
-vi.mock(import('./Utils'));
+vi.mock(import('../Utils'));
 
 test('ReportLoader should load JSON content from the specified script element', () => {
     const scriptElement = { textContent: '{"foo": "bar"}' };
