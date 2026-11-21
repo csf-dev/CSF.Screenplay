@@ -1,6 +1,5 @@
 import { LiteboxProps } from "./LiteboxProps";
 import classes from './Litebox.module.scss';
-import '../../scss/_utilities.scss';
 
 export const Litebox = (props : LiteboxProps) => {
     const maskClass = props.active ? `${classes.mask} visible` : classes.mask;

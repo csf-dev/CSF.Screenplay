@@ -5,11 +5,12 @@ import { FeaturesAndScenarios, Assets, Errors, Performables } from '../Navigatio
 import { PerformablesLister } from '../PerformablesLister';
 import { AppProps } from '../App';
 import { getFeaturesAndScenariosProvider } from '../../ts/FeaturesAndScenarios';
+import classes from './MainContent.module.scss';
 
 export const MainContentArea = (props : AppProps) => {
     if(!props.report) return null;
     const mainContent = getMainContent(props);
-    return (<main>{mainContent}</main>);
+    return (<main className={classes.mainContent}>{mainContent}</main>);
 }
 
 const getMainContent = (props : AppProps) => {

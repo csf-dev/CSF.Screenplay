@@ -18,37 +18,7 @@
         border-color: transparent;
         outline: 2px solid #66D;
     }
-    #featureList {
-        margin-bottom: 1em;
-    }
-    #featureList > li {
-        border: 1px solid #00000044;
-        border-top-width: 0;
-        padding: 1em;
-        list-style: none;
-    }
-    #featureList > li.Failures {
-        background: linear-gradient(155deg,rgba(209, 159, 159, 1) 0%, rgba(255, 255, 255, 1) 2rem);
-    }
-    #featureList > li:first-child {
-        margin-top: 0;
-        border-top-width: 1px;
-    }
-    #featureList > li > h3 {
-        cursor: pointer;
-    }
-    #featureList > li > h3::before {
-        content: '▼';
-        display: inline-block;
-        width: 12px;
-        font-size: 0.65em;
-        margin-right: 8px;
-        vertical-align: middle;
-    }
-    #featureList > li.collapsed > h3::before {
-        content: '▶';
-        font-size: 0.6em;
-    }
+
     .scenarioList {
         clear: both;
     }

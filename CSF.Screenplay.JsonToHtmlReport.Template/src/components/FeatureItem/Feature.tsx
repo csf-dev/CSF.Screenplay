@@ -1,6 +1,7 @@
 import { ScenarioContainerItem, FeatureContainer } from "../../ts/FeaturesAndScenarios";
 import { IdentifierAndNameModel } from "../../ts/ReportLoader";
 import { Scenario } from "../ScenarioItem";
+import classes from './Feature.module.scss';
 
 export const Feature = (props : ScenarioContainerItem) => {
     const featureIdInfo = getFeatureIdAndName(props);
@@ -9,7 +10,7 @@ export const Feature = (props : ScenarioContainerItem) => {
         : (<span class="identifier" title="Feature identifier">{featureIdInfo.Id}</span>);
 
     return (
-        <li>
+        <li className={classes.feature}>
             {featureId}
             <h3 class="name" title="Feature name; click to expand/collapse">{featureIdInfo.Name}</h3>
             <ul class="collapsible">{props.scenarios.map(x => Scenario(x))}</ul>

@@ -1,6 +1,7 @@
 import { FeaturesAndScenarios, FeaturesAndScenariosData, ScenarioContainerItem } from "../../ts/FeaturesAndScenarios";
 import { Feature } from "../FeatureItem";
 import { FeaturesAndScenariosFilter } from "../FeaturesAndScenariosFilter";
+import classes from './FeaturesAndScenariosLister.module.scss';
 
 export const FeaturesAndScenariosLister = (props : FeaturesAndScenariosData) => {
     const allScenarioContainers = getAllScenarioContainers(props.featuresAndScenarios);
@@ -8,7 +9,7 @@ export const FeaturesAndScenariosLister = (props : FeaturesAndScenariosData) => 
         <section>
             <h2>Features &amp; scenarios</h2>
             <FeaturesAndScenariosFilter />
-            <ul>{allScenarioContainers.map(x => Feature(x))}</ul>
+            <ul className={classes.featureList}>{allScenarioContainers.map(x => Feature(x))}</ul>
         </section>
     );
 }

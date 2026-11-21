@@ -1,0 +1,29 @@
+.feature {
+    border: 1px solid #00000044;
+    border-top-width: 0;
+    padding: 1em;
+    list-style: none;
+
+    :first-child {
+        margin-top: 0;
+        border-top-width: 1px;
+    }
+    >h3 {
+        cursor: pointer;
+    }
+    >h3::before {
+        content: '▼';
+        display: inline-block;
+        width: 12px;
+        font-size: 0.65em;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+}
+.feature.collapsed >h3::before {
+    content: '▶';
+    font-size: 0.6em;
+}
+.feature.Failures {
+    background: linear-gradient(155deg,rgba(209, 159, 159, 1) 0%, rgba(255, 255, 255, 1) 2rem);
+}

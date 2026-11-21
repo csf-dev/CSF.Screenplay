@@ -1,0 +1,15 @@
+@use '../../scss/reset';
+@use '../../scss/typography';
+
+html, body {
+    height: 100%;
+}
+#app {
+    display: flex;
+    flex-direction: column;
+    background: #f0fcff;
+
+    >nav {
+        padding: 0 1em;
+    }
+}
