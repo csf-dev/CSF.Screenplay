@@ -1,4 +1,6 @@
-export const Reportable = () => {
+import { ReportableModel } from "../../ts/ReportLoader";
+
+export const Reportable = (props : ReportableModel) => {
     return (
         <li class="collapsed reportable">
             <div class="report">Report text</div>

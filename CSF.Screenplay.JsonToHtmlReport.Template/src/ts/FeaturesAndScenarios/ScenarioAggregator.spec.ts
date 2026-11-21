@@ -1,14 +1,14 @@
 import { expect, test } from 'vitest';
 import { ScenarioAggregator } from './ScenarioAggregator';
-import { PerformanceReport } from './Models';
+import { ScreenplayReport, PerformanceReport } from '../ReportLoader';
 
 test('getScenariosByFeature should return an object which aggregates two scenarios into a single feature', () => {
     const performances : PerformanceReport[] = [
         { NamingHierarchy: [{ Id: "feature-1", Name: "Feature 1", IsGeneratedId: false }, { Id: "scenario-1", Name: "Scenario 1", IsGeneratedId: false }], Outcome: 'Success', Reportables: [], Started: '' },
         { NamingHierarchy: [{ Id: "feature-1", Name: "Feature 1", IsGeneratedId: false }, { Id: "scenario-2", Name: "Scenario 2", IsGeneratedId: false }], Outcome: 'Success', Reportables: [], Started: '' }
     ];
-    const sut = new ScenarioAggregator(performances);
-    const result = sut.getScenariosByFeature();
+    const sut = new ScenarioAggregator();
+    const result = sut.getScenariosByFeature({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances});
     expect(result).toEqual({
         features: {
             "feature-1": {
@@ -46,8 +46,8 @@ test('getScenariosByFeature should return an object which correctly aggregates s
         { NamingHierarchy: [{ Id: "feature-1", Name: "Feature 1", IsGeneratedId: false }, { Id: "scenario-1", Name: "Scenario 1", IsGeneratedId: false }], Outcome: 'Success', Reportables: [], Started: '' },
         { NamingHierarchy: [{ Id: "feature-2", Name: "Feature 2", IsGeneratedId: false }, { Id: "scenario-2", Name: "Scenario 2", IsGeneratedId: false }], Outcome: 'Success', Reportables: [], Started: ''  }
     ];
-    const sut = new ScenarioAggregator(performances);
-    const result = sut.getScenariosByFeature();
+    const sut = new ScenarioAggregator();
+    const result = sut.getScenariosByFeature({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances});
     expect(result).toEqual({
         features: {
             "feature-1": {
@@ -93,8 +93,8 @@ test('getScenariosByFeature should place a no-feature scenario into the no-featu
     const performances : PerformanceReport[] = [
         { NamingHierarchy: [{ Id: "scenario-1", Name: "Scenario 1", IsGeneratedId: false }], Outcome: 'Success', Reportables: [], Started: '' },
     ];
-    const sut = new ScenarioAggregator(performances);
-    const result = sut.getScenariosByFeature();
+    const sut = new ScenarioAggregator();
+    const result = sut.getScenariosByFeature({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances});
     expect(result).toEqual({
         features: {},
         noFeatureScenarios: {
@@ -116,8 +116,8 @@ test('getScenariosByFeature should invent a name and Id for a scenario with no n
     const performances : PerformanceReport[] = [
         { NamingHierarchy: [], Outcome: 'Success', Reportables: [], Started: '' },
     ];
-    const sut = new ScenarioAggregator(performances);
-    const result = sut.getScenariosByFeature();
+    const sut = new ScenarioAggregator();
+    const result = sut.getScenariosByFeature({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances});
     expect(result).toEqual({
         features: {},
         noFeatureScenarios: {
@@ -149,8 +149,8 @@ test('getScenariosByFeature should choose the correct feature and scenario from 
             Started: '',
         }
     ];
-    const sut = new ScenarioAggregator(performances);
-    const result = sut.getScenariosByFeature();
+    const sut = new ScenarioAggregator();
+    const result = sut.getScenariosByFeature({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances});
     expect(result).toEqual({
         features: {
             "CSF.Screenplay.Selenium.Actions.ClearCookiesTests": {

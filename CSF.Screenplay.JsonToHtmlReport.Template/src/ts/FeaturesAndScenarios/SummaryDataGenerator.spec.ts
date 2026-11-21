@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { SummaryDataGenerator } from './SummaryDataGenerator';
-import { ScenariosByFeature } from './Models';
+import { ScenariosByFeature } from '../Models';
 
 test('getSummaryData should return the correct feature summary data', () => {
     const sut = new SummaryDataGenerator();

@@ -8,12 +8,14 @@ export interface FeatureContainer extends HasScenarios {
     feature: IdentifierAndNameModel,
 }
 
+export type ScenarioContainerItem = (HasScenarios | FeatureContainer);
+
 export interface ScenarioContainer {
     scenario: IdentifierAndNameModel,
     performance: PerformanceReport
 }
 
-export interface ScenariosByFeature {
+export interface FeaturesAndScenarios {
     features: FeatureList,
     noFeatureScenarios: HasScenarios
 }

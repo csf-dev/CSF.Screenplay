@@ -1,14 +1,15 @@
-import { FeatureList, HasScenarios, ScenariosByFeature, SummaryData } from "./Models";
+import { FeatureList, HasScenarios, FeaturesAndScenarios } from "./FeaturesAndScenariosModels";
+import { SummaryData } from "./SummaryData";
 
 const successOutcome = 'Success';
 const failOutcome = 'Failed';
 
 export interface GetsSummaryData {
-    getSummaryData(s : ScenariosByFeature) : SummaryData,
+    getSummaryData(s : FeaturesAndScenarios) : SummaryData,
 }
 
 export class SummaryDataGenerator implements GetsSummaryData {
-    getSummaryData(scenariosByFeature : ScenariosByFeature) {
+    getSummaryData(scenariosByFeature : FeaturesAndScenarios) {
         const features = scenariosByFeature.features;
         const noFeatureScenarios = scenariosByFeature.noFeatureScenarios;
 

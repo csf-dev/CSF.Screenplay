@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 import { getReportWriter } from './ReportWriter';
-import { ScenarioAggregator } from '../ScenarioAggregator';
+import { ScenarioAggregator } from '../FeaturesAndScenarios/ScenarioAggregator';
 import templateHtml from '../../template.html';
 import { PerformanceReport, ScreenplayReport } from '../Models';
 

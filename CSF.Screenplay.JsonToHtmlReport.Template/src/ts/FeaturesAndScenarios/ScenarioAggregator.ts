@@ -1,18 +1,10 @@
-import { FeatureContainer, HasScenarios, ScenariosByFeature, PerformanceReport, IdentifierAndNameModel } from "./Models";
+import { GetsFeaturesAndScenarios } from "./GetsFeaturesAndScenarios";
+import { FeaturesAndScenarios, HasScenarios, FeatureContainer } from "./FeaturesAndScenariosModels";
+import { ScreenplayReport, IdentifierAndNameModel } from "../ReportLoader";
 
-export interface GetsScenariosByFeature {
-    getScenariosByFeature() : ScenariosByFeature,
-}
-
-export class ScenarioAggregator implements GetsScenariosByFeature {
-    performances : PerformanceReport[]
-
-    constructor(performances : PerformanceReport[]) {
-        this.performances = performances;
-    }
-
-    getScenariosByFeature() : ScenariosByFeature {
-        return this.performances.reduce((accumulator : ScenariosByFeature, performance) => {
+export class ScenarioAggregator implements GetsFeaturesAndScenarios {
+    getScenariosByFeature(report : ScreenplayReport) : FeaturesAndScenarios {
+        return report.Performances.reduce((accumulator : FeaturesAndScenarios, performance) => {
             const names = performance.NamingHierarchy;
             const feature = this.#getFeature(names);
             const scenario = this.#getScenario(names);
@@ -35,7 +27,7 @@ export class ScenarioAggregator implements GetsScenariosByFeature {
         return { Id: crypto.randomUUID(), Name: "No Scenario", IsGeneratedId: true };
     }
 
-    #getFeatureContainer(accumulator : ScenariosByFeature, feature : IdentifierAndNameModel) : HasScenarios | FeatureContainer {
+    #getFeatureContainer(accumulator : FeaturesAndScenarios, feature : IdentifierAndNameModel) : HasScenarios | FeatureContainer {
         if (feature.Id === null) return accumulator.noFeatureScenarios;
         const featureId = feature.Id;
         if (Object.hasOwn(accumulator.features, featureId)) return accumulator.features[featureId];
@@ -48,6 +40,6 @@ export class ScenarioAggregator implements GetsScenariosByFeature {
     }
 }
 
-export function getScenarioAggregator(performances : PerformanceReport[]) : GetsScenariosByFeature {
-    return new ScenarioAggregator(performances);
+export function getScenarioAggregator() : GetsFeaturesAndScenarios {
+    return new ScenarioAggregator();
 }

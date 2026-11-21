@@ -8,9 +8,7 @@ export const Header = (props : HeaderProps) => {
         <header>
             <h1>Screenplay report</h1>
             <p>
-                Generated on
-                <span>{timestamp}</span>,
-                using <a href="https://csf-dev.github.io/CSF.Screenplay/">CSF.Screenplay</a>
+                Generated on <span>{timestamp}</span>, using <a href="https://csf-dev.github.io/CSF.Screenplay/">CSF.Screenplay</a>
             </p>
         </header>
     );
