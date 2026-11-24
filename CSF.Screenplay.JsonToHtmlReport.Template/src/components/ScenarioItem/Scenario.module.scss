@@ -1,0 +1,35 @@
+@use '../../scss/featuresAndScenarios';
+
+.scenario {
+    .identifier {
+        @include featuresAndScenarios.identifierText;
+    }
+
+    >h4 {
+        width: 100%;
+        hyphens: manual;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+    >h4::before {
+        content: '▼';
+        display: inline-block;
+        width: 12px;
+        font-size: 0.65em;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+
+    >ol {
+        margin-left: 20px;
+    }
+}
+
+.scenario.collapsed >h4::before {
+    content: '▶';
+    font-size: 0.6em;
+}
+
+.scenario.Failed >h4 {
+    color: #990000;
+}

@@ -20,7 +20,8 @@
   "homepage": "https://csf-dev.github.io/CSF.Screenplay/",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
-    "preact": "^11.0.0"
+    "preact": "^11.0.0",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",

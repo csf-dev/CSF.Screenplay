@@ -1,21 +1,49 @@
+import { Dispatch, StateUpdater, useContext } from "preact/hooks";
 import { ReportableModel } from "../../ts/ReportLoader";
 import { isPerformableReport } from "./isPerformableReport";
+import classes from './Reportable.module.scss';
+import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
+import { ControlsCollapsing } from "../../ts/FeaturesAndScenarios";
 
 export const Reportable = (props : ReportableModel) => {
+    const containsSubordinateReportables = isPerformableReport(props) && props.Reportables?.length;
+    const reportableTitle = containsSubordinateReportables ? 'This task is composed of lower-level items; click/tap to expand/collapse' : '';
+    const collapsibleContext = useContext(ExpandedItemIds);
+    const isExpanded = collapsibleContext.isExpanded(props);
     return (
-        <li className={`reportable ${props.Kind}`}>
-            <div class="report">{props.Report}</div>
+        <li className={getReportableClasses(props, isExpanded).join(' ')} title={reportableTitle}>
+            {getReport(props, collapsibleContext)}
             {getResult(props)}
             {getError(props)}
-            {getReportables(props)}
+            {getReportables(props, isExpanded)}
         </li>
     );
+}
+
+const getReportableClasses = (reportable : ReportableModel, isExpanded : boolean) => {
+    const reportableClasses = [classes.reportable, reportable.Kind];
+    if(!isPerformableReport(reportable) || !reportable.Reportables?.length) reportableClasses.push(classes.non_collapsible);
+    else if(!isExpanded) reportableClasses.push(classes.collapsed);
+    return reportableClasses;
+}
+
+const getReport = (reportable : ReportableModel, collapsibleContext : ControlsCollapsing) => {
+    const reportClass = [classes.report];
+    let clickEvent : () => void = () => {};
+    if(isPerformableReport(reportable)) {
+        if(reportable.Phase) {
+            reportClass.push(classes.hasPhase);
+            reportClass.push(classes['phase_' + reportable.Phase]);
+        }
+        clickEvent = () => collapsibleContext.toggleExpanded(reportable);
+    }
+    return <div className={reportClass.join(' ')} onClick={clickEvent}>{reportable.Report}</div>
 }
 
 const getResult = (reportable : ReportableModel) => {
     if(!isPerformableReport(reportable)) return null;
     if(!reportable.Result) return null;
-    return (<div class="result">{reportable.Result}</div>);
+    return (<div className={classes.result}>{reportable.Result}</div>);
 }
 
 const getError = (reportable : ReportableModel) => {
@@ -25,10 +53,11 @@ const getError = (reportable : ReportableModel) => {
     return (<div class="error">This step failed<i>; the exception and stack trace are available in the details view.</i></div>);
 }
 
-const getReportables = (reportable : ReportableModel) => {
+const getReportables = (reportable : ReportableModel, isExpanded : boolean) => {
     if(!isPerformableReport(reportable)) return null;
     if(!reportable.Reportables?.length) return null;
-    return (<ol class="reportableList collapsible">{reportable.Reportables.map(x => Reportable(x))}</ol>);
+
+    return (isExpanded ? <ol class="reportableList">{reportable.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null);
 }
 
 

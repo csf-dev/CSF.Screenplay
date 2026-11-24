@@ -1,5 +1,6 @@
 export type { LoadsReport } from './LoadsReport';
-export { ReportLoader, getReportLoader } from './ReportLoader';
+export { ReportLoader } from './ReportLoader';
+export { getReportLoader } from './getReportLoader';
 export type {
     ScreenplayReport,
     PerformanceReport,
@@ -14,5 +15,10 @@ export {
     actorCreatedReportKind,
     actorSpotlitReportKind,
     actorGainedAbilityReportKind,
-    spotlightTurnedOffReportKind
+    spotlightTurnedOffReportKind,
+    notStartedOutcome,
+    inProgressOutcome,
+    successOutcome,
+    failedOutcome,
+    completedOutcome
 } from './ScreenplayReport';

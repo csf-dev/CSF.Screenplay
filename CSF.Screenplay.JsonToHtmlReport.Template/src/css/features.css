@@ -19,40 +19,5 @@
         outline: 2px solid #66D;
     }
 
-    .scenarioList {
-        clear: both;
-    }
-    #featureList > li > h3,
-    .scenarioList > li > h4 {
-        width: 100%;
-        hyphens: manual;
-        overflow-wrap: anywhere;
-    }
-    .scenarioList > li > h4 {
-        cursor: pointer;
-    }
-    .scenarioList > li.Failed > h4 {
-        color: #990000;
-    }
-    .scenarioList > li > h4::before {
-        content: '▼';
-        display: inline-block;
-        width: 12px;
-        font-size: 0.65em;
-        margin-right: 8px;
-        vertical-align: middle;
-    }
-    .scenarioList > li.collapsed > h4::before {
-        content: '▶';
-        font-size: 0.6em;
-    }
-    .featureIdentifier, .scenarioIdentifier {
-        font-size: 0.80em;
-        font-style: italic;
-        float: right;
-        color: #888;
-    }
-    .scenarioList > li > .reportableList {
-        margin-left: 20px;
-    }
+
 }

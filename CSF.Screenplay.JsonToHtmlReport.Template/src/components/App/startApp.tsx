@@ -16,8 +16,8 @@ export const startApp = () => {
 
     // Initial render, before the report is loaded
     render(<App viewMode={defaultViewMode} />, appElement);
-    const reportLoader = getReportLoader(reportContent.textContent);
-    const report = reportLoader.loadJson();
+    const reportLoader = getReportLoader();
+    const report = reportLoader.loadJson(reportContent.textContent);
 
     // Render again, with the report
     render(<App viewMode={defaultViewMode} report={report} />, appElement);

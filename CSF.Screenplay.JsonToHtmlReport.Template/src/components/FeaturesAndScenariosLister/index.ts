@@ -1,1 +1,1 @@
-export { FeaturesAndScenariosLister } from './FeaturesAndScenariosLister';
+export { FeaturesAndScenariosLister, ExpandedItemIds } from './FeaturesAndScenariosLister';
