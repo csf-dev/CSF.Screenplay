@@ -1,4 +1,5 @@
 @use '../../scss/featuresAndScenarios';
+@use '../../scss/breakpoints';
 
 .feature {
     border: 1px solid #00000044;
@@ -37,4 +38,19 @@
 }
 .feature.Failures {
     background: linear-gradient(155deg,rgba(209, 159, 159, 1) 0%, rgba(255, 255, 255, 1) 2rem);
+}
+
+@include breakpoints.narrow {
+    .feature {
+        padding: 0.4em 0.2em;
+
+        >h3 {
+            font-size: 1.1em;
+            font-weight: normal;
+        }
+
+        >h3::before {
+            margin-right: 4px;
+        }
+    }
 }

@@ -4,6 +4,7 @@ import { failedOutcome } from "../../ts/ReportLoader";
 import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
 import { Reportable } from "../ReportableItem";
 import './Scenario.scss';
+import { hyphenateDotNetName } from "../../ts/Utils";
 
 export const Scenario = (props : ScenarioContainer) => {
     const scenarioId = (props.scenario.IsGeneratedId || props.scenario.Id === props.scenario.Name)
@@ -19,7 +20,7 @@ export const Scenario = (props : ScenarioContainer) => {
     return (
         <li className={scenarioClass.join(' ')}>
             {scenarioId}
-            <h4 title="Scenario name; click to expand/collapse" onClick={() => collapsibleContext.toggleExpanded(props)}>{props.scenario.Name}</h4>
+            <h4 title="Scenario name; click to expand/collapse" onClick={() => collapsibleContext.toggleExpanded(props)}>{hyphenateDotNetName(props.scenario.Name)}</h4>
             { isExpanded ? <ol>{props.performance.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null }
         </li>
     );

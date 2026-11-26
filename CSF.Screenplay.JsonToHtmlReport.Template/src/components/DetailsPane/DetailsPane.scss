@@ -1,0 +1,11 @@
+@use '../../scss/breakpoints';
+
+#detailsPane {
+    flex: 0 500px;
+}
+
+@include breakpoints.wideAndMedium {
+    #detailsPane {
+        display: none;
+    }
+}

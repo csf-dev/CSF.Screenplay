@@ -1,4 +1,5 @@
 @use '../../scss/featuresAndScenarios';
+@use '../../scss/breakpoints';
 
 .scenario {
     .identifier {
@@ -32,4 +33,16 @@
 
 .scenario.Failed >h4 {
     color: #990000;
+}
+
+@include breakpoints.narrow {
+    .scenario {
+        >h4 {
+            font-size: 1em;
+        }
+
+        >h4::before {
+            margin-right: 4px;
+        }
+    }
 }

@@ -1,4 +1,6 @@
-.mainHeader {
+@use '../../scss/breakpoints';
+
+#mainHeader {
     flex: none;
     background: #FFF;
     border-bottom: 1px solid #e0e0e0;
@@ -21,13 +23,28 @@
     }
 }
 
-@media screen and (max-width: 900px) {
-    .mainHeader h1 {
-        font-size: 1.4em;
-        display: block;
+@include breakpoints.mediumAndSmaller {
+    #mainHeader {
+        h1 {
+            font-size: 1.4em;
+            display: block;
+        }
+        p {
+            display: block;
+            margin-left: 1.556em;
+        }
     }
-    .mainHeader p {
-        display: block;
-        margin-left: 1.556em;
+}
+
+@include breakpoints.narrow {
+    #mainHeader {
+        h1 {
+            font-size: 1.1em;
+            margin: 0.1em 0 0 0.5em;
+        }
+        p {
+            margin-left: 0.6875em;
+            font-size: 0.8em;
+        }
     }
 }

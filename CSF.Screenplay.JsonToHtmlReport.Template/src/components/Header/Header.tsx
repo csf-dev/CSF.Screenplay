@@ -6,7 +6,7 @@ export const Header = (props : HeaderProps) => {
         ? new Date(Date.parse(props.reportTimestamp)).toLocaleString()
         : 'Loading ...';
     return (
-        <header className="mainHeader">
+        <header id="mainHeader">
             <h1>Screenplay report</h1>
             <p>
                 Generated on <span>{timestamp}</span>, using <a href="https://csf-dev.github.io/CSF.Screenplay/">CSF.Screenplay</a>
