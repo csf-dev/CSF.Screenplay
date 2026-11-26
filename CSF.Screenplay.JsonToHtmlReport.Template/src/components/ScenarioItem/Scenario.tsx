@@ -1,20 +1,20 @@
 import { useContext } from "preact/hooks";
 import { ScenarioContainer } from "../../ts/FeaturesAndScenarios";
-import { failedOutcome, ReportableModel } from "../../ts/ReportLoader";
+import { failedOutcome } from "../../ts/ReportLoader";
 import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
 import { Reportable } from "../ReportableItem";
-import classes from './Scenario.module.scss';
+import './Scenario.scss';
 
 export const Scenario = (props : ScenarioContainer) => {
     const scenarioId = (props.scenario.IsGeneratedId || props.scenario.Id === props.scenario.Name)
         ? null
-        : (<span className={classes.identifier} title="Scenario identifier">{props.scenario.Id}</span>);
-    const scenarioClass = [classes.scenario];
+        : (<span class="identifier" title="Scenario identifier">{props.scenario.Id}</span>);
+    const scenarioClass = ['scenario'];
     const collapsibleContext = useContext(ExpandedItemIds);
     const isExpanded = collapsibleContext.isExpanded(props);
     if(!isExpanded)
-        scenarioClass.push(classes.collapsed);
-    if(props.performance.Outcome == failedOutcome) scenarioClass.push(classes.Failed);
+        scenarioClass.push('collapsed');
+    if(props.performance.Outcome == failedOutcome) scenarioClass.push('Failed');
 
     return (
         <li className={scenarioClass.join(' ')}>

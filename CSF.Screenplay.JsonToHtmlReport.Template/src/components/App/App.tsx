@@ -18,7 +18,7 @@ export const App = (props : AppProps) => {
             {mask}
             {Litebox(imageProvider)}
             <Header reportTimestamp={props.report?.Metadata.Timestamp} />
-            {Navigation(FeaturesAndScenarios)}
+            {/* {Navigation(FeaturesAndScenarios)} */}
             <MainContentArea {...props} />
         </>
     );

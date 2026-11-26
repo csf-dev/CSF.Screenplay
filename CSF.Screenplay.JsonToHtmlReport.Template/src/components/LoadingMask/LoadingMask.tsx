@@ -1,9 +1,9 @@
-import classes from './LoadingMask.module.scss';
+import './LoadingMask.scss';
 
 export const LoadingMask = () => {
     return (
-        <div className={classes.mask}>
-            <div className={classes.container}><div className={classes.spinner}></div></div>
+        <div class="mask">
+            <div class="container"><div class="spinner"></div></div>
         </div>
     );
 }

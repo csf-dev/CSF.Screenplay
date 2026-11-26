@@ -1,7 +1,7 @@
-import { Dispatch, StateUpdater, useContext } from "preact/hooks";
+import { useContext } from "preact/hooks";
 import { ReportableModel } from "../../ts/ReportLoader";
 import { isPerformableReport } from "./isPerformableReport";
-import classes from './Reportable.module.scss';
+import './Reportable.scss';
 import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
 import { ControlsCollapsing } from "../../ts/FeaturesAndScenarios";
 
@@ -21,19 +21,19 @@ export const Reportable = (props : ReportableModel) => {
 }
 
 const getReportableClasses = (reportable : ReportableModel, isExpanded : boolean) => {
-    const reportableClasses = [classes.reportable, reportable.Kind];
-    if(!isPerformableReport(reportable) || !reportable.Reportables?.length) reportableClasses.push(classes.non_collapsible);
-    else if(!isExpanded) reportableClasses.push(classes.collapsed);
+    const reportableClasses = ['reportable', reportable.Kind];
+    if(!isPerformableReport(reportable) || !reportable.Reportables?.length) reportableClasses.push('non_collapsible');
+    else if(!isExpanded) reportableClasses.push('collapsed');
     return reportableClasses;
 }
 
 const getReport = (reportable : ReportableModel, collapsibleContext : ControlsCollapsing) => {
-    const reportClass = [classes.report];
+    const reportClass = ['report'];
     let clickEvent : () => void = () => {};
     if(isPerformableReport(reportable)) {
         if(reportable.Phase) {
-            reportClass.push(classes.hasPhase);
-            reportClass.push(classes['phase_' + reportable.Phase]);
+            reportClass.push('hasPhase');
+            reportClass.push(`phase_${reportable.Phase}`);
         }
         clickEvent = () => collapsibleContext.toggleExpanded(reportable);
     }
@@ -43,7 +43,7 @@ const getReport = (reportable : ReportableModel, collapsibleContext : ControlsCo
 const getResult = (reportable : ReportableModel) => {
     if(!isPerformableReport(reportable)) return null;
     if(!reportable.Result) return null;
-    return (<div className={classes.result}>{reportable.Result}</div>);
+    return (<div class="result">{reportable.Result}</div>);
 }
 
 const getError = (reportable : ReportableModel) => {

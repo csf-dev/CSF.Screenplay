@@ -1,7 +1,7 @@
 import { CollapsibleContext, ControlsCollapsing, FeaturesAndScenarios, FeaturesAndScenariosData, ScenarioContainerItem } from "../../ts/FeaturesAndScenarios";
 import { Feature } from "../FeatureItem";
 // import { FeaturesAndScenariosFilter } from "../FeaturesAndScenariosFilter";
-import classes from './FeaturesAndScenariosLister.module.scss';
+import './FeaturesAndScenariosLister.scss';
 import { createContext } from "preact";
 
 export const ExpandedItemIds = createContext<ControlsCollapsing>(null!);
@@ -10,11 +10,11 @@ export const FeaturesAndScenariosLister = (props : FeaturesAndScenariosData) => 
     const allScenarioContainers = getAllScenarioContainers(props.featuresAndScenarios);
 
     return (
-        <section>
+        <section id="featuresAndScenarios">
             <ExpandedItemIds.Provider value={new CollapsibleContext()}>
                 <h2>Features &amp; scenarios</h2>
                 {/* <FeaturesAndScenariosFilter /> */}
-                <ul className={classes.featureList}>{allScenarioContainers.map(x => <Feature {...x} itemKey={x.itemKey} />)}</ul>
+                <ul class="featureList">{allScenarioContainers.map(x => <Feature {...x} itemKey={x.itemKey} />)}</ul>
             </ExpandedItemIds.Provider>
         </section>
     );

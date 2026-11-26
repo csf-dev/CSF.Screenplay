@@ -1,12 +1,12 @@
 import { LiteboxProps } from "./LiteboxProps";
-import classes from './Litebox.module.scss';
+import './Litebox.scss';
 
 export const Litebox = (props : LiteboxProps) => {
-    const maskClass = props.active ? `${classes.mask} visible` : classes.mask;
+    const maskClass = props.active ? 'mask visible' : 'mask';
 
     return (
-        <div className={maskClass}>
-            <div className={classes.litebox}>
+        <div class={maskClass}>
+            <div class="litebox">
                 <fieldset class="controls">
                     <button class="download" title="Download" onClick={() => props.downloadClicked()}><i>Download</i></button>
                     <button class="close" title="Close" onClick={() => props.closeClicked()}><i>Close</i></button>
