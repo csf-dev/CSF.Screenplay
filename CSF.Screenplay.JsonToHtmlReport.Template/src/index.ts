@@ -1,6 +1,6 @@
 import { startApp } from './components/App';
 
-startApp();
+await startApp();
 
 // import "./css/index";
 // import { getReportLoader } from "./ts/ReportLoader";

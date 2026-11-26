@@ -9,7 +9,7 @@ const
     reportContentId = 'reportSrc';
 const defaultViewMode = FeaturesAndScenarios;
 
-export const startApp = () => {
+export const startApp = async () => {
     const
         appElement = getElementByIdNotNull(appElementId),
         reportContent = getElementByIdNotNull(reportContentId);
@@ -17,7 +17,7 @@ export const startApp = () => {
     // Initial render, before the report is loaded
     render(<App viewMode={defaultViewMode} />, appElement);
     const reportLoader = getReportLoader();
-    const report = reportLoader.loadJson(reportContent.textContent);
+    const report = await reportLoader.loadJson(reportContent.textContent);
 
     // Render again, with the report
     render(<App viewMode={defaultViewMode} report={report} />, appElement);
