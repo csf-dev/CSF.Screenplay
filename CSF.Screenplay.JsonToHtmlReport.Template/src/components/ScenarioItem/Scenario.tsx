@@ -21,7 +21,7 @@ export const Scenario = (props : ScenarioContainer) => {
         <li className={scenarioClass.join(' ')}>
             {scenarioId}
             <h4 title="Scenario name; click to expand/collapse" onClick={() => collapsibleContext.toggleExpanded(props)}>{hyphenateDotNetName(props.scenario.Name)}</h4>
-            { isExpanded ? <ol>{props.performance.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null }
+            { isExpanded ? <ol role="list">{props.performance.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null }
         </li>
     );
 }

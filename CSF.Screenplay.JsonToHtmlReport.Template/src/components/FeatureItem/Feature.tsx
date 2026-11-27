@@ -21,7 +21,7 @@ export const Feature = (props : ScenarioContainerItem) => {
         <li class={featureClass.join(' ')}>
             {featureId}
             <h3 title="Feature name; click to expand/collapse" onClick={() => collapsibleContext.toggleExpanded(props)}>{hyphenateDotNetName(featureIdInfo.Name)}</h3>
-            { isExpanded? <ul>{props.scenarios.map(x => (<Scenario {...x} key={x.itemKey} />))}</ul> : null }
+            { isExpanded? <ul role="list">{props.scenarios.map(x => (<Scenario {...x} key={x.itemKey} />))}</ul> : null }
         </li>
     );
 }

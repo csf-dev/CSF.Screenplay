@@ -1,0 +1,1 @@
+export { ReportableBadge } from './ReportableBadge';

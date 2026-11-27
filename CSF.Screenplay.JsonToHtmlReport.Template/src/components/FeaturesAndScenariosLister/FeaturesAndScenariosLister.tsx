@@ -14,7 +14,7 @@ export const FeaturesAndScenariosLister = (props : FeaturesAndScenariosData) => 
             <ExpandedItemIds.Provider value={new CollapsibleContext()}>
                 <h2>Features &amp; scenarios</h2>
                 {/* <FeaturesAndScenariosFilter /> */}
-                <ul class="featureList">{allScenarioContainers.map(x => <Feature {...x} itemKey={x.itemKey} />)}</ul>
+                <ul class="featureList" role="list">{allScenarioContainers.map(x => <Feature {...x} itemKey={x.itemKey} />)}</ul>
             </ExpandedItemIds.Provider>
         </section>
     );

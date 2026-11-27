@@ -40,22 +40,6 @@ export class ReportableElementCreator {
         return reportable.Kind == 'PerformableReport';
     }
 
-    #getHumanReadableKind(kind : ReportableKind) {
-        switch (kind) {
-        case 'ActorCreatedReport':
-            return 'Actor created';
-        case 'ActorGainedAbilityReport':
-            return 'Actor gained ability';
-        case 'ActorSpotlitReport':
-            return 'Actor put into the spotlight';
-        case 'SpotlightTurnedOffReport':
-            return 'Spotlight turned off';
-        case 'PerformableReport':
-            return 'Actor executed a performable';
-        default:
-            return kind;
-        }
-    }
 
     #setupResult(reportableElement : HTMLElement, reportable : PerformableReport) {
         const resultElement = querySelectorNotNull('.result', reportableElement);

@@ -4,6 +4,7 @@ import { isPerformableReport } from "./isPerformableReport";
 import './Reportable.scss';
 import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
 import { ControlsCollapsing } from "../../ts/FeaturesAndScenarios";
+import { ReportableBadge } from "./Badge";
 
 export const Reportable = (props : ReportableModel) => {
     const containsSubordinateReportables = isPerformableReport(props) && props.Reportables?.length;
@@ -12,6 +13,7 @@ export const Reportable = (props : ReportableModel) => {
     const isExpanded = collapsibleContext.isExpanded(props);
     return (
         <li className={getReportableClasses(props, isExpanded).join(' ')} title={reportableTitle}>
+            <ReportableBadge {...props} />
             {getReport(props, collapsibleContext)}
             {getResult(props)}
             {getError(props)}
@@ -57,7 +59,7 @@ const getReportables = (reportable : ReportableModel, isExpanded : boolean) => {
     if(!isPerformableReport(reportable)) return null;
     if(!reportable.Reportables?.length) return null;
 
-    return (isExpanded ? <ol class="reportableList">{reportable.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null);
+    return (isExpanded ? <ol class="reportableList" role="list">{reportable.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null);
 }
 
 
