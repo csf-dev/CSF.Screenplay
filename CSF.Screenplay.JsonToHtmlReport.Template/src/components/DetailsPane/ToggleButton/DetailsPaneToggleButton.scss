@@ -1,0 +1,65 @@
+@use '../../../scss/hidden';
+@use '../../../scss/breakpoints';
+@use '../../../scss/variables' as vars;
+
+#detailsPane > .toggleButton {
+    display: none;
+    z-index: 10;
+
+    >i {
+        @include hidden.visuallyHidden;
+    }
+}
+
+@include breakpoints.wideAndSmaller {
+    #detailsPane > .toggleButton {
+        display: block;
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        background: #EEE none;
+        border: 1px solid vars.$keyline-color;
+        border-radius: 3px;
+        box-shadow: inset 2px 2px 4px 0 rgba(255, 255, 255, 0.7),
+                    inset -2px -2px 4px 0 rgba(0, 0, 0, 0.1),
+                    1px 1px 3px 0 rgba(0, 0, 0, 0.3);
+    }
+    #detailsPane > .toggleButton::after {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 36px;
+        height: 36px;
+        mask: none no-repeat center / contain;
+        background-color: #777;
+        content: '';
+    }
+}
+
+@include breakpoints.wide {
+    #detailsPane > .toggleButton {
+        top: 10px;
+        left: -40px;
+    }
+    #detailsPane.closed > .toggleButton::after {
+        mask-image: url(vars.$fa-svg-path + 'chevron-left.svg');
+    }
+    #detailsPane.open > .toggleButton::after {
+        mask-image: url(vars.$fa-svg-path + 'chevron-right.svg');
+    }
+}
+
+
+@include breakpoints.mediumAndSmaller {
+    #detailsPane > .toggleButton {
+        top: -40px;
+        left: 10px;
+    }
+    #detailsPane.closed > .toggleButton::after {
+        mask-image: url(vars.$fa-svg-path + 'chevron-up.svg');
+    }
+    #detailsPane.open > .toggleButton::after {
+        mask-image: url(vars.$fa-svg-path + 'chevron-down.svg');
+    }
+}

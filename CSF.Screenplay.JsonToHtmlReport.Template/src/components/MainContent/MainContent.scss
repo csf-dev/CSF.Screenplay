@@ -2,15 +2,17 @@
 @use '../../scss/breakpoints';
 
 #mainContent {
-    flex: 1 auto;
+    flex: 0 1 auto;
     padding: 0;
     display: flex;
+    overflow: hidden;
     
     >section {
         flex: 1 auto;
         padding: 0 1em 0.5em;
         background: #FFF;
         border-top: 1px solid #e0e0e0;
+        overflow-y: auto;
 
         >h2 {
             @include hidden.visuallyHidden;
@@ -18,16 +20,18 @@
     }
 }
 
-@include breakpoints.narrow {
+@include breakpoints.mediumAndSmaller {
     #mainContent {
-        flex: 0 1 auto;
         flex-direction: column;
-        overflow-y: hidden;
 
         >section {
-            padding: 0 0 0.5em;
-            overflow-y: auto;
+            padding-bottom: calc(0.5em + 40px);
         }
     }
 }
 
+@include breakpoints.narrow {
+    #mainContent >section {
+        padding: 0 0 0.5em;
+    }
+}

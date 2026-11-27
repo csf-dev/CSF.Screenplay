@@ -1,1 +1,1 @@
-export { MainContentArea } from './MainContentArea';
+export { MainContentArea, DetailsPaneControls } from './MainContentArea';

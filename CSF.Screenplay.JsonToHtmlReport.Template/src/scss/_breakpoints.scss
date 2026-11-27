@@ -2,7 +2,7 @@ $screen-narrow-max: 550px;
 $screen-medium-max: 900px;
 $screen-medium-min: $screen-narrow-max + 1px;
 $screen-wide-max: 1400px;
-$screen-wide-min: $screen-medium-min + 1px;
+$screen-wide-min: $screen-medium-max + 1px;
 
 @mixin narrow {
     @media screen and (max-width: $screen-narrow-max) {

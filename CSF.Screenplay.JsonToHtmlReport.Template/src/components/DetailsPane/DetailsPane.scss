@@ -1,11 +1,79 @@
 @use '../../scss/breakpoints';
+@use '../../scss/hidden';
+@use '../../scss/variables' as vars;
+
+$landscape-width: 500px;
+$mid-portrait-height: 400px;
+$small-portrait-height: 300px;
+
+$animation-duration: 200ms;
 
 #detailsPane {
-    flex: 0 500px;
+    flex: 0 0 $landscape-width;
+    min-width: 0;
+    min-height: 0;
+    transition: flex-basis $animation-duration ease-out;
+    background: #E3E3E3;
+    box-shadow: inset 4px 4px 10px 0 rgba(255, 255, 255, 0.6),
+                inset -4px -4px 10px 0 rgba(0, 0, 0, 0.1),
+                0 0 5px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid vars.$keyline-color;
+    position: relative;
+}
+#detailsContent {
+    height: 100%;
+    overflow: auto;
+    width: $landscape-width;
+    visibility: visible;
+    transition: visibility 0s linear 0s;
+
+    >h2 {
+        @include hidden.visuallyHidden;
+    }
 }
 
-@include breakpoints.wideAndMedium {
+@include breakpoints.wide {
+    #detailsPane.closed {
+        border-left: 0;
+        border-right: 0;
+    }
+}
+
+@include breakpoints.wideAndSmaller {
+    #detailsPane.closed {
+        flex-basis: 0;
+    }
+    #detailsPane.closed #detailsContent {
+        visibility: hidden;
+        transition-delay: $animation-duration;
+    }
+}
+
+@include breakpoints.mediumAndSmaller {
     #detailsPane {
-        display: none;
+        flex-basis: $mid-portrait-height;
+    }
+    #detailsPane.closed {
+        border-top: 0;
+        border-bottom: 0;
+    }
+    #detailsContent {
+        width: auto;
+        height: $mid-portrait-height;
+    }
+}
+
+@include breakpoints.narrow {
+    #detailsPane.open {
+        flex-basis: $small-portrait-height;
+    }
+    #detailsContent {
+        height: $small-portrait-height;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #detailsPane, #detailsContent {
+        transition: none;
     }
 }
