@@ -46,3 +46,20 @@
         }
     }
 }
+
+@include breakpoints.mediumAndSmaller {
+    .scenario {
+        display: flex;
+        flex-direction: column;
+    }
+    .scenario > .identifier {
+        order: 1;
+        padding-left: 20px;
+    }
+    .scenario > ol {
+        order: 2;
+    }
+    .scenario.collapsed > .identifier {
+        display: none;
+    }
+}

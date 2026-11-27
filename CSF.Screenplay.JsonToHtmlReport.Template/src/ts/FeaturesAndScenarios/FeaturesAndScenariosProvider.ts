@@ -1,4 +1,5 @@
 import { ScreenplayReport } from "../ReportLoader"
+import { CachingFeaturesAndScenariosDecorator } from "./CachingFeaturesAndScenariosDecorator";
 import { FeaturesAndScenariosData } from "./FeaturesAndScenariosData"
 import { GetsFeaturesAndScenarios } from "./GetsFeaturesAndScenarios"
 import { GetsFeaturesAndScenariosData } from "./GetsFeaturesAndScenariosData";
@@ -22,5 +23,5 @@ export class FeaturesAndScenariosProvider implements GetsFeaturesAndScenariosDat
 }
 
 export const getFeaturesAndScenariosProvider : () => GetsFeaturesAndScenariosData = () => {
-    return new FeaturesAndScenariosProvider();
+    return new CachingFeaturesAndScenariosDecorator(new FeaturesAndScenariosProvider());
 }

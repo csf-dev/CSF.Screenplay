@@ -21,7 +21,6 @@
     }
     >.report {
         cursor: pointer;
-        margin-right: vars.$comfortableSpacing;
         min-height: vars.$comfortableSpacing;
     }
     .result::before {
@@ -30,6 +29,9 @@
     }
     >ol {
         padding-left: 1.4em;
+    }
+    .error {
+        color: #C00;
     }
 }
 
@@ -49,11 +51,18 @@
     font-size: 0.6em;
 }
 .reportable.non_collapsible::before {
-    display: none;
+    content: "-";
+    left: -10px;
 }
 
 .reportable.non_collapsible > .report {
     cursor: text;
+}
+
+@media (pointer: fine) {
+    .reportable > .report {
+        min-height: vars.$condensedSpacing;
+    }
 }
 
 

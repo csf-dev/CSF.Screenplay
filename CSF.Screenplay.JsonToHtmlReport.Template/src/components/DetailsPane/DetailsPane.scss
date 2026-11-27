@@ -17,7 +17,7 @@ $animation-duration: 200ms;
     box-shadow: inset 4px 4px 10px 0 rgba(255, 255, 255, 0.6),
                 inset -4px -4px 10px 0 rgba(0, 0, 0, 0.1),
                 0 0 5px 0 rgba(0, 0, 0, 0.3);
-    border: 1px solid vars.$keyline-color;
+    border-left: 1px solid vars.$keyline-color;
     position: relative;
 }
 #detailsContent {
@@ -52,6 +52,8 @@ $animation-duration: 200ms;
 @include breakpoints.mediumAndSmaller {
     #detailsPane {
         flex-basis: $mid-portrait-height;
+        border-left-width: 0;
+        border-top: 1px solid vars.$keyline-color;
     }
     #detailsPane.closed {
         border-top: 0;

@@ -44,6 +44,8 @@
 @include breakpoints.narrow {
     .feature {
         padding: 0.4em 0.2em;
+        border-left-width: 0;
+        border-right-width: 0;
 
         >h3 {
             font-size: 1.1em;
@@ -53,5 +55,22 @@
         >h3::before {
             margin-right: 4px;
         }
+    }
+}
+
+@include breakpoints.mediumAndSmaller {
+    .feature {
+        display: flex;
+        flex-direction: column;
+    }
+    .feature > .identifier {
+        order: 1;
+        padding-left: 20px;
+    }
+    .feature > ul {
+        order: 2;
+    }
+    .feature.collapsed > .identifier {
+        display: none;
     }
 }
