@@ -1,43 +1,47 @@
-import { useContext } from "preact/hooks";
 import { ReportableModel } from "../../ts/ReportLoader";
 import { isPerformableReport } from "./isPerformableReport";
 import './Reportable.scss';
-import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
-import { ControlsCollapsing } from "../../ts/FeaturesAndScenarios";
+import { FeaturesAndScenariosProps, FeaturesAndScenariosContext } from "../FeaturesAndScenariosLister";
 import { ReportableBadge } from "./Badge";
 
-export const Reportable = (props : ReportableModel) => {
+export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) => {
     const containsSubordinateReportables = isPerformableReport(props) && props.Reportables?.length;
-    const reportableTitle = containsSubordinateReportables ? 'This task is composed of lower-level items; click/tap to expand/collapse' : '';
-    const collapsibleContext = useContext(ExpandedItemIds);
-    const isExpanded = collapsibleContext.isExpanded(props);
+    const reportableTitle = containsSubordinateReportables ? 'This task is composed of lower-level items; click/tap to expand/collapse' : undefined;
+    const isExpanded = props.context.expandedKeys.has(props.item.itemKey);
+    const isSelected = props.context.selectedReportableKey == props.item.itemKey;
     return (
-        <li className={getReportableClasses(props, isExpanded).join(' ')} title={reportableTitle}>
-            <ReportableBadge {...props} />
-            {getReport(props, collapsibleContext)}
-            {getResult(props)}
-            {getError(props)}
+        <li className={getReportableClasses(props.item, isExpanded, isSelected).join(' ')}
+            title={reportableTitle}
+            aria-current={isSelected}>
+            <ReportableBadge {...props.item} />
+            {getReport(props.item, props.context)}
+            {getResult(props.item)}
+            {getError(props.item)}
             {getReportables(props, isExpanded)}
         </li>
     );
 }
 
-const getReportableClasses = (reportable : ReportableModel, isExpanded : boolean) => {
+const getReportableClasses = (reportable : ReportableModel, isExpanded : boolean, isSelected : boolean) => {
     const reportableClasses = ['reportable', reportable.Kind];
     if(!isPerformableReport(reportable) || !reportable.Reportables?.length) reportableClasses.push('non_collapsible');
     else if(!isExpanded) reportableClasses.push('collapsed');
+    if(isSelected) reportableClasses.push('selected');
     return reportableClasses;
 }
 
-const getReport = (reportable : ReportableModel, collapsibleContext : ControlsCollapsing) => {
+const getReport = (reportable : ReportableModel, collapsibleContext : FeaturesAndScenariosContext) => {
     const reportClass = ['report'];
-    let clickEvent : () => void = () => {};
+    let clickEvent : () => void = () => collapsibleContext.setSelectedReportableKey(reportable.itemKey);
     if(isPerformableReport(reportable)) {
         if(reportable.Phase) {
             reportClass.push('hasPhase');
             reportClass.push(`phase_${reportable.Phase}`);
         }
-        clickEvent = () => collapsibleContext.toggleExpanded(reportable);
+        clickEvent = () => {
+            collapsibleContext.setSelectedReportableKey(reportable.itemKey);
+            collapsibleContext.toggleExpandedByKey(reportable.itemKey);
+        };
     }
     return <div className={reportClass.join(' ')} onClick={clickEvent}>{reportable.Report}</div>
 }
@@ -55,11 +59,18 @@ const getError = (reportable : ReportableModel) => {
     return (<div class="error">This step failed<i>; the exception and stack trace are available in the details view.</i></div>);
 }
 
-const getReportables = (reportable : ReportableModel, isExpanded : boolean) => {
-    if(!isPerformableReport(reportable)) return null;
-    if(!reportable.Reportables?.length) return null;
+const getReportables = (props : FeaturesAndScenariosProps<ReportableModel>, isExpanded : boolean) => {
+    if(!isPerformableReport(props.item)) return null;
+    if(!props.item.Reportables?.length) return null;
+    if(!isExpanded) return null;
 
-    return (isExpanded ? <ol class="reportableList" role="list">{reportable.Reportables.map(x => (<Reportable {...x} key={x.itemKey} />))}</ol> : null);
+    return (
+        <ol class="reportableList" role="list">
+            {props.item.Reportables.map(x => {
+                <Reportable context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
+            })}
+        </ol>
+        );
 }
 
 

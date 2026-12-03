@@ -1,33 +1,34 @@
-import { ScenarioContainerItem, FeatureContainer, ScenarioContainer } from "../../ts/FeaturesAndScenarios";
-import { IdentifierAndNameModel } from "../../ts/ReportLoader";
+import { ScenarioContainerItem, ScenarioContainer } from "../../ts/FeaturesAndScenarios";
 import { Scenario } from "../ScenarioItem";
 import './Feature.scss';
-import { useContext } from "preact/hooks";
-import { ExpandedItemIds } from "../FeaturesAndScenariosLister";
+import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
 import { hyphenateDotNetName } from "../../ts/Utils";
+import { FeatureIdentifier } from "./FeatureIdentifier";
+import { shouldShowId } from "../FeaturesAndScenariosLister";
+import { getIdAndName } from "./getIdAndName";
 
-export const Feature = (props : ScenarioContainerItem) => {
-    const featureIdInfo = getFeatureIdAndName(props);
-    const featureId = (featureIdInfo.IsGeneratedId || featureIdInfo.Id === featureIdInfo.Name)
-        ? null
-        : (<span class="identifier" title="Feature identifier">{featureIdInfo.Id}</span>);
+export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>) => {
+    const featureIdInfo = getIdAndName(props.item);
     const featureClass = ['feature'];
-    const collapsibleContext = useContext(ExpandedItemIds);
-    const isExpanded = collapsibleContext.isExpanded(props);
+    const isExpanded = props.context.expandedKeys.has(props.item.itemKey);
     if(!isExpanded)
         featureClass.push('collapsed');
 
     return (
         <li class={featureClass.join(' ')}>
-            {featureId}
-            <h3 title="Feature name; click to expand/collapse" onClick={() => collapsibleContext.toggleExpanded(props)}>{hyphenateDotNetName(featureIdInfo.Name)}</h3>
-            { isExpanded? <ul role="list">{props.scenarios.map(x => (<Scenario {...x} key={x.itemKey} />))}</ul> : null }
+            {shouldShowId(featureIdInfo) ? <FeatureIdentifier {...featureIdInfo} /> : null}
+            <h3 title="Feature name; click to expand/collapse" onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{hyphenateDotNetName(featureIdInfo.Name)}</h3>
+            {isExpanded
+                ? (
+                    <ul role="list">
+                        {props.item.scenarios.map(x => (
+                            <Scenario context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
+                        ))}
+                    </ul>
+                )
+                : null }
         </li>
     );
 }
 
-const getFeatureIdAndName : (f : ScenarioContainerItem) => IdentifierAndNameModel = (feature) => {
-    return Object.hasOwn(feature, 'feature')
-        ? (feature as FeatureContainer).feature
-        : { Id: null, Name: 'No feature', IsGeneratedId: true };
-}
+

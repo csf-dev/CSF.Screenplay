@@ -11,5 +11,5 @@ export type {
     ScenarioContainerItem,
     Collapsible
 } from './FeaturesAndScenariosModels';
-export { CollapsibleContext } from './CollapsibleContext';
-export type { ControlsCollapsing } from './CollapsibleContext';
+export { FeaturesAndScenariosContext } from './FeaturesAndScenariosContext';
+export type { HasContextForFeaturesAndScenarios } from './FeaturesAndScenariosContext';

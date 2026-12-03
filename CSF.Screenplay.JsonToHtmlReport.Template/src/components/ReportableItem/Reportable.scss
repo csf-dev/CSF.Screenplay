@@ -36,6 +36,10 @@
         color: #C00;
     }
 }
+.reportable.selected > .report {
+    background: #FFD;
+    outline: 1px solid #EEB;
+}
 
 .reportable::before {
     content: '▼';

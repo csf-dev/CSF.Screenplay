@@ -1,16 +1,14 @@
 import { RenderableProps } from 'preact';
 import { DetailsPaneToggleButton } from './ToggleButton';
 import './DetailsPane.scss';
-import { useContext } from 'preact/hooks';
-import { DetailsPaneControls } from '../MainContent';
+import { MainContentProps } from '../MainContent';
 
-type DetailsPaneProps = RenderableProps<{}>
+type DetailsPaneRenderableProps = RenderableProps<MainContentProps<any>>
 
-export const DetailsPane = (props : DetailsPaneProps) => {
-    const controller = useContext(DetailsPaneControls);
+export const DetailsPane = (props : DetailsPaneRenderableProps) => {
     return (
-        <aside id="detailsPane" class={controller.isOpen ? 'open' : 'closed'}>
-            <DetailsPaneToggleButton isOpen={controller.isOpen} toggle={controller.toggle} />
+        <aside id="detailsPane" class={props.shared.detailsPaneExpanded ? 'open' : 'closed'}>
+            <DetailsPaneToggleButton isOpen={props.shared.detailsPaneExpanded} toggle={() => props.shared.setDetailsPaneExpanded(!props.shared.detailsPaneExpanded)} />
             <div id="detailsContent">
                 <h2>Details panel</h2>
                 {props.children}
