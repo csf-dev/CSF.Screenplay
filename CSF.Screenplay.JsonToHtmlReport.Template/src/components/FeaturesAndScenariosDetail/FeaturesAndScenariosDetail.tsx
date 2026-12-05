@@ -1,6 +1,6 @@
-import { FeaturesAndScenariosData } from "../../ts/FeaturesAndScenarios";
+import { FeaturesAndScenariosData } from "../../ts/ScenarioAggregator";
 import { FeaturesAndScenariosContext } from "../FeaturesAndScenariosLister";
-import { getAllReportables } from "../FeaturesAndScenariosLister/getAllReportables";
+import { getAllReportables } from "./getAllReportables";
 import { ContentProps } from "../MainContent";
 import { AssetsList } from "./AssetsList";
 import { BasicDetail } from "./BasicDetail";

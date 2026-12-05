@@ -2,6 +2,7 @@ import {
     actorCreatedReportKind,
     actorGainedAbilityReportKind,
     actorSpotlitReportKind,
+    PerformableReport,
     performableReportKind,
     ReportableModel,
     spotlightTurnedOffReportKind
@@ -9,7 +10,6 @@ import {
 import { AugmentedPerformableAsset } from "./AugmentedPerformableAsset";
 import { Collapsible } from "./Collapsible";
 import { hyphenateDotNetName } from "./hyphenateDotNetName";
-import { isPerformable } from "./isPerformable";
 import { v4 as uuid } from 'uuid';
 
 export class AugmentedReportableModel implements Collapsible {
@@ -72,4 +72,8 @@ export class AugmentedReportableModel implements Collapsible {
     }
 }
 
+
+const isPerformable: (m: ReportableModel) => m is PerformableReport = (model) => {
+    return model.Kind == performableReportKind;
+};
 

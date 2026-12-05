@@ -2,15 +2,14 @@ import {
     FeaturesAndScenarios,
     FeaturesAndScenariosData,
     ScenarioContainerItem
-} from "../../ts/FeaturesAndScenarios";
+} from "../../ts/ScenarioAggregator";
 import { DetailsPane } from "../DetailsPane";
 import { Feature } from "../FeatureItem";
 import { FeaturesAndScenariosDetail } from "../FeaturesAndScenariosDetail";
-import { MainContentProps } from "../MainContent";
-import './FeaturesAndScenariosLister.scss';
+import { ContentProps } from "../MainContent";
 import { getFeaturesAndScenariosContext } from "./getFeaturesAndScenariosContext";
 
-export const FeaturesAndScenariosLister = (props : MainContentProps<FeaturesAndScenariosData>) => {
+export const FeaturesAndScenariosLister = (props : ContentProps<FeaturesAndScenariosData>) => {
     const allScenarioContainers = getAllScenarioContainers(props.value.featuresAndScenarios);
     const context = getFeaturesAndScenariosContext();
 

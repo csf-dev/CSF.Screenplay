@@ -1,2 +1,3 @@
 export { FeaturesAndScenariosLister } from './FeaturesAndScenariosLister';
-export type { FeaturesAndScenariosProps, FeaturesAndScenariosContext } from './FeaturesAndScenariosProps';
+export type { FeaturesAndScenariosProps } from './FeaturesAndScenariosProps';
+export type { FeaturesAndScenariosContext } from './FeaturesAndScenariosContext';

@@ -1,36 +1,43 @@
-import { AssetsLister } from '../AssetsLister';
-import { ErrorsLister } from '../ErrorsLister';
+// import { AssetsLister } from '../AssetsLister';
+// import { ErrorsLister } from '../ErrorsLister';
+// import { PerformablesLister } from '../PerformablesLister';
 import { FeaturesAndScenariosLister } from '../FeaturesAndScenariosLister';
-import { FeaturesAndScenarios, Assets, Errors, Performables, ViewMode } from '../Navigation';
-import { PerformablesLister } from '../PerformablesLister';
-import { getFeaturesAndScenariosProvider } from '../../ts/FeaturesAndScenarios';
+import { FeaturesAndScenarios, ViewMode } from '../Navigation';
+import { getFeaturesAndScenariosProvider } from '../../ts/ScenarioAggregator';
 import './MainContent.scss';
-import { getMainContentState } from './getMainContentState';
 import { SharedContentState } from './SharedContentState';
 import { MainContentProps } from './MainContentProps';
+import { useState } from 'preact/hooks';
 
 export const MainContentArea = (props : MainContentProps) => {
-    const state = getMainContentState(props);
-    
+    const [viewMode, setViewMode] = useState<ViewMode>(FeaturesAndScenarios);
+    const [detailsPaneExpanded, setDetailsPaneExpanded] = useState(false);
+    const state : SharedContentState = {
+        viewMode,
+        setViewMode,
+        detailsPaneExpanded,
+        setDetailsPaneExpanded,
+        report: props.report,
+        showLitebox: props.showImage
+    };
     const mainContent = getMainContent(state);
-    return (
-        <main id="mainContent">
-            {mainContent}
-        </main>);
+
+    return <main id="mainContent">{mainContent}</main>;
 }
 
 const getMainContent = (state : SharedContentState) => {
     switch(state.viewMode)
     {
     case FeaturesAndScenarios:
-        var provider = getFeaturesAndScenariosProvider();
-        return <FeaturesAndScenariosLister shared={state} value={provider.getFeaturesAndScenarios(state.report)} />
-    case Assets:
-        return (<AssetsLister />);
-    case Errors:
-        return (<ErrorsLister />);
-    case Performables:
-        return (<PerformablesLister />);
+        var featuresAndScenariosData = getFeaturesAndScenariosProvider().getFeaturesAndScenarios(state.report);
+        return <FeaturesAndScenariosLister shared={state} value={featuresAndScenariosData} />
+    // TODO
+    // case Assets:
+    //     return (<AssetsLister />);
+    // case Errors:
+    //     return (<ErrorsLister />);
+    // case Performables:
+    //     return (<PerformablesLister />);
     default:
         throw new Error(`Unexpected view mode: ${state.viewMode}`);
     }

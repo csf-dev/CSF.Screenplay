@@ -1,4 +1,4 @@
-import { ScreenplayReport, PerformableAsset } from '../../ts/AugmentedScreenplayReport';
+import { ScreenplayReport, PerformableAsset } from '../../ts/ReportModels';
 
 export type MainContentProps = {
     report: ScreenplayReport;

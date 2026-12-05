@@ -1,5 +1,5 @@
 import { Component, MouseEventHandler } from "preact";
-import { PerformableAsset } from "../../ts/AugmentedScreenplayReport";
+import { PerformableAsset } from "../../ts/ReportModels";
 import { SharedContentState } from "../MainContent";
 
 export class Asset extends Component<AssetProps> {

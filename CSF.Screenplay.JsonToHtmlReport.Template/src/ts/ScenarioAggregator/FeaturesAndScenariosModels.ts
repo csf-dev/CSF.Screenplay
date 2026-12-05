@@ -1,5 +1,5 @@
-import { IdentifierAndNameModel, PerformanceReport } from "../AugmentedScreenplayReport"
-import { Collapsible } from "../AugmentedScreenplayReport/Collapsible";
+import { IdentifierAndNameModel, PerformanceReport } from "../ReportModels"
+import { Collapsible } from "../ReportModels/Collapsible";
 
 export interface HasScenarios extends Collapsible {
     scenarios: ScenarioContainer[],

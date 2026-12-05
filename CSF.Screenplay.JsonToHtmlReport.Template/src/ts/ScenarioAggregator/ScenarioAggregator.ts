@@ -1,6 +1,6 @@
 import { GetsFeaturesAndScenarios } from "./GetsFeaturesAndScenarios";
 import { FeaturesAndScenarios, HasScenarios, FeatureContainer } from "./FeaturesAndScenariosModels";
-import { ScreenplayReport, IdentifierAndNameModel, PerformanceReport } from "../AugmentedScreenplayReport";
+import { ScreenplayReport, IdentifierAndNameModel, PerformanceReport } from "../ReportModels";
 import { v4 as uuid } from 'uuid';
 
 export class ScenarioAggregator implements GetsFeaturesAndScenarios {

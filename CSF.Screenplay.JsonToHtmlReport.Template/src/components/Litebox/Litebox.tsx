@@ -1,6 +1,6 @@
 import { LiteboxProps } from "./LiteboxProps";
 import './Litebox.scss';
-import { PerformableAsset } from "../../ts/AugmentedScreenplayReport";
+import { PerformableAsset } from "../../ts/ReportModels";
 
 export const Litebox = (props : LiteboxProps) => {
     return (

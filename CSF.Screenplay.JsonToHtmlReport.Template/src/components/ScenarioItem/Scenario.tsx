@@ -1,4 +1,4 @@
-import { ScenarioContainer } from "../../ts/FeaturesAndScenarios";
+import { ScenarioContainer } from "../../ts/ScenarioAggregator";
 import { failedOutcome } from "../../ts/ReportLoader";
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
 import { Reportable } from "../ReportableItem";
@@ -14,20 +14,20 @@ export const Scenario = (props : FeaturesAndScenariosProps<ScenarioContainer>) =
 
     return (
         <li className={scenarioClass.join(' ')}>
-            {props.item.scenario.hasDistinctId ? <ScenarioIdentifier {...props.item.scenario} /> : null}
-            <h4 title="Scenario name; click to expand/collapse" onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{props.item.scenario.getHyphenatedName()}</h4>
-            {getReportables(props, isExpanded)}
+            {props.item.scenario.hasDistinctId ? ScenarioIdentifier(props.item.scenario) : null}
+            <h4 title="Scenario name; click to expand/collapse"
+                onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{props.item.scenario.getHyphenatedName()}</h4>
+            {
+                isExpanded
+                    ? (
+                        <ol class="reportableList" role="list">{props.item.performance.Reportables.map(x =>
+                            (
+                                <Reportable context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
+                            ))}
+                        </ol>
+                    )
+                    : null
+            }
         </li>
-    );
-}
-
-const getReportables = (props : FeaturesAndScenariosProps<ScenarioContainer>, isExpanded : boolean) => {
-    if(!isExpanded) return null;
-    return (
-        <ol class="reportableList" role="list">{props.item.performance.Reportables.map(x =>
-            (
-                <Reportable context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
-            ))}
-        </ol>
     );
 }

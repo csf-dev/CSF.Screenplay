@@ -1,4 +1,4 @@
-import { ScenarioContainerItem } from "../../ts/FeaturesAndScenarios";
+import { ScenarioContainerItem } from "../../ts/ScenarioAggregator";
 import { Scenario } from "../ScenarioItem";
 import './Feature.scss';
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";

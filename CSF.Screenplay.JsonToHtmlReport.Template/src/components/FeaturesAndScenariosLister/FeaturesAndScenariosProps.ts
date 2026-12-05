@@ -1,4 +1,4 @@
-import { FeaturesAndScenariosData } from "../../ts/FeaturesAndScenarios";
+import { FeaturesAndScenariosData } from "../../ts/ScenarioAggregator";
 import { SharedContentState } from "../MainContent";
 import { FeaturesAndScenariosContext } from "./FeaturesAndScenariosContext";
 

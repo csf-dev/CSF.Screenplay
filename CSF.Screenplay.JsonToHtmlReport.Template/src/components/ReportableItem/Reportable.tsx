@@ -1,4 +1,4 @@
-import { ReportableModel } from "../../ts/AugmentedScreenplayReport";
+import { ReportableModel } from "../../ts/ReportModels";
 import './Reportable.scss';
 import { FeaturesAndScenariosProps, FeaturesAndScenariosContext } from "../FeaturesAndScenariosLister";
 import { ReportableBadge } from "./Badge";

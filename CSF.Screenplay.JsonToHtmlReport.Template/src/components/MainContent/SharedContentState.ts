@@ -1,6 +1,5 @@
-import { PerformableAsset, ScreenplayReport } from "../../ts/AugmentedScreenplayReport";
+import { PerformableAsset, ScreenplayReport } from "../../ts/ReportModels";
 import { ViewMode } from "../Navigation";
-
 
 export type SharedContentState = {
     viewMode: ViewMode;

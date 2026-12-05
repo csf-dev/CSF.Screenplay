@@ -1,4 +1,4 @@
-import { ReportableModel, ScreenplayReport } from "../../ts/AugmentedScreenplayReport";
+import { ReportableModel, ScreenplayReport } from "../../ts/ReportModels";
 
 let cachedReportables : Map<string,ReportableModel> | null = null;
 

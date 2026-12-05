@@ -1,4 +1,4 @@
-import { ReportableModel } from "../../ts/AugmentedScreenplayReport";
+import { ReportableModel } from "../../ts/ReportModels";
 
 export const Exception = (props : ReportableModel) => {
     return (

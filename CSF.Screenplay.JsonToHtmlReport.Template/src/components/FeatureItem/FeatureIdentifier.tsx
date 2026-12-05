@@ -1,5 +1,5 @@
-import { IdentifierAndNameModel } from "../../ts/AugmentedScreenplayReport";
+import { IdentifierAndNameModel } from "../../ts/ReportModels";
 
 export const FeatureIdentifier = (props: IdentifierAndNameModel) => {
-    return <span class="identifier" title="Feature identifier">{props.getHyphenatedId}</span>;
+    return <span class="identifier" title="Feature identifier">{props.getHyphenatedId()}</span>;
 };

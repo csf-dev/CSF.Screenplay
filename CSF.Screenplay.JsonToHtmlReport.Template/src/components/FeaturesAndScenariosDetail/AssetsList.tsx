@@ -1,4 +1,4 @@
-import { ReportableModel } from "../../ts/AugmentedScreenplayReport";
+import { ReportableModel } from "../../ts/ReportModels";
 import { SharedContentState } from "../MainContent";
 import { Asset } from "./Asset";
 

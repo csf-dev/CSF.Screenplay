@@ -6,9 +6,10 @@ import { ContentProps } from '../MainContent';
 type DetailsPaneRenderableProps = RenderableProps<ContentProps<any>>
 
 export const DetailsPane = (props : DetailsPaneRenderableProps) => {
+    const isExpanded = props.shared.detailsPaneExpanded
     return (
-        <aside id="detailsPane" class={props.shared.detailsPaneExpanded ? 'open' : 'closed'}>
-            <DetailsPaneToggleButton isOpen={props.shared.detailsPaneExpanded} toggle={() => props.shared.setDetailsPaneExpanded(!props.shared.detailsPaneExpanded)} />
+        <aside id="detailsPane" class={isExpanded ? 'open' : 'closed'}>
+            <DetailsPaneToggleButton isOpen={isExpanded} toggle={() => props.shared.setDetailsPaneExpanded(!isExpanded)} />
             <div id="detailsContent">
                 <h2>Details panel</h2>
                 {props.children}

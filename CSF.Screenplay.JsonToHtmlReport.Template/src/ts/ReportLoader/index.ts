@@ -11,7 +11,7 @@ export type {
     ReportableKind,
     PerformanceState,
     ReportMetadata
-} from "./ReportModel";
+} from "./RawReportModels";
 export {
     performableReportKind,
     actorCreatedReportKind,
@@ -23,4 +23,4 @@ export {
     successOutcome,
     failedOutcome,
     completedOutcome
-} from './ReportModel';
+} from './RawReportModels';

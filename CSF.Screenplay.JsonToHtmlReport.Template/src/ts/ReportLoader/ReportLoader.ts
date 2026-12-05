@@ -1,5 +1,5 @@
-import { ScreenplayReport } from "../AugmentedScreenplayReport";
-import type { ScreenplayReport as ReportModel } from "./ReportModel";
+import { ScreenplayReport } from "../ReportModels";
+import type { ScreenplayReport as ReportModel } from "./RawReportModels";
 import { LoadsReport } from "./LoadsReport";
 
 export class ReportLoader implements LoadsReport {

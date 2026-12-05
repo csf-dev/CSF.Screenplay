@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../LoadingSpinner"; 
 import { Litebox } from "../Litebox";
 import { Header } from "../Header";
-import { PerformableAsset } from "../../ts/AugmentedScreenplayReport";
+import { PerformableAsset } from "../../ts/ReportModels";
 import { MainContentArea } from "../MainContent";
 import { AppProps } from "./AppProps";
 import './App.scss';

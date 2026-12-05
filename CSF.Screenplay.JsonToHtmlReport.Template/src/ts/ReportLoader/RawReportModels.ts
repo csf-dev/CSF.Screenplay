@@ -1,4 +1,4 @@
-import { Collapsible } from "../AugmentedScreenplayReport";
+import { Collapsible } from "../ReportModels";
 
 /**
  * This type and those which are used in its object graph should be kept in-sync with the C# types of the same names.

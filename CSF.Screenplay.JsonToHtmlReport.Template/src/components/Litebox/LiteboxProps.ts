@@ -1,4 +1,4 @@
-import { PerformableAsset } from "../../ts/AugmentedScreenplayReport";
+import { PerformableAsset } from "../../ts/ReportModels";
 
 export type LiteboxProps = {
     selectedImage: PerformableAsset;
