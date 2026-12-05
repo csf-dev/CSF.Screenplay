@@ -8,8 +8,10 @@ export type {
     ReportableModel,
     PerformableReport,
     PerformableAsset,
-    ReportableKind
-} from "./ScreenplayReport";
+    ReportableKind,
+    PerformanceState,
+    ReportMetadata
+} from "./ReportModel";
 export {
     performableReportKind,
     actorCreatedReportKind,
@@ -21,4 +23,4 @@ export {
     successOutcome,
     failedOutcome,
     completedOutcome
-} from './ScreenplayReport';
+} from './ReportModel';

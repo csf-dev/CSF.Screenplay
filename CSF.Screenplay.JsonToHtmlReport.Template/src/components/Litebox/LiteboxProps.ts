@@ -1,8 +1,6 @@
-import { ImageInfo } from "../../ts/Assets/ImageInfo"
+import { PerformableAsset } from "../../ts/AugmentedScreenplayReport";
 
 export type LiteboxProps = {
-    active : boolean,
-    image : ImageInfo
-    downloadClicked: () => void,
-    closeClicked: () => void
-}
+    selectedImage: PerformableAsset;
+    close: () => void;
+};

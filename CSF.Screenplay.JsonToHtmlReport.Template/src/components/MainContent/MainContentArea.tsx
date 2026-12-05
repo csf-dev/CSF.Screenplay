@@ -3,36 +3,28 @@ import { ErrorsLister } from '../ErrorsLister';
 import { FeaturesAndScenariosLister } from '../FeaturesAndScenariosLister';
 import { FeaturesAndScenarios, Assets, Errors, Performables, ViewMode } from '../Navigation';
 import { PerformablesLister } from '../PerformablesLister';
-import { AppProps } from '../App';
 import { getFeaturesAndScenariosProvider } from '../../ts/FeaturesAndScenarios';
 import './MainContent.scss';
-import { DetailsPane } from '../DetailsPane';
-import { ControlsDetailsPane, DetailsPaneController } from '../../ts/DetailsPane';
-import { useState } from 'preact/hooks';
 import { getMainContentState } from './getMainContentState';
+import { SharedContentState } from './SharedContentState';
+import { MainContentProps } from './MainContentProps';
 
-export const DetailsPaneControls = createContext<ControlsDetailsPane>(null!);
-
-export const MainContentArea = (props : AppProps) => {
-    if(!props.report) return null;
-
-    const state = getMainContentState(props.report);
+export const MainContentArea = (props : MainContentProps) => {
+    const state = getMainContentState(props);
     
-    const mainContent = getMainContent(props);
-    const detailsContent = getDetailsContent(props);
+    const mainContent = getMainContent(state);
     return (
         <main id="mainContent">
-            <DetailsPaneControls.Provider value={new DetailsPaneController()}>
-                {mainContent}
-                
-            </DetailsPaneControls.Provider>
+            {mainContent}
         </main>);
 }
 
-const getMainContent = (props : AppProps) => {
-    switch(props.viewMode)
+const getMainContent = (state : SharedContentState) => {
+    switch(state.viewMode)
     {
     case FeaturesAndScenarios:
+        var provider = getFeaturesAndScenariosProvider();
+        return <FeaturesAndScenariosLister shared={state} value={provider.getFeaturesAndScenarios(state.report)} />
     case Assets:
         return (<AssetsLister />);
     case Errors:
@@ -40,6 +32,6 @@ const getMainContent = (props : AppProps) => {
     case Performables:
         return (<PerformablesLister />);
     default:
-        throw new Error(`Unexpected view mode: ${props.viewMode}`);
+        throw new Error(`Unexpected view mode: ${state.viewMode}`);
     }
 }

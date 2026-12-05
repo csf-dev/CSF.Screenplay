@@ -1,4 +1,4 @@
-import { ScreenplayReport } from "../ReportLoader";
+import { ScreenplayReport } from "../AugmentedScreenplayReport";
 import { FeaturesAndScenariosData } from "./FeaturesAndScenariosData";
 import { GetsFeaturesAndScenariosData } from "./GetsFeaturesAndScenariosData";
 

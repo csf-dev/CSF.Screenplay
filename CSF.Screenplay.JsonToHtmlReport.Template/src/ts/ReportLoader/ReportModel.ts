@@ -5,13 +5,13 @@ import { Collapsible } from "../FeaturesAndScenarios";
  * Those are found in the `CSF.Screenplay` project, in the directory `ReportModel`.
  */
 export interface ScreenplayReport {
-    Metadata : ReportMetadata,
-    Performances : PerformanceReport[]
+    get Metadata() : ReportMetadata,
+    get Performances() : PerformanceReport[]
 }
 
 export interface ReportMetadata {
-    Timestamp : string,
-    ReportVersion : string,
+    get Timestamp() : string,
+    get ReportVersion() : string,
 }
 
 export const
@@ -31,16 +31,16 @@ export type PerformanceState = typeof notStartedOutcome
                              | typeof completedOutcome;
 
 export interface PerformanceReport {
-    NamingHierarchy : IdentifierAndNameModel[],
-    Outcome : PerformanceState,
-    Reportables : ReportableModel[],
-    Started : string,
+    get NamingHierarchy() : IdentifierAndNameModel[],
+    get Outcome() : PerformanceState,
+    get Reportables() : ReportableModel[],
+    get Started() : string,
 }
 
 export interface IdentifierAndNameModel {
-    Id : string | null,
-    Name : string | null,
-    IsGeneratedId : boolean
+    get Id() : string | null,
+    get Name() : string | null,
+    get IsGeneratedId() : boolean
 }
 
 export const
@@ -51,46 +51,46 @@ export const
     performableReportKind = 'PerformableReport';
 
 interface ReportableModelBase extends Collapsible {
-    Report : string,
-    Actor : string,
-    Started : string,
+    get Report() : string,
+    get Actor() : string,
+    get Started() : string,
 }
 
 export interface ActorCreatedReport extends ReportableModelBase {
-    Kind : typeof actorCreatedReportKind
+    get Kind() : typeof actorCreatedReportKind
 }
 
 export interface ActorGainedAbilityReport extends ReportableModelBase {
-    Kind : typeof actorGainedAbilityReportKind
+    get Kind() : typeof actorGainedAbilityReportKind
 }
 
 export interface ActorSpotlitReport extends ReportableModelBase {
-    Kind : typeof actorSpotlitReportKind
+    get Kind() : typeof actorSpotlitReportKind
 }
 
 export interface SpotlightTurnedOffReport extends ReportableModelBase {
-    Kind : typeof spotlightTurnedOffReportKind
+    get Kind() : typeof spotlightTurnedOffReportKind
 }
 
 export interface PerformableReport extends ReportableModelBase {
-    Kind : typeof performableReportKind,
-    Type : string,
-    Phase : string,
-    Ended : string,
-    Result : string,
-    HasResult : boolean,
-    Exception : string,
-    ExceptionIsBubbling : boolean,
-    Assets : PerformableAsset[],
-    Reportables: ReportableModel[]
+    get Kind() : typeof performableReportKind,
+    get Type() : string,
+    get Phase() : string,
+    get Ended() : string,
+    get Result() : string,
+    get HasResult() : boolean,
+    get Exception() : string,
+    get ExceptionIsBubbling() : boolean,
+    get Assets() : PerformableAsset[],
+    get Reportables() : ReportableModel[]
 }
 
 export interface PerformableAsset {
-    ContentType : string,
-    Path : string,
-    Data : string,
-    Name : string,
-    Summary : string
+    get ContentType() : string,
+    get Path() : string,
+    get Data() : string,
+    get Name() : string,
+    get Summary() : string
 }
 
 export type ReportableModel =

@@ -1,11 +1,11 @@
 import { useState } from "preact/hooks";
 import { FeaturesAndScenarios, ViewMode } from "../Navigation";
-import { ScreenplayReport } from "../../ts/ReportLoader";
-import { MainContentState } from "./MainContentState";
+import { SharedContentState } from "./SharedContentState";
+import { MainContentProps } from "./MainContentProps";
 
-export const getMainContentState : (r : ScreenplayReport) => MainContentState = (report : ScreenplayReport) => {
+export const getMainContentState : (p : MainContentProps) => SharedContentState = (props) => {
     const [viewMode, setViewMode] = useState<ViewMode>(FeaturesAndScenarios);
     const [detailsPaneExpanded, setDetailsPaneExpanded] = useState(false);
-    return {viewMode, setViewMode, detailsPaneExpanded, setDetailsPaneExpanded, report};
+    return {viewMode, setViewMode, detailsPaneExpanded, setDetailsPaneExpanded, report: props.report!, showLitebox: props.showImage};
 }
 

@@ -7,7 +7,6 @@ import { getReportLoader } from "../../ts/ReportLoader";
 const
     appElementId = 'app',
     reportContentId = 'reportSrc';
-const defaultViewMode = FeaturesAndScenarios;
 
 export const startApp = async () => {
     const
@@ -15,10 +14,10 @@ export const startApp = async () => {
         reportContent = getElementByIdNotNull(reportContentId);
 
     // Initial render, before the report is loaded
-    render(<App viewMode={defaultViewMode} />, appElement);
+    render(<App />, appElement);
     const reportLoader = getReportLoader();
     const report = await reportLoader.loadJson(reportContent.textContent);
 
     // Render again, with the report
-    render(<App viewMode={defaultViewMode} report={report} />, appElement);
+    render(<App report={report} />, appElement);
 }

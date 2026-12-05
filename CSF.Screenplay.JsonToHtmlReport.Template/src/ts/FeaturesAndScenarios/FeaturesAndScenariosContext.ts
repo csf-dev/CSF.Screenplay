@@ -1,5 +1,5 @@
 import { Dispatch, StateUpdater, useReducer, useState } from "preact/hooks";
-import { Collapsible } from "./FeaturesAndScenariosModels"
+import { Collapsible } from "../AugmentedScreenplayReport/Collapsible";
 
 export interface HasContextForFeaturesAndScenarios {
     get selectedReportableKey() : string | null,

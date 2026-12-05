@@ -1,9 +1,9 @@
 import { RenderableProps } from 'preact';
 import { DetailsPaneToggleButton } from './ToggleButton';
 import './DetailsPane.scss';
-import { MainContentProps } from '../MainContent';
+import { ContentProps } from '../MainContent';
 
-type DetailsPaneRenderableProps = RenderableProps<MainContentProps<any>>
+type DetailsPaneRenderableProps = RenderableProps<ContentProps<any>>
 
 export const DetailsPane = (props : DetailsPaneRenderableProps) => {
     return (

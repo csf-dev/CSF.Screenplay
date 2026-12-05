@@ -1,1 +1,1 @@
-export { LiteboxContainer as Litebox } from './Litebox.container';
+export { Litebox } from './Litebox';

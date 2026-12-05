@@ -1,10 +1,8 @@
-import { ScenarioContainerItem, ScenarioContainer } from "../../ts/FeaturesAndScenarios";
+import { ScenarioContainerItem } from "../../ts/FeaturesAndScenarios";
 import { Scenario } from "../ScenarioItem";
 import './Feature.scss';
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
-import { hyphenateDotNetName } from "../../ts/Utils";
 import { FeatureIdentifier } from "./FeatureIdentifier";
-import { shouldShowId } from "../FeaturesAndScenariosLister";
 import { getIdAndName } from "./getIdAndName";
 
 export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>) => {
@@ -16,8 +14,8 @@ export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>
 
     return (
         <li class={featureClass.join(' ')}>
-            {shouldShowId(featureIdInfo) ? <FeatureIdentifier {...featureIdInfo} /> : null}
-            <h3 title="Feature name; click to expand/collapse" onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{hyphenateDotNetName(featureIdInfo.Name)}</h3>
+            {featureIdInfo.hasDistinctId ? FeatureIdentifier(featureIdInfo) : null}
+            <h3 title="Feature name; click to expand/collapse" onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{featureIdInfo.getHyphenatedName()}</h3>
             {isExpanded
                 ? (
                     <ul role="list">

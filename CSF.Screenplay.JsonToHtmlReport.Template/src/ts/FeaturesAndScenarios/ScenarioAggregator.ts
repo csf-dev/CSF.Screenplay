@@ -1,54 +1,58 @@
 import { GetsFeaturesAndScenarios } from "./GetsFeaturesAndScenarios";
 import { FeaturesAndScenarios, HasScenarios, FeatureContainer } from "./FeaturesAndScenariosModels";
-import { ScreenplayReport, IdentifierAndNameModel, PerformanceReport, PerformableReport, ReportableModel, performableReportKind } from "../ReportLoader";
+import { ScreenplayReport, IdentifierAndNameModel, PerformanceReport } from "../AugmentedScreenplayReport";
 import { v4 as uuid } from 'uuid';
 
 export class ScenarioAggregator implements GetsFeaturesAndScenarios {
     getScenariosByFeature(report : ScreenplayReport) : FeaturesAndScenarios {
-        return report.Performances.reduce((accumulator : FeaturesAndScenarios, performance) => {
-            const names = performance.NamingHierarchy;
-            const feature = this.#getFeature(names);
-            const scenario = this.#getScenario(names);
-            this.#addKeysRecursively(performance);
-            const scenarioContainer = { scenario, performance, itemKey: uuid() };            
-            const featureContainer = this.#getFeatureContainer(accumulator, feature);
-            
-            featureContainer.scenarios.push(scenarioContainer);
-            return accumulator;
-        }, { features: {}, noFeatureScenarios: { scenarios: [], itemKey: uuid() } });
+        return report.Performances.reduce((acc : FeaturesAndScenarios, perf) => this.#reducePerformance(acc, perf),
+                                          { features: {}, noFeatureScenarios: { scenarios: [], itemKey: uuid() } });
     }
 
-    #getFeature(names : IdentifierAndNameModel[]) : IdentifierAndNameModel {
-        return names.length > 1
-            ? names.at(-2)!
-            : { Id: null, Name: "No Feature", IsGeneratedId: true };
+    #reducePerformance(accumulator : FeaturesAndScenarios, performance : PerformanceReport) {
+        const acc = {...accumulator};
+        const names = performance.NamingHierarchy;
+        const feature = this.#getFeature(names);
+        const scenario = this.#getScenario(names);
+        const scenarioContainer = { scenario, performance, itemKey: uuid() };            
+        const featureContainer = this.#getFeatureContainer(acc, feature);
+        
+        featureContainer.scenarios.push(scenarioContainer);
+        return acc;
     }
 
-    #getScenario(names : IdentifierAndNameModel[]) : IdentifierAndNameModel {
-        if (names.length > 0) return names.at(-1)!;
-        return { Id: uuid(), Name: "No Scenario", IsGeneratedId: true };
+    /**
+     * Gets the {@link IdentifierAndNameModel} which is one-step removed from the end of the naming
+     * hierarchy, if it exists.
+     * 
+     * @param names The naming hierarchy for the current scenario
+     * @returns The feature-name model, or an artificial 'No feature' feature.
+     */
+    #getFeature(names : readonly IdentifierAndNameModel[]) : IdentifierAndNameModel {
+        return names.length > 1 ? names.at(-2)! : IdentifierAndNameModel.create('No feature', true);
+    }
+
+    /**
+     * Gets the {@link IdentifierAndNameModel} which is at the end of the naming
+     * hierarchy, if it exists.
+     * 
+     * @param names The naming hierarchy for the current scenario
+     * @returns The scenario-name model, or an artificial 'No scenario' scenario.
+     */
+    #getScenario(names : readonly IdentifierAndNameModel[]) : IdentifierAndNameModel {
+        return names.length > 0 ? names.at(-1)! : IdentifierAndNameModel.create('No scenario');
     }
 
     #getFeatureContainer(accumulator : FeaturesAndScenarios, feature : IdentifierAndNameModel) : HasScenarios | FeatureContainer {
-        if (feature.Id === null) return accumulator.noFeatureScenarios;
+        if (feature.Id === null) return { scenarios: [...accumulator.noFeatureScenarios.scenarios], itemKey: accumulator.noFeatureScenarios.itemKey };
         const featureId = feature.Id;
         if (Object.hasOwn(accumulator.features, featureId)) return accumulator.features[featureId];
-        accumulator.features[featureId] = this.#createFeatureContainer(feature);
+        accumulator.features = {...accumulator.features, [featureId]: this.#createFeatureContainer(feature)};
         return accumulator.features[featureId];
     }
 
     #createFeatureContainer(feature : IdentifierAndNameModel) : FeatureContainer {
-        return { feature: { Id: feature.Id, Name: feature.Name, IsGeneratedId: feature.IsGeneratedId }, itemKey: uuid(), scenarios: [] };
-    }
-
-    #addKeysRecursively(report : PerformanceReport) {
-        const openList = [...report.Reportables];
-        for(let current = openList.pop() ; !!current; current = openList.pop()) {
-            current.itemKey = uuid();
-
-            if(current.Kind == performableReportKind && current.Reportables)
-                openList.push(...current.Reportables);
-        }
+        return { feature, itemKey: uuid(), scenarios: [] };
     }
 }
 

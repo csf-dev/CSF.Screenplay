@@ -1,4 +1,4 @@
-import { ScreenplayReport } from "../ReportLoader"
+import { ScreenplayReport } from "../AugmentedScreenplayReport"
 import { CachingFeaturesAndScenariosDecorator } from "./CachingFeaturesAndScenariosDecorator";
 import { FeaturesAndScenariosData } from "./FeaturesAndScenariosData"
 import { GetsFeaturesAndScenarios } from "./GetsFeaturesAndScenarios"
