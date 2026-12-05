@@ -1,4 +1,4 @@
-import { FeaturesAndScenariosContext } from "./FeaturesAndScenariosProps";
+import { FeaturesAndScenariosContext } from "./FeaturesAndScenariosContext";
 import { useState } from "preact/hooks";
 
 export const getFeaturesAndScenariosContext : () => FeaturesAndScenariosContext = () => {

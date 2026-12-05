@@ -4,3 +4,4 @@ export { AugmentedPerformableAsset as PerformableAsset } from './AugmentedPerfor
 export { AugmentedPerformanceReport as PerformanceReport } from './AugmentedPerformanceReport';
 export { AugmentedReportableModel as ReportableModel } from './AugmentedReportableModel';
 export { AugmentedReportMetadata as ReportMetadata } from './AugmentedReportMetadata';
+export type { Collapsible } from './Collapsible';

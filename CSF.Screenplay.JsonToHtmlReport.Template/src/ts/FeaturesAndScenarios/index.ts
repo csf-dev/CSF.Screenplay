@@ -8,8 +8,5 @@ export type {
     FeatureList,
     HasScenarios,
     ScenarioContainer,
-    ScenarioContainerItem,
-    Collapsible
+    ScenarioContainerItem
 } from './FeaturesAndScenariosModels';
-export { FeaturesAndScenariosContext } from './FeaturesAndScenariosContext';
-export type { HasContextForFeaturesAndScenarios } from './FeaturesAndScenariosContext';

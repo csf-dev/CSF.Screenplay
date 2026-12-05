@@ -1,18 +1,11 @@
 import { FeaturesAndScenariosData } from "../../ts/FeaturesAndScenarios";
-import { MainContentState } from "../MainContent";
+import { SharedContentState } from "../MainContent";
+import { FeaturesAndScenariosContext } from "./FeaturesAndScenariosContext";
 
 export type FeaturesAndScenariosProps<T extends {}> = {
     item : T,
-    shared : MainContentState,
+    shared : SharedContentState,
     featuresAndScenarios : FeaturesAndScenariosData,
     context : FeaturesAndScenariosContext,
 }
 
-export type FeaturesAndScenariosContext = {
-    selectedReportableKey : string | null,
-    setSelectedReportableKey(key : string) : void,
-    expandedKeys : Set<string>,
-    expandByKey(key : string) : void,
-    collapseByKey(key : string) : void,
-    toggleExpandedByKey(key : string) : void,
-}
