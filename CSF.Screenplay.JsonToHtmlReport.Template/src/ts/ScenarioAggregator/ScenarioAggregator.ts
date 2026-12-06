@@ -44,7 +44,7 @@ export class ScenarioAggregator implements GetsFeaturesAndScenarios {
     }
 
     #getFeatureContainer(accumulator : FeaturesAndScenarios, feature : IdentifierAndNameModel) : HasScenarios | FeatureContainer {
-        if (feature.Id === null) return { scenarios: [...accumulator.noFeatureScenarios.scenarios], itemKey: accumulator.noFeatureScenarios.itemKey };
+        if (feature.Id === null) return accumulator.noFeatureScenarios;
         const featureId = feature.Id;
         if (Object.hasOwn(accumulator.features, featureId)) return accumulator.features[featureId];
         accumulator.features = {...accumulator.features, [featureId]: this.#createFeatureContainer(feature)};

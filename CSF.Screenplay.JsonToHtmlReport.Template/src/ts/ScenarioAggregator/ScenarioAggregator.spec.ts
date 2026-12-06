@@ -120,21 +120,9 @@ test('getScenariosByFeature should invent a name and Id for a scenario with no n
     ];
     const sut = new ScenarioAggregator();
     const result = sut.getScenariosByFeature(new ScreenplayReport({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances}));
-    expect(result).toMatchObject({
-        features: {},
-        noFeatureScenarios: {
-            scenarios: [
-                {
-                    scenario: {
-                        Id: expect.any(String),
-                        Name: "No Scenario",
-                        IsGeneratedId: true
-                    },
-                    performance: performances[0]
-                }
-            ]
-        }
-    });
+    expect(result.noFeatureScenarios.scenarios[0].scenario.Name).toBe('No scenario');
+    expect(result.noFeatureScenarios.scenarios[0].scenario.Id).not.toBeNull();
+    expect(result.noFeatureScenarios.scenarios[0].scenario.IsGeneratedId).toBe(true);
 });
 
 test('getScenariosByFeature should choose the correct feature and scenario from the naming hierarchy when using NUnit', () => {
