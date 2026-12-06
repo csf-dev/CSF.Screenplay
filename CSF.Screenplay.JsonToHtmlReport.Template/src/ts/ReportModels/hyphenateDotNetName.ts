@@ -1,8 +1,7 @@
 const dotnetNamespaceQualifiedNameMatcher = /^\w+(?:\.\w+)+$/i;
-const noName = 'No name';
 
-export const hyphenateDotNetName : (n : string | null) => string = (name) => {
-    if(!name) return noName;
+export const hyphenateDotNetName : (n : string | null) => string | null = (name) => {
+    if(!name) return null;
     if(!looksLikeDotnetNamespaceQualifiedName(name)) return name;
     const nameParts = name.split('.');
     return nameParts.reduce((acc, next, idx) => idx == 0 ? acc + next : acc + '.\u00ad' + next, '');
