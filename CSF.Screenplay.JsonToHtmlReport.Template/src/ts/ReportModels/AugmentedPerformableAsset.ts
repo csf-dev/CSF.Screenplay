@@ -48,7 +48,7 @@ export class AugmentedPerformableAsset {
     }
 
     #getBytes() {
-        const binaryData = atob(this.#asset.Data);
+        const binaryData = atob(this.#asset.Data!);
         const buffer = new Uint8Array(binaryData.length);
         for (let i = 0; i < binaryData.length; i++) {
             buffer[i] = binaryData.codePointAt(i)!;

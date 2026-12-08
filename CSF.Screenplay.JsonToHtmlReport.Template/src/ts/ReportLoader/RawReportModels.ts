@@ -87,8 +87,8 @@ export interface PerformableReport extends ReportableModelBase {
 
 export interface PerformableAsset {
     get ContentType() : string,
-    get Path() : string,
-    get Data() : string,
+    get Path() : string | null,
+    get Data() : string | null,
     get Name() : string,
     get Summary() : string
 }

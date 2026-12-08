@@ -45,15 +45,15 @@ export class AugmentedReportableModel implements Collapsible {
     get isPerformable() { return isPerformable(this.#reportable); }
     get Phase() : string | null {
         if(isPerformable(this.#reportable) && !!this.#reportable.Phase) return this.#reportable.Phase;
-        return this.#parent?.hasPhase ? this.#parent.Phase : null;
+        return this.#parent?.Phase || null;
     }
-    get hasPhase() : boolean { return !!this.Phase || !!(this.#parent?.hasPhase); }
+    get hasPhase() : boolean { return !!this.Phase; }
     get Ended() { return isPerformable(this.#reportable) ? this.#reportable.Ended : null; }
     get Result() { return isPerformable(this.#reportable) ? this.#reportable.Result : null; }
     get HasResult() { return isPerformable(this.#reportable) ? this.#reportable.HasResult : false; }
     get Exception() { return isPerformable(this.#reportable) ? this.#reportable.Exception : null; }
     get ExceptionIsBubbling() { return isPerformable(this.#reportable) ? this.#reportable.ExceptionIsBubbling : false; }
-    get hasOwnException() { return this.Exception && !this.ExceptionIsBubbling; }
+    get hasOwnException() { return !!this.Exception && !this.ExceptionIsBubbling; }
     get Assets() { return this.#assets; }
     get hasAssets() { return this.#assets.length; }
     get Reportables() { return this.#containedReportables; }
