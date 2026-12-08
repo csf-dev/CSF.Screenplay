@@ -18,7 +18,7 @@ export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>
             <h3 title="Feature name; click to expand/collapse" onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{featureIdInfo.getHyphenatedName()}</h3>
             {isExpanded
                 ? (
-                    <ul role="list">
+                    <ul role="list" aria-label="List of scenarios">
                         {props.item.scenarios.map(x => (
                             <Scenario context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
                         ))}

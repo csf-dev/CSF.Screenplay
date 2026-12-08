@@ -17,7 +17,7 @@ export const FeaturesAndScenariosLister = (props : ContentProps<FeaturesAndScena
         <>
             <section id="featuresAndScenarios">
                     <h2>Features &amp; scenarios</h2>
-                    <ul class="featureList" role="list">
+                    <ul class="featureList" role="list" aria-label="List of features">
                         {allScenarioContainers.map(x => (
                             <Feature item={x} context={context} featuresAndScenarios={props.value} shared={props.shared} key={x.itemKey} />
                         ))}
