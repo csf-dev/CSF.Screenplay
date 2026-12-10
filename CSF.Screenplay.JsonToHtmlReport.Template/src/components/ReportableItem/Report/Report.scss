@@ -1,0 +1,33 @@
+@use '../../scss/variables' as vars;
+
+.reportable {
+    >.report.hasPhase::before {
+        color: #888;
+    }
+    >.report.phase_Given::before {
+        content: 'Given ';
+    }
+    >.report.phase_When::before {
+        content: 'When ';
+    }
+    >.report.phase_Then::before {
+        content: 'Then ';
+    }
+    >.report {
+        cursor: pointer;
+        min-height: vars.$comfortableSpacing;
+    }
+}
+.reportable.selected > .report {
+    background: #FFD;
+    outline: 1px solid #EEB;
+}
+.reportable.non_collapsible > .report {
+    cursor: text;
+}
+
+@media (pointer: fine) {
+    .reportable > .report {
+        min-height: vars.$condensedSpacing;
+    }
+}

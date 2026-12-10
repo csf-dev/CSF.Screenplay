@@ -5,3 +5,4 @@ export { AugmentedPerformanceReport as PerformanceReport } from './AugmentedPerf
 export { AugmentedReportableModel as ReportableModel } from './AugmentedReportableModel';
 export { AugmentedReportMetadata as ReportMetadata } from './AugmentedReportMetadata';
 export type { Collapsible } from './Collapsible';
+export type { HasReportables } from './HasReportables';

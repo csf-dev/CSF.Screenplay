@@ -9,10 +9,11 @@ import {
 } from "../ReportLoader";    
 import { AugmentedPerformableAsset } from "./AugmentedPerformableAsset";
 import { Collapsible } from "./Collapsible";
+import { HasReportables } from "./HasReportables";
 import { hyphenateDotNetName } from "./hyphenateDotNetName";
 import { v4 as uuid } from 'uuid';
 
-export class AugmentedReportableModel implements Collapsible {
+export class AugmentedReportableModel implements Collapsible, HasReportables {
     #reportable: ReportableModel;
     #containedReportables: readonly AugmentedReportableModel[];
     #assets: readonly AugmentedPerformableAsset[];

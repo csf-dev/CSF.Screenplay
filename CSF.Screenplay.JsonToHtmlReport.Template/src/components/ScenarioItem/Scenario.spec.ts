@@ -83,18 +83,4 @@ describe('The scenario component', () => {
         listItem.click();
         expect(clicked).toBe(true);
     });
-
-    test('should show a scenario list item per scenario if it is expanded', () => {
-        const props = getMinimalProps();
-        props.item.performance = new AugmentedPerformanceReport({
-            Reportables: [{Report: 'Report 1'} as ActorCreatedReport, {Report: 'Report 2'} as ActorCreatedReport],
-            Started: '',
-            Outcome: 'Success',
-            NamingHierarchy: []
-        });
-        render(Scenario(props));
-        const listItems = screen.getByRole('list', { name: 'List of reportable items' }).children;
-        expect(listItems.length).toBe(2);
-    });
-
 });

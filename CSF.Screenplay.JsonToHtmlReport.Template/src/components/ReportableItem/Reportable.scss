@@ -1,46 +1,12 @@
-@use '../../scss/variables' as vars;
-
-.reportableList .reportableList {
-    padding-left: 1.4em;
-}
 .reportable {
     position: relative;
     padding: 0.1em 0;
 
-    >.report.hasPhase::before {
-        color: #888;
-    }
-    >.report.phase_Given::before {
-        content: 'Given ';
-    }
-    >.report.phase_When::before {
-        content: 'When ';
-    }
-    >.report.phase_Then::before {
-        content: 'Then ';
-    }
-    >.report {
-        cursor: pointer;
-        min-height: vars.$comfortableSpacing;
-    }
     .result::before {
         content: "Result: ";
         color: #888;
     }
-    >ol {
-        padding-top: 0.1em;
-        padding-left: 1.4em;
-        margin-bottom: -0.1em;
-    }
-    .error {
-        color: #C00;
-    }
 }
-.reportable.selected > .report {
-    background: #FFD;
-    outline: 1px solid #EEB;
-}
-
 .reportable::before {
     content: '▼';
     display: inline-block;
@@ -61,12 +27,3 @@
     left: -10px;
 }
 
-.reportable.non_collapsible > .report {
-    cursor: text;
-}
-
-@media (pointer: fine) {
-    .reportable > .report {
-        min-height: vars.$condensedSpacing;
-    }
-}

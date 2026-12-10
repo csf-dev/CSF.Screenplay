@@ -1,9 +1,10 @@
 import { PerformanceState, PerformanceReport } from "../ReportLoader";
 import { AugmentedReportableModel } from "./AugmentedReportableModel";
 import { AugmentedIdentifierAndNameModel } from "./AugmentedIdentifierAndNameModel";
+import { HasReportables } from "./HasReportables";
 
 
-export class AugmentedPerformanceReport {
+export class AugmentedPerformanceReport implements HasReportables {
     #namingHierarchy: readonly AugmentedIdentifierAndNameModel[];
     #outcome: PerformanceState;
     #started: string;

@@ -1,5 +1,3 @@
-import { Collapsible } from "../ReportModels";
-
 /**
  * This type and those which are used in its object graph should be kept in-sync with the C# types of the same names.
  * Those are found in the `CSF.Screenplay` project, in the directory `ReportModel`.
@@ -50,7 +48,7 @@ export const
     spotlightTurnedOffReportKind = 'SpotlightTurnedOffReport',
     performableReportKind = 'PerformableReport';
 
-interface ReportableModelBase extends Collapsible {
+interface ReportableModelBase {
     get Report() : string,
     get Actor() : string,
     get Started() : string,
