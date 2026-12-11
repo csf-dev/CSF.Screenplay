@@ -1,0 +1,1 @@
+export { FeaturesAndScenariosDetail } from './FeaturesAndScenariosDetail';

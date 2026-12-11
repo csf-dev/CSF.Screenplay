@@ -1,0 +1,36 @@
+@use '../../scss/hidden';
+@use '../../scss/breakpoints';
+
+#mainContent {
+    flex: 0 1 auto;
+    padding: 0;
+    display: flex;
+    overflow: hidden;
+    
+    >section {
+        flex: 1 auto;
+        padding: 0 1em 0.5em;
+        background: #FFF;
+        overflow-y: auto;
+
+        >h2 {
+            @include hidden.visuallyHidden;
+        }
+    }
+}
+
+@include breakpoints.mediumAndSmaller {
+    #mainContent {
+        flex-direction: column;
+
+        >section {
+            padding-bottom: calc(0.5em + 40px);
+        }
+    }
+}
+
+@include breakpoints.narrow {
+    #mainContent >section {
+        padding: 0 0 0.5em;
+    }
+}

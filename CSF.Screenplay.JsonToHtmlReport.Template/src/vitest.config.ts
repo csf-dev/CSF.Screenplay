@@ -1,10 +1,12 @@
 import { defineConfig } from "vitest/config";
-import stringPlugin from "vite-plugin-string";
+import preact from '@preact/preset-vite';
 
 export default defineConfig({
-    plugins: [stringPlugin({include: ['**/*.html']})],
+    plugins: [preact()],
     test: {
         environment: 'jsdom',
+        globals: true,
+        setupFiles: ['@testing-library/jest-dom/vitest'],
         coverage: { provider: 'v8', reportsDirectory: 'TestResults', reporter: ['lcovonly', "text"] },
         reporters: ['json', 'default'],
         outputFile: 'TestResults/test-results.json'

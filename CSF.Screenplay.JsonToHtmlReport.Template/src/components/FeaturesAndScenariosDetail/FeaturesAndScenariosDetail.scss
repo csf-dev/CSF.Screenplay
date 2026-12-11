@@ -1,0 +1,26 @@
+@use "../../scss/variables" as vars;
+
+#detailsPane .reportable_detail {
+    .asset {
+        --marker-size: 1.0em;
+        --marker-gap: 0.5em;
+        padding-left: calc(var(--marker-size) + (var(--marker-gap) * 2));
+        position: relative;
+    }
+    .asset::before {
+        content: '';
+        position: absolute;
+        width: var(--marker-size);
+        height: var(--marker-size);
+        left: calc(0em + var(--marker-gap));
+        top: calc((1lh - var(--marker-size)) / 2);
+        background: none center / contain no-repeat;
+    }
+
+    .asset.image::before {
+        background-image: url(vars.$fa-svg-path + 'file-image.svg');
+    }
+    .asset.file::before {
+        background-image: url(vars.$fa-svg-path + 'file.svg');
+    }
+}

@@ -1,0 +1,99 @@
+@use '../../../scss/variables' as vars;
+
+$sub-badge-ratio: 0.6;
+
+.reportable .badge {
+    width: vars.$comfortableSpacing;
+    height: vars.$comfortableSpacing;
+    background: #E3E3E3;
+    border-radius: 3px;
+    margin: 0 0.1em 0 0.5em;
+    float: right;
+    cursor: help;
+    position: relative;
+
+    .error,.assets {
+        width: calc(vars.$comfortableSpacing * $sub-badge-ratio);
+        height: calc(vars.$comfortableSpacing *$sub-badge-ratio);
+        border-radius: calc(vars.$comfortableSpacing * $sub-badge-ratio * 0.5);
+        display: inline-block;
+        position: absolute;
+        z-index: 5;
+        border: 1px solid vars.$keyline-color;
+        bottom: -4px;
+    }
+
+    .error::after,.assets::after {
+        position: absolute;
+        top: 20%;
+        left: 20%;
+        width: 60%;
+        height: 60%;
+        mask: none no-repeat center / contain;
+        background-color: #777;
+        content: '';
+    }
+
+    .error {
+        background: yellow;
+        left: -4px;
+    }
+    .error::after {
+        mask-image: url(vars.$fa-svg-path + 'triangle-exclamation.svg');
+    }
+
+    .assets {
+        background: cyan;
+        right: -4px;
+    }
+    .assets::after {
+        mask-image: url(vars.$fa-svg-path + 'file.svg');
+    }
+}
+
+.reportable .badge::after {
+    position: absolute;
+    top: calc(vars.$comfortableSpacing * 0.1);
+    left: calc(vars.$comfortableSpacing * 0.1);
+    width: calc(vars.$comfortableSpacing * 0.8);
+    height: calc(vars.$comfortableSpacing * 0.8);
+    mask: none no-repeat center / contain;
+    background-color: #777;
+    content: '';
+}
+
+.reportable .badge.ActorCreatedReport::after {
+    mask-image: url(vars.$fa-svg-path + 'user-plus.svg');
+}
+.reportable .badge.ActorGainedAbilityReport::after {
+    mask-image: url(vars.$fa-svg-path + 'user-check.svg');
+}
+.reportable .badge.ActorSpotlitReport::after {
+    mask-image: url(vars.$fa-svg-path + 'circle-user.svg');
+}
+.reportable .badge.SpotlightTurnedOffReport::after {
+    mask-image: url(vars.$fa-svg-path + 'circle-xmark.svg');
+}
+.reportable .badge.PerformableReport::after {
+    mask-image: url(vars.$fa-svg-path + 'list-check.svg');
+}
+
+@media (pointer: fine) {
+    .reportable .badge {
+        width: vars.$condensedSpacing;
+        height: vars.$condensedSpacing;
+
+        .error,.assets {
+            width: calc(vars.$condensedSpacing * $sub-badge-ratio);
+            height: calc(vars.$condensedSpacing * $sub-badge-ratio);
+            border-radius: calc(vars.$condensedSpacing * $sub-badge-ratio * 0.5);
+        }
+    }
+
+    .reportable .badge::after {
+        top: calc(vars.$condensedSpacing * 0.1);
+        left: calc(vars.$condensedSpacing * 0.1);
+        width: calc(vars.$condensedSpacing * 0.8);
+        height: calc(vars.$condensedSpacing * 0.8);
+    }
+}

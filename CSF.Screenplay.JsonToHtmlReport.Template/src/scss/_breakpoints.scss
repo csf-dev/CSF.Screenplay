@@ -1,0 +1,41 @@
+$screen-narrow-max: 550px;
+$screen-medium-max: 900px;
+$screen-medium-min: $screen-narrow-max + 1px;
+$screen-wide-max: 1400px;
+$screen-wide-min: $screen-medium-max + 1px;
+
+@mixin narrow {
+    @media screen and (max-width: $screen-narrow-max) {
+        @content;
+    }
+}
+
+@mixin medium {
+    @media screen and (min-width: $screen-medium-min) and (max-width: $screen-medium-max) {
+        @content;
+    }
+}
+
+@mixin mediumAndSmaller {
+    @media screen and (max-width: $screen-medium-max) {
+        @content;
+    }
+}
+
+@mixin wide {
+    @media screen and (min-width: $screen-wide-min) and (max-width: $screen-wide-max) {
+        @content;
+    }
+}
+
+@mixin wideAndMedium {
+    @media screen and (min-width: $screen-medium-min) and (max-width: $screen-wide-max) {
+        @content;
+    }
+}
+
+@mixin wideAndSmaller {
+    @media screen and (max-width: $screen-wide-max) {
+        @content;
+    }
+}

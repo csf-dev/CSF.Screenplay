@@ -1,0 +1,82 @@
+@use '../../scss/featuresAndScenarios';
+@use '../../scss/breakpoints';
+@use '../../scss/variables' as vars;
+
+.feature {
+    border: 1px solid vars.$keyline-color;
+    border-top-width: 0;
+    padding: 1em;
+    list-style: none;
+
+    :first-child {
+        margin-top: 0;
+        border-top-width: 1px;
+    }
+    >h3 {
+        width: 100%;
+        hyphens: manual;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+    >h3::before {
+        content: '▼';
+        display: inline-block;
+        width: 12px;
+        font-size: 0.65em;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+    >h3>div {
+        display: inline-block;
+    }
+    >h3>div:focus {
+        outline: vars.$focus-style;
+    }
+    .identifier {
+        @include featuresAndScenarios.identifierText;
+    }
+    >ul {
+        clear: both;
+    }
+}
+.feature.collapsed >h3::before {
+    content: '▶';
+    font-size: 0.6em;
+}
+.feature.Failures {
+    background: linear-gradient(155deg,rgba(209, 159, 159, 1) 0%, rgba(255, 255, 255, 1) 2rem);
+}
+
+@include breakpoints.narrow {
+    .feature {
+        padding: 0.4em 0.2em;
+        border-left-width: 0;
+        border-right-width: 0;
+
+        >h3 {
+            font-size: 1.1em;
+            font-weight: normal;
+        }
+
+        >h3::before {
+            margin-right: 4px;
+        }
+    }
+}
+
+@include breakpoints.mediumAndSmaller {
+    .feature {
+        display: flex;
+        flex-direction: column;
+    }
+    .feature > .identifier {
+        order: 1;
+        padding-left: 20px;
+    }
+    .feature > ul {
+        order: 2;
+    }
+    .feature.collapsed > .identifier {
+        display: none;
+    }
+}

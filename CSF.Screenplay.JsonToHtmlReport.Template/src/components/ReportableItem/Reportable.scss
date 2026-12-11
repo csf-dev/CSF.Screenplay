@@ -1,0 +1,29 @@
+.reportable {
+    position: relative;
+    padding: 0.1em 0;
+
+    .result::before {
+        content: "Result: ";
+        color: #888;
+    }
+}
+.reportable::before {
+    content: '▼';
+    display: inline-block;
+    width: 12px;
+    top: 0.2em;
+    font-size: 0.65em;
+    position: absolute;
+    left: -20px;
+    vertical-align: middle;
+    color: #888;
+}
+.reportable.collapsed::before {
+    content: '▶';
+    font-size: 0.6em;
+}
+.reportable.non_collapsible::before {
+    content: "-";
+    left: -10px;
+}
+

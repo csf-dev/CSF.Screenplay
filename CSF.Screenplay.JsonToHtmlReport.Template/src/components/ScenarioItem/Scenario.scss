@@ -1,0 +1,72 @@
+@use '../../scss/featuresAndScenarios';
+@use '../../scss/breakpoints';
+@use '../../scss/variables' as vars;
+
+.scenario {
+    .identifier {
+        @include featuresAndScenarios.identifierText;
+    }
+
+    >h4 {
+        width: 100%;
+        hyphens: manual;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+    >h4::before {
+        content: '▼';
+        display: inline-block;
+        width: 12px;
+        font-size: 0.65em;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+    >h4>div {
+        display: inline-block;
+    }
+    >h4>div:focus {
+        outline: vars.$focus-style;
+    }
+
+    >ol {
+        margin-left: 20px;
+    }
+}
+
+.scenario.collapsed >h4::before {
+    content: '▶';
+    font-size: 0.6em;
+}
+
+.scenario.failed >h4 {
+    color: #990000;
+}
+
+@include breakpoints.narrow {
+    .scenario {
+        >h4 {
+            font-size: 1em;
+        }
+
+        >h4::before {
+            margin-right: 4px;
+        }
+    }
+}
+
+@include breakpoints.mediumAndSmaller {
+    .scenario {
+        display: flex;
+        flex-direction: column;
+    }
+    .scenario > .identifier {
+        order: 1;
+        padding-left: 20px;
+    }
+    .scenario > ol {
+        order: 2;
+    }
+    .scenario.collapsed > .identifier {
+        display: none;
+    }
+}

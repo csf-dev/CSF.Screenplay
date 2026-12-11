@@ -1,0 +1,24 @@
+@use '../../scss/reset';
+@use '../../scss/typography';
+@use '../../scss/breakpoints';
+
+html, body {
+    height: 100%;
+}
+#app {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: #f0fcff;
+
+    >nav {
+        padding: 0 1em;
+    }
+}
+
+@include breakpoints.narrow {
+    #app {
+        max-height: 100%;
+    }
+}

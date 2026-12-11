@@ -1,0 +1,61 @@
+@use '../../scss/variables' as vars;
+
+.litebox {
+    position: fixed;
+    top: 2em;
+    left: 2em;
+    right: 2em;
+    bottom: 2em;
+    background: #F0F0F0;
+    border-radius: 2em;
+    border: 1px solid #999;
+    box-shadow: 3px 3px 5px 2px #00000099;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+
+    .controls {
+        display: flex;
+        height: 24px;
+        flex-direction: row;
+        align-items: start;
+        justify-content: end;
+        flex: 0 0 auto;
+
+        button {
+            border: 0 none;
+            display: inline-block;
+            padding: 12px;
+            background: transparent center / contain no-repeat;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+        button:focus {
+            outline: 1px dotted #999;
+        }
+        button i {
+            display: none;
+        }
+        .download {
+            background-image: url(vars.$fa-svg-path + 'download.svg');
+        }
+        .close {
+            background-image: url(vars.$fa-svg-path + 'circle-xmark.svg');
+        }
+    }
+
+    .content {
+        margin: 12px 0;
+        flex: 1 1 0;
+        object-fit: contain;
+        min-width: 0;
+        min-height: 0;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .summary {
+        flex: 0 0 auto;
+        text-align: center;
+    }
+}

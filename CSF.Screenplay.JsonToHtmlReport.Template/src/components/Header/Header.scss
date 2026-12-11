@@ -1,0 +1,51 @@
+@use '../../scss/breakpoints';
+@use '../../scss/variables' as vars;
+
+#mainHeader {
+    flex: none;
+    background: #FFF;
+    border-bottom: 1px solid vars.$keyline-color;
+    
+    h1 {
+        margin: 0.2em 0 0.1em 1em;
+        padding-right: 2em;
+        display: inline-block;
+    }
+    p {
+        display: inline-block;
+        font-size: 0.9em;
+        color: #666;
+    }
+    a {
+        color: #88A;
+    }
+    a:hover {
+        color: #66D
+    }
+}
+
+@include breakpoints.mediumAndSmaller {
+    #mainHeader {
+        h1 {
+            font-size: 1.4em;
+            display: block;
+        }
+        p {
+            display: block;
+            margin-left: 1.556em;
+        }
+    }
+}
+
+@include breakpoints.narrow {
+    #mainHeader {
+        h1 {
+            font-size: 1.1em;
+            margin: 0.1em 0 0 0.5em;
+        }
+        p {
+            margin-left: 0.6875em;
+            font-size: 0.8em;
+        }
+    }
+}
