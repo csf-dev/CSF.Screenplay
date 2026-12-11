@@ -66,7 +66,7 @@ describe('The feature component', () => {
         let clicked = false;
         props.context.toggleExpandedByKey = () => clicked = true;
         render(Feature(props));
-        const listItem = screen.getByRole('heading', { level: 3, name: 'Sample feature' });
+        const listItem = screen.getByRole('button', { name: 'The human-readable feature name' });
         listItem.click();
         expect(clicked).toBe(true);
     });

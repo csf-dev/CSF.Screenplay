@@ -79,7 +79,7 @@ describe('The scenario component', () => {
         let clicked = false;
         props.context.toggleExpandedByKey = () => clicked = true;
         render(Scenario(props));
-        const listItem = screen.getByRole('heading', { level: 4, name: 'Sample scenario' });
+        const listItem = screen.getByRole('button', { name: 'The human-readable scenario name' });
         listItem.click();
         expect(clicked).toBe(true);
     });
