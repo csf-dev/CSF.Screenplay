@@ -6,6 +6,11 @@ import { Report } from "./Report";
 import { ErrorStatement } from "./Error";
 import { ReportablesList } from "../ReportablesList";
 
+/**
+ * Component renders a single Screenplay reportable item
+ * 
+ * @param props The props for a reportable item
+ */
 export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) => {
     const
         isExpanded = props.context.expandedKeys.has(props.item.itemKey),
@@ -14,7 +19,6 @@ export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) =
 
     return (
         <li class={getReportableClasses(props.item, isExpanded, isSelected).join(' ')}
-            role="listitem"
             aria-label="A reportable item"
             aria-current={isSelected}>
             <ReportableBadge item={props.item} />
