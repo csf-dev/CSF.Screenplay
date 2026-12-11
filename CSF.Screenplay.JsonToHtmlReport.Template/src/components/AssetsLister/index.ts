@@ -1,1 +1,0 @@
-export { AssetsLister } from './AssetsLister';
