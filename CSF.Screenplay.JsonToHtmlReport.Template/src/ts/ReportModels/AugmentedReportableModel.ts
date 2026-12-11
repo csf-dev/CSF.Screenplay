@@ -14,11 +14,11 @@ import { hyphenateDotNetName } from "./hyphenateDotNetName";
 import { v4 as uuid } from 'uuid';
 
 export class AugmentedReportableModel implements Collapsible, HasReportables {
-    #reportable: ReportableModel;
-    #containedReportables: readonly AugmentedReportableModel[];
-    #assets: readonly AugmentedPerformableAsset[];
-    #key : string;
-    #parent : AugmentedReportableModel | null;
+    readonly #reportable: ReportableModel;
+    readonly #containedReportables: readonly AugmentedReportableModel[];
+    readonly #assets: readonly AugmentedPerformableAsset[];
+    readonly #key : string;
+    readonly #parent : AugmentedReportableModel | null;
 
     get Kind() { return this.#reportable.Kind; }
     get humanReadableKind() {

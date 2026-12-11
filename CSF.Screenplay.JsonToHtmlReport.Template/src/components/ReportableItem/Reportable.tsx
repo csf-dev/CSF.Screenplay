@@ -3,7 +3,7 @@ import './Reportable.scss';
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
 import { ReportableBadge } from "./Badge";
 import { Report } from "./Report";
-import { Error } from "./Error";
+import { ErrorStatement } from "./Error";
 import { ReportablesList } from "../ReportablesList";
 
 export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) => {
@@ -20,7 +20,7 @@ export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) =
             <ReportableBadge item={props.item} />
             <Report reportable={props.item} collapsibleContext={props.context} />
             {props.item.HasResult ? <div class="result" role="note" aria-label="The result of the current performable">{props.item.Result}</div> : null}
-            {!!props.item.Exception ? <Error item={props.item} /> : null}
+            {props.item.Exception ? <ErrorStatement item={props.item} /> : null}
             {showReportables ? <ReportablesList item={props.item} context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} /> : null}
         </li>
     );

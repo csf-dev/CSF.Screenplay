@@ -1,11 +1,11 @@
 import { ReportableModel } from "../../../ts/ReportModels";
-import './Error.scss';
+import './ErrorStatement.scss';
 
 export type ErrorProps = {
     item : ReportableModel
 };
 
-export const Error = (props : ErrorProps) => {
+export const ErrorStatement = (props : ErrorProps) => {
     const
         ownException = props.item.hasOwnException,
         classes = ownException ? 'error' : 'error bubbling';

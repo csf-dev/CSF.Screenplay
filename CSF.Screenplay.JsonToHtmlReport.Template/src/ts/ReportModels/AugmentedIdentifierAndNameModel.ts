@@ -4,7 +4,7 @@ import { v4 as uuid } from 'uuid';
 
 
 export class AugmentedIdentifierAndNameModel {
-    #identifierAndName: IdentifierAndNameModel;
+    readonly #identifierAndName: IdentifierAndNameModel;
 
     get Id() { return this.#identifierAndName.Id; }
     get Name() { return this.#identifierAndName.Name; }

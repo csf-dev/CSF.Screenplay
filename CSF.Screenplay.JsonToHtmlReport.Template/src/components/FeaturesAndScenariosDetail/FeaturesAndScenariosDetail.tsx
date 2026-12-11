@@ -23,7 +23,7 @@ export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailPro
             <h3>Reportable</h3>
             {BasicDetail(reportable)}
             {reportable.hasAssets ? <AssetsList reportable={reportable} shared={props.shared} /> : null}
-            {!!reportable.Exception ? Exception(reportable) : null}
+            {reportable.Exception ? Exception(reportable) : null}
         </section>
     )
 }

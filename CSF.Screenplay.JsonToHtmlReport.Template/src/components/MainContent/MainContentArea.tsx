@@ -26,10 +26,10 @@ export const MainContentArea = (props : MainContentProps) => {
 }
 
 const getMainContent = (state : SharedContentState) => {
-    switch(state.viewMode)
-    {
-    case FeaturesAndScenarios:
-        var featuresAndScenariosData = getFeaturesAndScenariosProvider().getFeaturesAndScenarios(state.report);
+    // switch(state.viewMode)
+    // {
+    // case FeaturesAndScenarios:
+        const featuresAndScenariosData = getFeaturesAndScenariosProvider().getFeaturesAndScenarios(state.report);
         return <FeaturesAndScenariosLister shared={state} value={featuresAndScenariosData} />
     // TODO
     // case Assets:
@@ -38,7 +38,7 @@ const getMainContent = (state : SharedContentState) => {
     //     return (<ErrorsLister />);
     // case Performables:
     //     return (<PerformablesLister />);
-    default:
-        throw new Error(`Unexpected view mode: ${state.viewMode}`);
-    }
+    // default:
+    //     throw new Error(`Unexpected view mode: ${state.viewMode}`);
+    // }
 }

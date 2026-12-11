@@ -27,7 +27,7 @@ export const BasicDetail = (props : ReportableModel) => {
                             : null
                     }
                     {
-                        !!props.Type
+                        props.Type
                             ? (
                                 <tr>
                                     <th>.NET type</th>

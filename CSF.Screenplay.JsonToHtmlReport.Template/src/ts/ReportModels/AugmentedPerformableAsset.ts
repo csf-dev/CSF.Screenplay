@@ -4,7 +4,7 @@ import { v4 as uuid } from "uuid";
 /**
  * A list of image MIME types which browsers can display natively.
  */
-const imageTypes = [
+const imageTypes = new Set<string>([
     'image/jpeg',
     'image/png',
     'image/gif',
@@ -13,16 +13,16 @@ const imageTypes = [
     'image/bmp',
     'image/x-icon',
     'image/vnd.microsoft.icon'
-];
+]);
 
 export class AugmentedPerformableAsset {
-    #asset: PerformableAsset;
+    readonly #asset: PerformableAsset;
     #blob : Blob | null;
     #objectUrl : string | null;
-    #key : string;
+    readonly #key : string;
 
     get ContentType() { return this.#asset.ContentType; }
-    get isImageType() { return imageTypes.includes(this.ContentType); }
+    get isImageType() { return imageTypes.has(this.ContentType); }
     get Path() { return this.#asset.Path; }
     get Data() { return this.#asset.Data; }
     get hasData() { return !!this.#asset.Data; }

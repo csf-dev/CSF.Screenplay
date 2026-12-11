@@ -3,8 +3,8 @@ import { AugmentedPerformanceReport } from "./AugmentedPerformanceReport";
 import { AugmentedReportMetadata } from "./AugmentedReportMetadata";
 
 export class AugmentedScreenplayReport {
-    #metadata : AugmentedReportMetadata;
-    #performances : readonly AugmentedPerformanceReport[];
+    readonly #metadata : AugmentedReportMetadata;
+    readonly #performances : readonly AugmentedPerformanceReport[];
 
     get Metadata() { return this.#metadata; }
     get Performances() { return this.#performances; }

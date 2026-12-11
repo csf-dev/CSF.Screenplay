@@ -7,7 +7,7 @@ export const DetailsPaneToggleButton = (props : DetailsPaneToggleButtonProps) =>
         message = `${action} the details panel`;
     return (
         <button class="toggleButton" title={message}
-                aria-expanded={props.isOpen ? true : false} aria-controls="detailsPane"
+                aria-expanded={props.isOpen} aria-controls="detailsPane"
                 onClick={() => props.toggle()}><i>{action}</i></button>
     );
 }

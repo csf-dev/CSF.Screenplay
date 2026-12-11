@@ -26,6 +26,12 @@
         margin-right: 8px;
         vertical-align: middle;
     }
+    >h3>div {
+        display: inline-block;
+    }
+    >h3>div:focus {
+        outline: vars.$focus-style;
+    }
     .identifier {
         @include featuresAndScenarios.identifierText;
     }

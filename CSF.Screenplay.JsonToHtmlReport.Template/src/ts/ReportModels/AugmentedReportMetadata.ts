@@ -2,7 +2,7 @@ import { ReportMetadata } from "../ReportLoader";
 
 
 export class AugmentedReportMetadata {
-    #metadata: ReportMetadata;
+    readonly #metadata: ReportMetadata;
 
     get Timestamp() { return this.#metadata.Timestamp; }
     get ReportVersion() { return this.#metadata.ReportVersion; }

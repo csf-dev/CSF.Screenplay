@@ -5,10 +5,10 @@ import { HasReportables } from "./HasReportables";
 
 
 export class AugmentedPerformanceReport implements HasReportables {
-    #namingHierarchy: readonly AugmentedIdentifierAndNameModel[];
-    #outcome: PerformanceState;
-    #started: string;
-    #reportables: readonly AugmentedReportableModel[];
+    readonly #namingHierarchy: readonly AugmentedIdentifierAndNameModel[];
+    readonly #outcome: PerformanceState;
+    readonly #started: string;
+    readonly #reportables: readonly AugmentedReportableModel[];
 
     get NamingHierarchy() { return this.#namingHierarchy; }
     get Outcome() { return this.#outcome; }

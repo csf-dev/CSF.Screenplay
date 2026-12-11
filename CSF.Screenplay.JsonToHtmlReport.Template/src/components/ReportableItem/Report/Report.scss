@@ -17,11 +17,18 @@
         cursor: pointer;
         min-height: vars.$comfortableSpacing;
     }
+    >.report:focus {
+        outline: vars.$focus-style;
+    }
 }
 .reportable.selected > .report {
     background: #FFD;
     outline: 1px solid #EEB;
 }
+.reportable.selected > .report:focus {
+    outline-style: dotted;
+}
+.reportable 
 .reportable.non_collapsible > .report {
     cursor: text;
 }

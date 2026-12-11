@@ -1,5 +1,6 @@
 @use '../../scss/featuresAndScenarios';
 @use '../../scss/breakpoints';
+@use '../../scss/variables' as vars;
 
 .scenario {
     .identifier {
@@ -19,6 +20,12 @@
         font-size: 0.65em;
         margin-right: 8px;
         vertical-align: middle;
+    }
+    >h4>div {
+        display: inline-block;
+    }
+    >h4>div:focus {
+        outline: vars.$focus-style;
     }
 
     >ol {

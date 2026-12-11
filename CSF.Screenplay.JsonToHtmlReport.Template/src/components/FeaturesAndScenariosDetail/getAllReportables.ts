@@ -7,7 +7,7 @@ export const getAllReportables : (r : ScreenplayReport) => ReadonlyMap<string,Re
 
     cachedReportables = new Map<string,ReportableModel>();
     const openList : ReportableModel[] = report.Performances.reduce<ReportableModel[]>((acc, next) => [...acc, ...next.Reportables], []);
-    for(let current = openList.shift(); !!current; current = openList.shift()) {
+    for(let current = openList.shift(); current; current = openList.shift()) {
         cachedReportables.set(current.itemKey, current);
         openList.push(...current.Reportables);
     }

@@ -1,1 +1,1 @@
-export { Error } from './Error';
+export { ErrorStatement } from './ErrorStatement';

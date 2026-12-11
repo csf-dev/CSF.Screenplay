@@ -4,6 +4,7 @@ import './Feature.scss';
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
 import { FeatureIdentifier } from "./FeatureIdentifier";
 import { getIdAndName } from "./getIdAndName";
+import { toKeyPressHandler } from "../../ts";
 
 export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>) => {
     const featureIdInfo = getIdAndName(props.item);
@@ -11,11 +12,17 @@ export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>
     const isExpanded = props.context.expandedKeys.has(props.item.itemKey);
     if(!isExpanded)
         featureClass.push('collapsed');
+    const selectHandler = () => props.context.toggleExpandedByKey(props.item.itemKey);
 
     return (
         <li class={featureClass.join(' ')}>
             {featureIdInfo.hasDistinctId ? FeatureIdentifier(featureIdInfo) : null}
-            <h3 title="Feature name; click to expand/collapse" onClick={() => props.context.toggleExpandedByKey(props.item.itemKey)}>{featureIdInfo.getHyphenatedName()}</h3>
+            <h3><div title="Feature name; click to expand/collapse"
+                     onClick={selectHandler}
+                     onKeyPress={toKeyPressHandler(selectHandler)}
+                     tabIndex={0}
+                     role="button"
+                     aria-label="The human-readable feature name">{featureIdInfo.getHyphenatedName()}</div></h3>
             {isExpanded
                 ? (
                     <ul role="list" aria-label="List of scenarios">
