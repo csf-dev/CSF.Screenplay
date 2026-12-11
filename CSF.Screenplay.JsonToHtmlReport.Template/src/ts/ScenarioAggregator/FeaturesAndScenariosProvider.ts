@@ -7,8 +7,8 @@ import { getScenarioAggregator } from "./ScenarioAggregator";
 import { GetsSummaryData, getSummaryDataGenerator } from "./SummaryDataGenerator";
 
 export class FeaturesAndScenariosProvider implements GetsFeaturesAndScenariosData {
-    #scenarioAggregator : GetsFeaturesAndScenarios;
-    #summaryProvider : GetsSummaryData;
+    readonly #scenarioAggregator : GetsFeaturesAndScenarios;
+    readonly #summaryProvider : GetsSummaryData;
 
     getFeaturesAndScenarios(report: ScreenplayReport): FeaturesAndScenariosData {
         const featuresAndScenarios = this.#scenarioAggregator.getScenariosByFeature(report);
