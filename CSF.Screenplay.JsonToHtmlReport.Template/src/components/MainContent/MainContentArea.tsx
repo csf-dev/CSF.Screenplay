@@ -22,7 +22,7 @@ export const MainContentArea = (props : MainContentProps) => {
     };
     const mainContent = getMainContent(state);
 
-    return <main id="mainContent">{mainContent}</main>;
+    return <main id="mainContent" aria-label="The main page content">{mainContent}</main>;
 }
 
 const getMainContent = (state : SharedContentState) => {
