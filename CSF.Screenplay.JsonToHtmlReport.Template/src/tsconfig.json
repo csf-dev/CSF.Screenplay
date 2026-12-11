@@ -7,8 +7,6 @@
 		"allowJs": true,
 		"checkJs": true,
 		"lib": ["ES2022"],
-
-		/* Preact Config */
 		"jsx": "react-jsx",
 		"jsxImportSource": "preact",
 		"skipLibCheck": true,
