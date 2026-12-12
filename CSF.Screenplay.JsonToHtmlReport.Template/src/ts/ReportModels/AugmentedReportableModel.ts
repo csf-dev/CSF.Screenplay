@@ -1,3 +1,4 @@
+import { parseTicks } from "../parseTicks";
 import {
     actorCreatedReportKind,
     actorGainedAbilityReportKind,
@@ -19,6 +20,8 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
     readonly #assets: readonly AugmentedPerformableAsset[];
     readonly #key : string;
     readonly #parent : AugmentedReportableModel | null;
+    readonly #startTicks : number;
+    readonly #endTicks : number | null;
 
     get Kind() { return this.#reportable.Kind; }
     get humanReadableKind() {
@@ -60,6 +63,35 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
     get Reportables() { return this.#containedReportables; }
     get hasReportables() { return this.#containedReportables.length > 0; }
 
+    /**
+     * Gets a numeric amount of 100 nanosecond ticks taken by this reportable item.
+     * 
+     * If this reportable does not have an {@link Ended} time, because it does not represent a performable item,
+     * then this property will return `null`.
+     * 
+     * This property represents the total time for this performable, including the time taken by its contained
+     * {@link Reportables}.  For just the time taken by this item, excluding its children, see {@link ownTicks}.
+     */
+    get totalTicks() : number | null {
+        return this.#endTicks != null ? this.#endTicks - this.#startTicks : null;
+    }
+
+    /**
+     * Gets a numeric amount of 100 nanosecond ticks taken by this reportable item, excluding time spent by its contained {@link Reportables}.
+     * 
+     * If this reportable does not have an {@link Ended} time, because it does not represent a performable item,
+     * then this property will return `null`.
+     * 
+     * This property represents just the time spent by this performable, excluding the time taken by its contained
+     * {@link Reportables}.  For just the total time taken by this item, including its children, see {@link totalTicks}.
+     */
+    get ownTicks() : number | null {
+        const total = this.totalTicks;
+        if(total == null) return null;
+        const childTicks = this.Reportables.reduce<number>((acc, next) => acc + (next.totalTicks != null ? next.totalTicks : 0) , 0);
+        return total - childTicks;
+    }
+
     constructor(reportable: ReportableModel, parent : AugmentedReportableModel | null = null) {
         this.#reportable = reportable;
         this.#containedReportables = isPerformable(reportable) && reportable.Reportables?.length
@@ -70,6 +102,8 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
             : [];
         this.#key = uuid();
         this.#parent = parent;
+        this.#startTicks = parseTicks(reportable.Started);
+        this.#endTicks = isPerformable(reportable) ? parseTicks(reportable.Ended) : null;
     }
 }
 
