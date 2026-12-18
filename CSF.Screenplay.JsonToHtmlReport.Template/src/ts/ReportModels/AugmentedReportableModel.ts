@@ -88,7 +88,7 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
     get ownTicks() : number | null {
         const total = this.totalTicks;
         if(total == null) return null;
-        const childTicks = this.Reportables.reduce<number>((acc, next) => acc + (next.totalTicks != null ? next.totalTicks : 0) , 0);
+        const childTicks = this.Reportables.reduce<number>((acc, next) => acc + (next.totalTicks ?? 0) , 0);
         return total - childTicks;
     }
 
