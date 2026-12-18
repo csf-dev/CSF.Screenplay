@@ -30,6 +30,15 @@ $animation-duration: 200ms;
     >h2 {
         @include hidden.visuallyHidden;
     }
+
+    >section {
+        padding: 0.4em;
+
+        >h3 {
+            margin: -0.333em;
+            padding: 0.2em 0.333em;
+        }
+    }
 }
 
 @include breakpoints.wide {

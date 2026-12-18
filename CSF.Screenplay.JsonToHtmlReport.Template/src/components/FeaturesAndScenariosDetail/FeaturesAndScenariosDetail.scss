@@ -23,4 +23,16 @@
     .asset.file::before {
         background-image: url(vars.$fa-svg-path + 'file.svg');
     }
+    .exception {
+        font-family: 'Lucida Console', 'Courier New', Courier, monospace;
+        white-space: pre;
+        font-size: 80%;
+        line-height: 1.2em;
+        max-height: 15em;
+        overflow: auto;
+        display: block;
+        border: 1px solid vars.$keyline-color;
+        padding: 0.2em;
+        background: #FFFFFF66;
+    }
 }
