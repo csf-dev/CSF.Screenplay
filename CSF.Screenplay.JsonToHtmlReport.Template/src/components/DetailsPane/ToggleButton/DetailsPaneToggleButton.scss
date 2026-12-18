@@ -22,11 +22,11 @@ $mouseButtonSize: 30px;
         width: $touchButtonSize;
         height: $touchButtonSize;
         padding: 0;
-        background: #EEE none;
+        background: #66F none;
         border: 1px solid vars.$keyline-color;
         border-radius: 3px;
-        box-shadow: inset 2px 2px 4px 0 rgba(255, 255, 255, 0.7),
-                    inset -2px -2px 4px 0 rgba(0, 0, 0, 0.1),
+        box-shadow: inset 2px 2px 4px 0 rgba(255, 255, 255, 0.5),
+                    inset -2px -2px 4px 0 rgba(0, 0, 0, 0.3),
                     1px 1px 3px 0 rgba(0, 0, 0, 0.3);
     }
     #detailsPane > .toggleButton::after {
@@ -36,7 +36,7 @@ $mouseButtonSize: 30px;
         width: calc(($touchButtonSize - 2px) * 0.75);
         height: calc(($touchButtonSize - 2px) * 0.75);
         mask: none no-repeat center / contain;
-        background-color: #777;
+        background-color: #DDD;
         content: '';
     }
 }

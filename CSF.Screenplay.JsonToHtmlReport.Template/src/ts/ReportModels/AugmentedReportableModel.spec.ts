@@ -7,7 +7,6 @@ import {
     performableReportKind,
     spotlightTurnedOffReportKind
 } from "../ReportLoader";
-import { Exception } from 'sass';
 
 const getMinimalReportable = () => ({Kind: performableReportKind, Report: '', Actor: '', Started: '', itemKey: ''});
 
@@ -26,12 +25,16 @@ describe('The augmented Reportable Model', () => {
 
     test.for([
         ['Type'],
-        ['Ended'],
         ['Result'],
         ['Exception']
     ])('should return the value from %s when it is a performable report', ([prop]) => {
         const sut = new AugmentedReportableModel({...getMinimalReportable(), Kind: performableReportKind, [prop]: 'Value'} as any) as any;
         expect(sut[prop]).toBe('Value');
+    });
+
+    test('should return the value from Ended when it is a performable report', () => {
+        const sut = new AugmentedReportableModel({...getMinimalReportable(), Kind: performableReportKind, Ended: '00:00:00.1000000'} as any) as any;
+        expect(sut.Ended).toBe('00:00:00.1000000');
     });
 
     test.for([
@@ -147,10 +150,42 @@ describe('The augmented Reportable Model', () => {
         expect(sut.hasPhase).toBe(false);
     });
 
+    test.for([
+        {expected: 1000000, start: '00:00:00.300', end: '00:00:00.400'},
+        {expected: 505550, start: '00:00:00.35', end: '00:00:00.400555'},
+        {expected: 50505550, start: '00:00:05.35', end: '00:00:10.400555'}
+    ])('should return $expected from totalTicks if the start ticks is $start and the end ticks is $end', (testCase) => {
+        const sut = new AugmentedReportableModel({...getMinimalReportable(), Kind: performableReportKind, Started: testCase.start, Ended: testCase.end} as any);
+        expect(sut.totalTicks).toBe(testCase.expected);
+    });
+
+    test('should return null from totalTicks if the end ticks is null', () => {
+        const sut = new AugmentedReportableModel({...getMinimalReportable(), Kind: performableReportKind, Started: '00:00:00.50'} as any);
+        expect(sut.totalTicks).toBeNull();
+    });
+
+    test('should return null from totalTicks if the report is not a performable', () => {
+        const sut = new AugmentedReportableModel({...getMinimalReportable(), Kind: actorCreatedReportKind, Started: '00:00:00.50', Ended: '00:00:00.55'} as any);
+        expect(sut.totalTicks).toBeNull();
+    });
+
+    test('should return the same amount as its total ticks for ownTicks if it has no child reportables', () => {
+        const sut = new AugmentedReportableModel({...getMinimalReportable(), Kind: performableReportKind, Started: 450, Ended: 550} as any);
+        expect(sut.ownTicks).toBe(100);
+    });
 
 
-
-
-    // TODO: More tests required here
-
+    test('should return its total ticks minus the sum of total ticks for its children for ownTicks', () => {
+        const sut = new AugmentedReportableModel({
+            ...getMinimalReportable(),
+            Kind: performableReportKind,
+            Started: 350,
+            Ended: 800,
+            Reportables: [
+                {...getMinimalReportable(), Kind: performableReportKind, Started: 400, Ended: 500},
+                {...getMinimalReportable(), Kind: performableReportKind, Started: 500, Ended: 700},
+            ]
+        } as any);
+        expect(sut.ownTicks).toBe(150);
+    });
 });

@@ -32,7 +32,7 @@ export interface PerformanceReport {
     get NamingHierarchy() : IdentifierAndNameModel[],
     get Outcome() : PerformanceState,
     get Reportables() : ReportableModel[],
-    get Started() : string,
+    get Started() : string | number,
 }
 
 export interface IdentifierAndNameModel {
@@ -51,7 +51,7 @@ export const
 interface ReportableModelBase {
     get Report() : string,
     get Actor() : string,
-    get Started() : string,
+    get Started() : string | number,
 }
 
 export interface ActorCreatedReport extends ReportableModelBase {
@@ -74,7 +74,7 @@ export interface PerformableReport extends ReportableModelBase {
     get Kind() : typeof performableReportKind,
     get Type() : string,
     get Phase() : string,
-    get Ended() : string,
+    get Ended() : string | number,
     get Result() : string,
     get HasResult() : boolean,
     get Exception() : string,

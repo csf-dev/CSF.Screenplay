@@ -102,11 +102,16 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
             : [];
         this.#key = uuid();
         this.#parent = parent;
-        this.#startTicks = parseTicks(reportable.Started);
-        this.#endTicks = isPerformable(reportable) ? parseTicks(reportable.Ended) : null;
+        this.#startTicks = getTicks(reportable.Started, 0);
+        this.#endTicks = isPerformable(reportable) ? getTicks(reportable.Ended, null) : null;
     }
 }
 
+const getTicks = <T extends number | null>(value : string | number | null, defaultValue : T) => {
+    if(typeof value == 'number') return value;
+    if(!value) return defaultValue;
+    return parseTicks(value);
+}
 
 const isPerformable: (m: ReportableModel) => m is PerformableReport = (model) => {
     return model.Kind == performableReportKind;
