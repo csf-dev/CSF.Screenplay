@@ -1,13 +1,9 @@
-import {
-    FeaturesAndScenarios,
-    FeaturesAndScenariosData,
-    ScenarioContainerItem
-} from "../../ts/ScenarioAggregator";
+import { FeaturesAndScenariosData, ScenarioContainerItem } from "../../ts/ScenarioAggregator";
 import { DetailsPane } from "../DetailsPane";
 import { Feature } from "../FeatureItem";
 import { FeaturesAndScenariosDetail } from "../FeaturesAndScenariosDetail";
-import { ContentProps } from "../MainContent";
-import { getFeaturesAndScenariosContext } from "./getFeaturesAndScenariosContext";
+import { FeaturesAndScenariosProps } from "./FeaturesAndScenariosProps";
+import { getFilteredFeatures } from "./getFilteredFeatures";
 
 /**
  * Component renders a navigable/selectable tree view of Features, Scenarios and the contents of the Screenplay Performances within those scenarios.
@@ -19,36 +15,27 @@ import { getFeaturesAndScenariosContext } from "./getFeaturesAndScenariosContext
  * 
  * @param props The props for the feature list
  */
-export const FeaturesAndScenariosLister = (props : ContentProps<FeaturesAndScenariosData>) => {
-    const allScenarioContainers = getAllScenarioContainers(props.value.featuresAndScenarios);
-    const context = getFeaturesAndScenariosContext();
-
+export const FeaturesAndScenariosLister = (props : FeaturesAndScenariosProps<FeaturesAndScenariosListerProps>) => {
+    const filteredFeatures = getFilteredFeatures(props.context.scenarioFilter, props.item.allScenarioContainers);
     return (
         <>
             <section id="featuresAndScenarios">
-                    <h2>Features &amp; scenarios</h2>
-                    <ul class="featureList" role="list" aria-label="List of features">
-                        {allScenarioContainers.map(x => (
-                            <Feature item={x} context={context} featuresAndScenarios={props.value} shared={props.shared} key={x.itemKey} />
-                        ))}
-                    </ul>
+                <h2>Features &amp; scenarios</h2>
+                <ul class="featureList" role="list" aria-label="List of features">
+                    {filteredFeatures.map(x => (
+                        <Feature item={x} context={props.context} featuresAndScenarios={props.item} shared={props.shared} key={x.itemKey} />
+                    ))}
+                </ul>
             </section>
-            <DetailsPane {...props}>
-                <FeaturesAndScenariosDetail {...props} context={context} />
+            <DetailsPane shared={props.shared} value={props.item}>
+                <FeaturesAndScenariosDetail shared={props.shared} value={props.item} context={props.context} />
             </DetailsPane>
         </>
     );
 }
 
-const getAllScenarioContainers = (featuresAndScenarios : FeaturesAndScenarios) : ScenarioContainerItem[] => {
-    const scenarioContainers : ScenarioContainerItem[] = [];
-
-    for(const featureKey in featuresAndScenarios.features) {
-        scenarioContainers.push(featuresAndScenarios.features[featureKey]);
-    }
-    if(featuresAndScenarios.noFeatureScenarios.scenarios.length) {
-        scenarioContainers.push(featuresAndScenarios.noFeatureScenarios);
-    }
-
-    return scenarioContainers;
+export type FeaturesAndScenariosListerProps = FeaturesAndScenariosData & {
+    allScenarioContainers: ScenarioContainerItem[]
 }
+
+

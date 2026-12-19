@@ -1,0 +1,30 @@
+import { DetailsSection } from "../../DetailsPane"
+import { allScenarios, onlyFailingScenarios, onlySuccessfulScenarios, ScenarioFilterSetting } from "../../FeaturesAndScenariosLister";
+
+export const GeneralControls = (props : GeneralControlsProps) => {
+    return (
+        <DetailsSection Heading="Features and Scenarios" Id="featuresAndScenariosDetails" InitiallyExpanded={false}>
+            <h4>Expand/collapse</h4>
+            <button onClick={() => props.collapseAll()}>Collapse all</button>
+            <button onClick={() => props.expandAll(1)}>Expand all features</button>
+            <button onClick={() => props.expandAll(2)}>Expand all scenarios</button>
+            <button onClick={() => props.expandAll(3)}>Expand all scenarios and top-level reportables</button>
+            <h4>Filter</h4>
+            <p>Show scenarios</p>
+            <fieldset>
+                <label for="allScenarios">All scenarios</label>
+                <input name="scenarioFilter" type="radio" id="allScenarios" onClick={() => props.setScenarioFilter(allScenarios)} />
+                <label for="passingScenarios">Only succesful scenarios</label>
+                <input name="scenarioFilter" type="radio" id="passingScenarios" onClick={() => props.setScenarioFilter(onlySuccessfulScenarios)} />
+                <label for="failingScenarios">Only failing scenarios</label>
+                <input name="scenarioFilter" type="radio" id="failingScenarios" onClick={() => props.setScenarioFilter(onlyFailingScenarios)} />
+            </fieldset>
+        </DetailsSection>
+    );
+}
+
+export type GeneralControlsProps = {
+    collapseAll : () => void,
+    expandAll : (level : number) => void,
+    setScenarioFilter : (setting : ScenarioFilterSetting) => void,
+}
