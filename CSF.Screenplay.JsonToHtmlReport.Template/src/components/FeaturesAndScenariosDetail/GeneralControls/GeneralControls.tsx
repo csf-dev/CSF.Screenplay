@@ -10,15 +10,13 @@ export const GeneralControls = (props : GeneralControlsProps) => {
             <button onClick={() => props.expandAll(2)}>Expand all scenarios</button>
             <button onClick={() => props.expandAll(3)}>Expand all scenarios and top-level reportables</button>
             <h4>Filter</h4>
-            <p>Show scenarios</p>
-            <fieldset>
-                <label htmlFor="allScenarios">All scenarios</label>
-                <input name="scenarioFilter" type="radio" id="allScenarios" onClick={() => props.setScenarioFilter(allScenarios)} />
-                <label htmlFor="passingScenarios">Only succesful scenarios</label>
-                <input name="scenarioFilter" type="radio" id="passingScenarios" onClick={() => props.setScenarioFilter(onlySuccessfulScenarios)} />
-                <label htmlFor="failingScenarios">Only failing scenarios</label>
-                <input name="scenarioFilter" type="radio" id="failingScenarios" onClick={() => props.setScenarioFilter(onlyFailingScenarios)} />
-            </fieldset>
+            <p>Show:</p>
+            <label htmlFor="allScenarios">All scenarios</label>
+            <input name="scenarioFilter" type="radio" id="allScenarios" onClick={() => props.setScenarioFilter(allScenarios)} />
+            <label htmlFor="passingScenarios">Only succesful scenarios</label>
+            <input name="scenarioFilter" type="radio" id="passingScenarios" onClick={() => props.setScenarioFilter(onlySuccessfulScenarios)} />
+            <label htmlFor="failingScenarios">Only failing scenarios</label>
+            <input name="scenarioFilter" type="radio" id="failingScenarios" onClick={() => props.setScenarioFilter(onlyFailingScenarios)} />
         </DetailsSection>
     );
 }
