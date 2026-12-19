@@ -31,7 +31,7 @@ $animation-duration: 200ms;
         @include hidden.visuallyHidden;
     }
 
-    >section {
+    >fieldset {
         padding: 0.4em;
 
         >h3 {
