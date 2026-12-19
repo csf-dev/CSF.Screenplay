@@ -8,4 +8,8 @@ export type SharedContentState = {
     setDetailsPaneExpanded: (expanded: boolean) => void;
     showLitebox: (img : PerformableAsset) => void;
     report: ScreenplayReport;
+    darkMode: boolean | null;
+    setDarkMode: (m : boolean | null) => void;
+    compressedMode: boolean;
+    setCompressedMode: (m : boolean) => void;
 };

@@ -7,6 +7,9 @@ html, body {
 }
 #app {
     height: 100%;
+}
+.appInner {
+    height: 100%;
     overflow-y: auto;
     display: flex;
     flex-direction: column;

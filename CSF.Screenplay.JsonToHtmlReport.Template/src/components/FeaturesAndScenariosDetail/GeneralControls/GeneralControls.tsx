@@ -12,11 +12,11 @@ export const GeneralControls = (props : GeneralControlsProps) => {
             <h4>Filter</h4>
             <p>Show:</p>
             <label htmlFor="allScenarios">All scenarios</label>
-            <input name="scenarioFilter" type="radio" id="allScenarios" onClick={() => props.setScenarioFilter(allScenarios)} />
+            <input name="scenarioFilter" type="radio" id="allScenarios" onClick={() => props.setScenarioFilter(allScenarios)} checked={props.scenarioFilter == allScenarios} />
             <label htmlFor="passingScenarios">Only succesful scenarios</label>
-            <input name="scenarioFilter" type="radio" id="passingScenarios" onClick={() => props.setScenarioFilter(onlySuccessfulScenarios)} />
+            <input name="scenarioFilter" type="radio" id="passingScenarios" onClick={() => props.setScenarioFilter(onlySuccessfulScenarios)} checked={props.scenarioFilter == onlySuccessfulScenarios} />
             <label htmlFor="failingScenarios">Only failing scenarios</label>
-            <input name="scenarioFilter" type="radio" id="failingScenarios" onClick={() => props.setScenarioFilter(onlyFailingScenarios)} />
+            <input name="scenarioFilter" type="radio" id="failingScenarios" onClick={() => props.setScenarioFilter(onlyFailingScenarios)} checked={props.scenarioFilter == onlyFailingScenarios} />
         </DetailsSection>
     );
 }
@@ -24,5 +24,6 @@ export const GeneralControls = (props : GeneralControlsProps) => {
 export type GeneralControlsProps = {
     collapseAll : () => void,
     expandAll : (level : number) => void,
+    scenarioFilter : ScenarioFilterSetting,
     setScenarioFilter : (setting : ScenarioFilterSetting) => void,
 }

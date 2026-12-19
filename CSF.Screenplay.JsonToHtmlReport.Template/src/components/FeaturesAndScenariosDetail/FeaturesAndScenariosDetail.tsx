@@ -16,7 +16,10 @@ export type FeaturesAndScenariosDetailProps = ContentProps<FeaturesAndScenariosD
 export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailProps) => {
     return (
         <>
-            <GeneralControls collapseAll={props.context.collapseAll} expandAll={props.context.expandToLevel} setScenarioFilter={props.context.setScenarioFilter} />
+            <GeneralControls collapseAll={props.context.collapseAll}
+                             expandAll={props.context.expandToLevel}
+                             setScenarioFilter={props.context.setScenarioFilter}
+                             scenarioFilter={props.context.scenarioFilter} />
             <DetailsSection Heading="Reportable" Id="reportableDetails" InitiallyExpanded={true}>
                 {getCurrentReportableContent(props)}
             </DetailsSection>

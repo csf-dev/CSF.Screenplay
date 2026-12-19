@@ -18,7 +18,11 @@ export const MainContentArea = (props : MainContentProps) => {
         detailsPaneExpanded,
         setDetailsPaneExpanded,
         report: props.report,
-        showLitebox: props.showImage
+        showLitebox: props.showImage,
+        darkMode: props.darkMode,
+        setDarkMode: props.setDarkMode,
+        compressedMode: props.compressedMode,
+        setCompressedMode: props.setCompressedMode,
     };
     const mainContent = getMainContent(state);
 
