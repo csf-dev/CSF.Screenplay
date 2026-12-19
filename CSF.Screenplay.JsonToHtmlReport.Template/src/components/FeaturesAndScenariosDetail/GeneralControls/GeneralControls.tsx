@@ -12,11 +12,11 @@ export const GeneralControls = (props : GeneralControlsProps) => {
             <h4>Filter</h4>
             <p>Show scenarios</p>
             <fieldset>
-                <label for="allScenarios">All scenarios</label>
+                <label htmlFor="allScenarios">All scenarios</label>
                 <input name="scenarioFilter" type="radio" id="allScenarios" onClick={() => props.setScenarioFilter(allScenarios)} />
-                <label for="passingScenarios">Only succesful scenarios</label>
+                <label htmlFor="passingScenarios">Only succesful scenarios</label>
                 <input name="scenarioFilter" type="radio" id="passingScenarios" onClick={() => props.setScenarioFilter(onlySuccessfulScenarios)} />
-                <label for="failingScenarios">Only failing scenarios</label>
+                <label htmlFor="failingScenarios">Only failing scenarios</label>
                 <input name="scenarioFilter" type="radio" id="failingScenarios" onClick={() => props.setScenarioFilter(onlyFailingScenarios)} />
             </fieldset>
         </DetailsSection>

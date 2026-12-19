@@ -23,7 +23,7 @@ describe('The get expanded keys function', () => {
                 {itemKey: '000', performance: {Reportables: [{itemKey: 'xyz'} as unknown as ReportableModel]}} as unknown as ScenarioContainer,
             ]},
         ]);
-        expect([...keys]).toEqual(['abc', '123', '456', 'def', '789', '000']);
+        expect([...keys]).toEqual(['abc', 'def', '123', '456', '789', '000']);
     });
 
     test('should return the keys for features, scenarios and top-level reportables when the level is three', () => {
@@ -37,6 +37,6 @@ describe('The get expanded keys function', () => {
                 {itemKey: '000', performance: {Reportables: [{itemKey: 'xyz', Reportables: [{itemKey: '+++'}]} as unknown as ReportableModel]}} as unknown as ScenarioContainer,
             ]},
         ]);
-        expect([...keys]).toEqual(['abc', '123', 'xxx', 'yyy', '456', 'def', '789', 'zzz', '000', 'xyz']);
+        expect([...keys]).toEqual(['abc', 'def', '123', '456', '789', '000', 'xxx', 'yyy', 'zzz', 'xyz']);
     });
 });
