@@ -198,5 +198,18 @@ namespace CSF.Screenplay.ReportModel
             get => Reportables.Count > 0 ? Reportables : null;
             set => Reportables = value ?? new List<ReportableModelBase>();
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this performable should be hidden when reading a report.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Hidden performables are low-value and would present unwanted noise to a human reader.  It is up to the consumer
+        /// of the report to determine precisely what 'hidden' means; this property simply informs the consuming software that
+        /// the performable is intended to be hidden.
+        /// </para>
+        /// </remarks>
+        /// <seealso cref="HideInReportsAttribute"/>
+        public bool Hidden { get; set; }
     }
 }

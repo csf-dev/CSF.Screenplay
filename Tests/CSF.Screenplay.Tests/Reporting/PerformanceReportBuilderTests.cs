@@ -101,7 +101,24 @@ public class PerformanceReportBuilderTest
                     Has.One.Matches<PerformableReport>(x => x.Actor == "Joe"
                                                             && x.Report == "Formatted"
                                                             && x.Phase == performancePhase
-                                                            && x.Type == "CSF.Screenplay.Performables.StartTheStopwatch"));
+                                                            && x.Type == "CSF.Screenplay.Performables.StartTheStopwatch"
+                                                            && !x.Hidden));
+    }
+
+    [Test, AutoMoqData]
+    public void BeginAndEndPerformableShouldMarkAHiddenPerformableAccordingly([Frozen] IFormatsReportFragment formatter,
+                                                                              PerformanceReportBuilder sut,
+                                                                              [NamedActor("Joe")] Actor actor,
+                                                                              bool? outcome,
+                                                                              HiddenPerformable performable,
+                                                                              string performancePhase)
+    {
+        Mock.Get(formatter).Setup(x => x.Format(It.IsAny<string>(), actor)).Returns(new ReportFragment("Original", "Formatted", Array.Empty<NameAndValue>()));
+        sut.BeginPerformable(performable, actor, performancePhase);
+        sut.EndPerformable(performable, actor);
+        var report = sut.GetReport(outcome);
+        Assert.That(report.Reportables,
+                    Has.One.Matches<PerformableReport>(x => x.Hidden));
     }
     
     [Test, AutoMoqData]
@@ -248,6 +265,20 @@ public class PerformanceReportBuilderTest
     {
         public ReportFragment GetReportFragment(Actor actor, IFormatsReportFragment formatter)
             => formatter.Format("{Actor} starts then stops their stopwatch after a short pause", actor);
+
+        public async ValueTask PerformAsAsync(ICanPerform actor, CancellationToken cancellationToken = default)
+        {
+            await actor.PerformAsync(new StartTheStopwatch(), cancellationToken);
+            await Task.Delay(50, cancellationToken);
+            await actor.PerformAsync(new StopTheStopwatch(), cancellationToken);
+        }
+    }
+
+    [HideInReports]
+    public class HiddenPerformable : IPerformable, ICanReport
+    {
+        public ReportFragment GetReportFragment(Actor actor, IFormatsReportFragment formatter)
+            => formatter.Format("{Actor} takes a low-value action", actor);
 
         public async ValueTask PerformAsAsync(ICanPerform actor, CancellationToken cancellationToken = default)
         {
