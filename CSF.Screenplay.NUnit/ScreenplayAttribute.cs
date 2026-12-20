@@ -35,7 +35,7 @@ namespace CSF.Screenplay
     public class ScreenplayAttribute : Attribute, ITestAction, ITestBuilder
     {
         /// <summary>
-        /// A key for an NUnit3 Property which will hold the <see cref="IHasPerformanceIdentity.PerformanceIdentity"/>
+        /// A key for an NUnit4 Property which will hold the <see cref="IHasPerformanceIdentity.PerformanceIdentity"/>
         /// of the current <see cref="IPerformance"/>.
         /// </summary>
         /// <remarks>

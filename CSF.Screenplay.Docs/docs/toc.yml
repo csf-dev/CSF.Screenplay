@@ -12,8 +12,8 @@
 - name: Get started
   href: index.md
   items:
-    - name: NUnit 3
-      href: gettingStarted/nunit3/index.md
+    - name: NUnit 4
+      href: gettingStarted/nunit4/index.md
     - name: Reqnroll
       href: gettingStarted/reqnroll/index.md
     - name: Process automation

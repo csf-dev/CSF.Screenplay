@@ -1,5 +1,5 @@
 ---
-uid: NUnit3GettingStartedArticle
+uid: NUnit4GettingStartedArticle
 ---
 
 # Screenplay & NUnit tutorial
@@ -7,7 +7,7 @@ uid: NUnit3GettingStartedArticle
 Begin writing NUnit tests using Screenplay by following these steps.
 Further detail is provided below.
 
-1. Ensure that your test project uses [NUnit version 3.6.0] or higher
+1. Ensure that your test project uses [NUnit version 4.0.1] or higher
 1. Install the NuGet package **[CSF.Screenplay.NUnit]** to your test project
 1. Write a Screenplay Factory class, implementing [`IGetsScreenplay`]
 1. Decorate your test assembly with [`ScreenplayAssemblyAttribute`], referencing that Screenplay Factory
@@ -17,7 +17,7 @@ Further detail is provided below.
 > [!TIP]
 > Developers are encouraged to read [these best practices for writing tests which use Screenplay].
 
-[NUnit version 3.6.0]: https://www.nuget.org/packages/NUnit/3.6.0
+[NUnit version 4.0.1]: https://www.nuget.org/packages/NUnit/4.0.1
 [CSF.Screenplay.NUnit]: https://www.nuget.org/packages/CSF.Screenplay.NUnit
 [`IGetsScreenplay`]: xref:CSF.Screenplay.IGetsScreenplay
 [`ScreenplayAssemblyAttribute`]: xref:CSF.Screenplay.ScreenplayAssemblyAttribute

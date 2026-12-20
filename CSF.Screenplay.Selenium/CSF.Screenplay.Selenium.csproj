@@ -5,10 +5,9 @@
   <Import Project="..\Tools\PackageReadmes.props" />
 
   <PropertyGroup>
-    <TargetFrameworks>$(TargetFrameworks);net6.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net6.0;$(DotNetLatestLts)</TargetFrameworks>
     <DefineConstants Condition="'$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == '$(DotNetLatestLts)'">$(DefineConstants);RECORD_STRUCT_SUPPORT</DefineConstants>
   </PropertyGroup>
-
 
   <PropertyGroup>
     <RootNamespace>CSF.Screenplay.Selenium</RootNamespace>
@@ -19,8 +18,8 @@
   <ItemGroup>
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" Condition="'$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == '$(DotNetFrameworkLegacy)'" />
     <PackageReference Include="Microsoft.Bcl.HashCode" Version="1.0.0" Condition="'$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == '$(DotNetFrameworkLegacy)'" />
-    <PackageReference Include="Selenium.WebDriver" Version="4.0.0" />
-    <PackageReference Include="Selenium.Support" Version="4.0.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="4.24.0" />
+    <PackageReference Include="Selenium.Support" Version="4.24.0" />
     <PackageReference Include="CSF.Extensions.WebDriver" Version="2.0.0-9.beta" />
     <PackageReference Include="CSF.Specifications" Version="2.0.0" />
   </ItemGroup>

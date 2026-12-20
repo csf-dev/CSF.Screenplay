@@ -25,4 +25,4 @@ public async Task TheSampleTestShouldBeInformative(ICast cast)
 }
 ```
 
-[installing the NUnit test integration]: ../gettingStarted/nunit3/index.md
+[installing the NUnit test integration]: ../gettingStarted/nunit4/index.md

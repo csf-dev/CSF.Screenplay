@@ -24,9 +24,9 @@ block-beta
 ## The test runner
 
 This is the executable tool which runs tests.
-Applied to NUnit, this could be [the `nunit3-console.exe` application].
+Applied to NUnit, this could be [the `nunit4-console.exe` application].
 
-[the `nunit3-console.exe` application]: https://docs.nunit.org/articles/nunit/running-tests/Console-Command-Line.html
+[the `nunit4-console.exe` application]: https://docs.nunit.org/articles/nunit/running-tests/Console-Command-Line.html
 
 ## The test framework
 

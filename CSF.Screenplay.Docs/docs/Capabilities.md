@@ -73,7 +73,7 @@ This JSON file is computer-readable, but [it may be converted to a human-readabl
 If you would like to use Screenplay as a test-authoring framework then you are in luck.
 Screenplay has [integrations with testing frameworks], out of the box:
 
-* [NUnit 3](https://www.nuget.org/packages/CSF.Screenplay.NUnit)
+* [NUnit 4](https://www.nuget.org/packages/CSF.Screenplay.NUnit)
 * [Reqnroll](https://www.nuget.org/packages/CSF.Screenplay.Reqnroll) _and [the now-retired SpecFlow](https://www.nuget.org/packages/CSF.Screenplay.SpecFlow)_
 
 The community is encouraged to create and contribute additional integrations if they wish.

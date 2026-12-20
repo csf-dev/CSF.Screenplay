@@ -126,7 +126,7 @@ test('getScenariosByFeature should invent a name and Id for a scenario with no n
 });
 
 test('getScenariosByFeature should choose the correct feature and scenario from the naming hierarchy when using NUnit', () => {
-    // The naming hierarchy below was taken from an actual test run using NUnit3 and Screenplay
+    // The naming hierarchy below was taken from an actual test run using NUnit4 and Screenplay
     const performances : RawPerformanceReport[] = [
         {
             NamingHierarchy: [

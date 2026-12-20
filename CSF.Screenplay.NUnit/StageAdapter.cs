@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace CSF.Screenplay
 {
     /// <summary>
-    /// An adapter which enables the use of <see cref="IStage"/> within an NUnit3 test, without needing to parameter-inject the instance
+    /// An adapter which enables the use of <see cref="IStage"/> within an NUnit4 test, without needing to parameter-inject the instance
     /// as <c>Lazy&lt;IStage&gt;</c>.
     /// </summary>
     /// <remarks>

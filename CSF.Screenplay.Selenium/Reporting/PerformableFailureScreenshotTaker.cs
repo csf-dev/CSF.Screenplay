@@ -30,7 +30,6 @@ namespace CSF.Screenplay.Selenium.Reporting
             if (!((ICanPerform)ev.Actor).HasAbility<BrowseTheWeb>()) return;
 
             var task = ev.Actor.PerformAsync(PerformableBuilder.TakeAndSaveAScreenshotIfSupported()
-                .WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat.Png)
                 .WithTheName("Auto-screenshot on performable failure"));
             task.AsTask().Wait();
         }
