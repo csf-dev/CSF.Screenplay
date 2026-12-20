@@ -23,7 +23,7 @@ namespace CSF.Screenplay
     public static class ScreenplayLocator
     {
         /// <summary>
-        /// The name of an NUnit3 Property for the suite or test description.
+        /// The name of an NUnit4 Property for the suite or test description.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -122,7 +122,7 @@ namespace CSF.Screenplay
         /// If one does not yet exist then a new scope will be created, with an associated performance, and added to the cache.
         /// </para>
         /// </remarks>
-        /// <param name="test">An NUnit3 test object.</param>
+        /// <param name="test">An NUnit4 test object.</param>
         /// <returns>A DI scope and performance.</returns>
         public static ScopeAndPerformance GetScopedPerformance(ITest test)
         {

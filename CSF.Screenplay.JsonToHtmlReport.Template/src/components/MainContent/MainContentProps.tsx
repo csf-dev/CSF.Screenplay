@@ -7,4 +7,6 @@ export type MainContentProps = {
     setDarkMode: (m : boolean | null) => void;
     compressedMode: boolean;
     setCompressedMode: (m : boolean) => void;
+    showHiddenPerformables: boolean;
+    setShowHiddenPerformables: (m : boolean) => void;
 };

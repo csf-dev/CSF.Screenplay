@@ -10,7 +10,7 @@ The Screenplay design pattern is fundamentally compatible with and based upon [d
 * You may create a self-contained instance of [`Screenplay`] via the static [`Screenplay.Create`] helper method
   * Use this is you wish to integrate with an app or library which does not use DI itself
 * [Test integrations] have their own ways to integrate with DI
-  * [DI integration with NUnit 3+]
+  * [DI integration with NUnit 4+]
   * [DI integration with Reqnroll/Specflow]
 
 [dependency injection]: https://en.wikipedia.org/wiki/Dependency_injection
@@ -19,7 +19,7 @@ The Screenplay design pattern is fundamentally compatible with and based upon [d
 [`Screenplay`]: xref:CSF.Screenplay.Screenplay
 [`Screenplay.Create`]: xref:CSF.Screenplay.Screenplay.Create(System.Action{Microsoft.Extensions.DependencyInjection.IServiceCollection})
 [Test integrations]: ../../glossary/Integration.md
-[DI integration with NUnit 3+]: ../gettingStarted/nunit3/index.md#step-3-write-a-screenplay-factory
+[DI integration with NUnit 4+]: ../gettingStarted/nunit4/index.md#step-3-write-a-screenplay-factory
 [DI integration with Reqnroll/Specflow]: ../gettingStarted/reqnroll/index.md#step-3-configuring-dependency-injection
 
 ## Learn more about DI in Screenplay

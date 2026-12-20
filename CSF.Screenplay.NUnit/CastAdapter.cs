@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace CSF.Screenplay
 {
     /// <summary>
-    /// An adapter which enables the use of <see cref="ICast"/> within an NUnit3 test, without needing to parameter-inject the instance
+    /// An adapter which enables the use of <see cref="ICast"/> within an NUnit4 test, without needing to parameter-inject the instance
     /// as <c>Lazy&lt;ICast&gt;</c>.
     /// </summary>
     /// <remarks>

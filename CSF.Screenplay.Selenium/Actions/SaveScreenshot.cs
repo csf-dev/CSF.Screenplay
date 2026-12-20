@@ -21,7 +21,8 @@ namespace CSF.Screenplay.Selenium.Actions
     /// <para>
     /// Performing this action with a specified Screenshot object, such as one retrieved via the
     /// <see cref="Questions.TakeScreenshot"/> question, saves that Screenshot object to disk as
-    /// <xref href="AssetGlossaryItem?text=an+asset+file"/>
+    /// <xref href="AssetGlossaryItem?text=an+asset+file"/>.  The screenshot is saved using the
+    /// lossless PNG image format.
     /// </para>
     /// <para>
     /// To perform this action, the actor <em>must have</em> the ability <see cref="GetAssetFilePaths"/>.
@@ -30,8 +31,7 @@ namespace CSF.Screenplay.Selenium.Actions
     /// </remarks>
     /// <example>
     /// <para>
-    /// In this example, the action will save the screenshot with the name <c>Shopping cart items</c>, using the JPEG
-    /// file format.
+    /// In this example, the action will save the screenshot with the name <c>Shopping cart items</c>.
     /// Note that because of the internal workings of the <see cref="GetAssetFilePaths"/> mechanism, the precise file
     /// name by which the asset is saved is indeterminate. The precise details of file naming are determined by
     /// <see cref="CSF.Screenplay.Reporting.AssetPathProvider"/>.
@@ -48,8 +48,7 @@ namespace CSF.Screenplay.Selenium.Actions
     /// {
     ///     // ... other performance logic
     ///     await actor.PerformAsync(SaveTheScreenshot(screenshot)
-    ///                                  .WithTheName("Shopping cart items")
-    ///                                  .WithTheFormat(ScreenshotImageFormat.Jpeg),
+    ///                                  .WithTheName("Shopping cart items"),
     ///                              cancellationToken);
     ///     // ... other performance logic
     /// }
@@ -62,7 +61,6 @@ namespace CSF.Screenplay.Selenium.Actions
     {
         readonly Screenshot screenshot;
         readonly string name;
-        readonly ScreenshotImageFormat format;
 
         /// <inheritdoc/>
         public ReportFragment GetReportFragment(Actor actor, IFormatsReportFragment formatter)
@@ -72,10 +70,10 @@ namespace CSF.Screenplay.Selenium.Actions
         public ValueTask PerformAsAsync(ICanPerform actor, CancellationToken cancellationToken = default)
         {
             var ability = actor.GetAbility<GetAssetFilePaths>();
-            var path = ability.GetAssetFilePath($"{name}.{format.ToString().ToLowerInvariant()}");
+            var path = ability.GetAssetFilePath($"{name}.png");
             if(path == null) return default;
 
-            screenshot.SaveAsFile(path, format);
+            screenshot.SaveAsFile(path);
             actor.RecordAsset(this, path, name);
             return default;
         }
@@ -85,11 +83,9 @@ namespace CSF.Screenplay.Selenium.Actions
         /// </summary>
         /// <param name="screenshot">The screenshot to save.</param>
         /// <param name="name">A human-readable name for the screenshot, which identifies it within the performance.</param>
-        /// <param name="format">An optional format in which to save the screenshot; if omitted then PNG will be used by default.</param>
-        public SaveScreenshot(Screenshot screenshot, string name = null, ScreenshotImageFormat format = ScreenshotImageFormat.Png)
+        public SaveScreenshot(Screenshot screenshot, string name = null)
         {
             this.screenshot = screenshot ?? throw new ArgumentNullException(nameof(screenshot));
-            this.format = format;
             this.name = name ?? "screenshot";
         }
     }

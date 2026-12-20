@@ -25,7 +25,7 @@ public class StubRemoteCustomization : ICustomization
 {
     public void Customize(IFixture fixture)
     {
-        fixture.Customize<RemoteWebDriver>(c => c.FromFactory(() => new StubRemoteWebDriver(Mock.Of<ICommandExecutor>(), Mock.Of<ICapabilities>())));
+        fixture.Customize<RemoteWebDriver>(c => c.FromFactory(() => new StubRemoteWebDriver(Mock.Of<ICommandExecutor>(), Mock.Of<ICapabilities>())).Without(x => x.Url));
     }
     
     public class StubRemoteWebDriver : RemoteWebDriver

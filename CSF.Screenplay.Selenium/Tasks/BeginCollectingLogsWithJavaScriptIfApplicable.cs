@@ -46,6 +46,7 @@ namespace CSF.Screenplay.Selenium.Tasks
     /// and the signposted <see href="https://www.w3.org/2018/10/25-webdriver-minutes.html#item05">minutes from this meeting</see> for more info.
     /// </para>
     /// </remarks>
+    [HideInReports]
     public class BeginCollectingLogsWithJavaScriptIfApplicable : IPerformable, ICanReport
     {
         /// <inheritdoc/>

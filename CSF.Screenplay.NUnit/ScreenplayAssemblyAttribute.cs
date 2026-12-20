@@ -9,14 +9,14 @@ namespace CSF.Screenplay
     /// </summary>
     /// <remarks>
     /// <para>
-    /// This attribute is the core of the NUnit3 <xref href="IntegrationGlossaryItem?text=test+framework+integration"/> with Screenplay.
+    /// This attribute is the core of the NUnit4 <xref href="IntegrationGlossaryItem?text=test+framework+integration"/> with Screenplay.
     /// In order to run tests with Screenplay, the assembly must be decorated with this attribute.
     /// Its purpose is to signpost the Screenplay Factory (see below) to the NUnit/Screenplay integration.
     /// </para>
     /// <para>
     /// This attribute has one mandatory parameter; that is the <see cref="Type"/> of the Screenplay Factory which should be used in this test project.
     /// A Screenplay Factory is a class which provides a concrete implementation of <see cref="IGetsScreenplay"/>.
-    /// An instance of the factory will be instantiated by the NUnit3 integration and will be used to
+    /// An instance of the factory will be instantiated by the NUnit4 integration and will be used to
     /// build and retrieve the <see cref="Screenplay"/> instance for running the Screenplay-based tests within the decorated
     /// assembly.
     /// </para>
@@ -36,7 +36,7 @@ namespace CSF.Screenplay
     /// within the <c>Properties</c> project directory.
     /// </para>
     /// <para>
-    /// There is a further example available in the <xref href="NUnit3GettingStartedArticle?text=getting+started+guide+for+Screenplay+and+NUnit3"/>.
+    /// There is a further example available in the <xref href="NUnit4GettingStartedArticle?text=getting+started+guide+for+Screenplay+and+NUnit4"/>.
     /// </para>
     /// </example>
     /// <seealso cref="ScreenplayAttribute"/>

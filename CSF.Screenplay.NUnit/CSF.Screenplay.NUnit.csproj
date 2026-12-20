@@ -5,15 +5,16 @@
   <Import Project="..\Tools\PackageReadmes.props" />
 
   <PropertyGroup>
+    <TargetFrameworks>$(DotNetFrameworkLegacy);$(DotNetLatestLts)</TargetFrameworks>
     <RootNamespace>CSF.Screenplay</RootNamespace>
     <DocumentationFile>$(MSBuildProjectDirectory)\bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
     <IsTestProject>false</IsTestProject>
     <SonarQubeTestProject>false</SonarQubeTestProject>
-    <Description>A Test Framework Integration for CSF.Screenplay for NUnit 3.6+</Description>
+    <Description>A Test Framework Integration for CSF.Screenplay for NUnit 4.0+</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NUnit" Version="3.6.0" />
+    <PackageReference Include="NUnit" Version="4.0.1" />
   </ItemGroup>
 
   <ItemGroup>

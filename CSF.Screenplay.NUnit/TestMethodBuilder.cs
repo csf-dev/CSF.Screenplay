@@ -8,7 +8,7 @@ using NUnit.Framework.Internal.Builders;
 namespace CSF.Screenplay
 {
     /// <summary>
-    /// Builder class which is used to create NUnit3 test method instances for a Screenplay-based test.
+    /// Builder class which is used to create NUnit4 test method instances for a Screenplay-based test.
     /// </summary>
     public static class TestMethodBuilder
     {
@@ -20,7 +20,7 @@ namespace CSF.Screenplay
         };
 
         /// <summary>
-        /// Gets a collection of NUnit3 <c>TestMethod</c> instances for the specified method and test.
+        /// Gets a collection of NUnit4 <c>TestMethod</c> instances for the specified method and test.
         /// </summary>
         /// <remarks>
         /// <para>

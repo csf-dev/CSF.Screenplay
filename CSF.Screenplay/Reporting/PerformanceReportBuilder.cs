@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using CSF.Screenplay.Performables;
 using CSF.Screenplay.Performances;
 using CSF.Screenplay.ReportModel;
@@ -180,6 +181,7 @@ namespace CSF.Screenplay.Reporting
                 Actor = actor.Name,
                 Phase = performancePhase,
                 Started = reportTimer.GetCurrentTime(),
+                Hidden = performable.GetType().GetCustomAttribute<HideInReportsAttribute>() != null
             };
 
             NewPerformableList.Add(performableReport);

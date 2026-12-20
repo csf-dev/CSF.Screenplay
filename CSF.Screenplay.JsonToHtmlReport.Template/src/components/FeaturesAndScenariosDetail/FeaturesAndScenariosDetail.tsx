@@ -19,7 +19,9 @@ export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailPro
             <GeneralControls collapseAll={props.context.collapseAll}
                              expandAll={props.context.expandToLevel}
                              setScenarioFilter={props.context.setScenarioFilter}
-                             scenarioFilter={props.context.scenarioFilter} />
+                             scenarioFilter={props.context.scenarioFilter}
+                             showHiddenPerformables={props.shared.showHiddenPerformables}
+                             setShowHiddenPerformables={props.shared.setShowHiddenPerformables} />
             <DetailsSection Heading="Reportable" Id="reportableDetails" InitiallyExpanded={true}>
                 {getCurrentReportableContent(props)}
             </DetailsSection>

@@ -20,7 +20,6 @@ namespace CSF.Screenplay.Selenium.Builders
     {
         readonly bool throwIfUnsupported;
         string name;
-        ScreenshotImageFormat format = ScreenshotImageFormat.Png;
 
         /// <summary>
         /// Specifies a human-readable name/summary for the screenshot.
@@ -40,23 +39,7 @@ namespace CSF.Screenplay.Selenium.Builders
             return this;
         }
 
-        /// <summary>
-        /// Specifies the image format to use when saving the screenshot.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// If the image format is omitted (this method is not used) then the saved screenshot will default to the Png image format.
-        /// </para>
-        /// </remarks>
-        /// <param name="format">The file format</param>
-        /// <returns>This same builder, so further customisations may be performed</returns>
-        public TakeAndSaveScreenshotBuilder WithTheFormat(ScreenshotImageFormat format)
-        {
-            this.format = format;
-            return this;
-        }
-
-        IPerformable IGetsPerformable.GetPerformable() => new TakeAndSaveScreenshot(name, format, throwIfUnsupported);
+        IPerformable IGetsPerformable.GetPerformable() => new TakeAndSaveScreenshot(name, throwIfUnsupported);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SaveScreenshotBuilder"/> class.
@@ -74,6 +57,6 @@ namespace CSF.Screenplay.Selenium.Builders
         /// <param name="builder">The <see cref="SaveScreenshotBuilder"/> instance.</param>
         /// <returns>An <see cref="SaveScreenshot"/> instance.</returns>
         public static implicit operator TakeAndSaveScreenshot(TakeAndSaveScreenshotBuilder builder)
-            => new TakeAndSaveScreenshot(builder.name, builder.format, builder.throwIfUnsupported);
+            => new TakeAndSaveScreenshot(builder.name, builder.throwIfUnsupported);
     }
 }
