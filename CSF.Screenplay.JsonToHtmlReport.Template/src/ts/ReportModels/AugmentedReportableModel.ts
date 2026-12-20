@@ -62,6 +62,7 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
     get hasAssets() { return this.#assets.length; }
     get Reportables() { return this.#containedReportables; }
     get hasReportables() { return this.#containedReportables.length > 0; }
+    get Hidden() { return isPerformable(this.#reportable) ? this.#reportable.Hidden : false; }
 
     /**
      * Gets a numeric amount of 100 nanosecond ticks taken by this reportable item.

@@ -80,7 +80,8 @@ export interface PerformableReport extends ReportableModelBase {
     get Exception() : string,
     get ExceptionIsBubbling() : boolean,
     get Assets() : PerformableAsset[],
-    get Reportables() : ReportableModel[]
+    get Reportables() : ReportableModel[],
+    get Hidden() : boolean,
 }
 
 export interface PerformableAsset {

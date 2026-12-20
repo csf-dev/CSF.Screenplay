@@ -1,6 +1,3 @@
-// import { AssetsLister } from '../AssetsLister';
-// import { ErrorsLister } from '../ErrorsLister';
-// import { PerformablesLister } from '../PerformablesLister';
 import { FeaturesAndScenarios, ViewMode } from '../Navigation';
 import { getFeaturesAndScenariosProvider } from '../../ts/ScenarioAggregator';
 import './MainContent.scss';
@@ -23,6 +20,8 @@ export const MainContentArea = (props : MainContentProps) => {
         setDarkMode: props.setDarkMode,
         compressedMode: props.compressedMode,
         setCompressedMode: props.setCompressedMode,
+        showHiddenPerformables: props.showHiddenPerformables,
+        setShowHiddenPerformables: props.setShowHiddenPerformables,
     };
     const mainContent = getMainContent(state);
 

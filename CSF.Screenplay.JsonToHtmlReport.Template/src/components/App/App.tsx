@@ -12,6 +12,7 @@ export const App = (props : AppProps) => {
     const [selectedImage, setSelectedImage] = useState<PerformableAsset|null>(null)
     const [darkMode, setDarkMode] = useState<boolean | null>(null);
     const [compressedMode, setCompressedMode] = useState<boolean>(false);
+    const [showHiddenPerformables, setShowHiddenPerformables] = useState<boolean>(false);
 
     const classes = ['appInner'];
     if(darkMode) classes.push('contrastDark');
@@ -29,7 +30,9 @@ export const App = (props : AppProps) => {
                                              darkMode={darkMode}
                                              setDarkMode={m => setDarkMode(m)}
                                              compressedMode={compressedMode}
-                                             setCompressedMode={m => setCompressedMode(m)} /> : null}
+                                             setCompressedMode={m => setCompressedMode(m)}
+                                             showHiddenPerformables={showHiddenPerformables}
+                                             setShowHiddenPerformables={setShowHiddenPerformables} /> : null}
         </div>
     );
 }
