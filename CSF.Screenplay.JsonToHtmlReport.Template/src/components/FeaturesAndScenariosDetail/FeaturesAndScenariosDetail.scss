@@ -27,7 +27,7 @@
         font-family: 'Lucida Console', 'Courier New', Courier, monospace;
         white-space: pre;
         font-size: 80%;
-        line-height: 1.2em;
+        line-height: calc(var(--line-height) * 0.85);
         max-height: 15em;
         overflow: auto;
         display: block;

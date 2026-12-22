@@ -1,11 +1,10 @@
 @use '../../scss/featuresAndScenarios';
 @use '../../scss/breakpoints';
-@use '../../scss/variables' as vars;
 
 .feature {
     border: 1px solid var(--keyline-color);
     border-top-width: 0;
-    padding: 1em;
+    padding: var(--feature-padding);
     list-style: none;
 
     :first-child {

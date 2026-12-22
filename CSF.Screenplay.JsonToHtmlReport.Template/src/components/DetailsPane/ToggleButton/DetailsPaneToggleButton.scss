@@ -2,16 +2,20 @@
 @use '../../../scss/breakpoints';
 @use '../../../scss/fontAwesome' as fa;
 
-$touchButtonSize: 50px;
-$mouseButtonSize: 30px;
-
 #detailsPane > .toggleButton {
     display: none;
     z-index: 10;
     cursor: pointer;
+    --button-size: 50px;
 
     >i {
         @include hidden.visuallyHidden;
+    }
+}
+
+@media (pointer: fine) {
+    #detailsPane > .toggleButton {
+        --button-size: 30px;
     }
 }
 
@@ -19,8 +23,8 @@ $mouseButtonSize: 30px;
     #detailsPane > .toggleButton {
         display: block;
         position: absolute;
-        width: $touchButtonSize;
-        height: $touchButtonSize;
+        width: var(--button-size);
+        height: var(--button-size);
         padding: 0;
         background: var(--hyperlink-muted-hover) none;
         border: 1px solid var(--keyline-color);
@@ -31,10 +35,10 @@ $mouseButtonSize: 30px;
     }
     #detailsPane > .toggleButton::after {
         position: absolute;
-        top: calc($touchButtonSize * 0.125);
-        left: calc($touchButtonSize * 0.125);
-        width: calc(($touchButtonSize - 2px) * 0.75);
-        height: calc(($touchButtonSize - 2px) * 0.75);
+        top: calc(var(--button-size) * 0.125);
+        left: calc(var(--button-size) * 0.125);
+        width: calc((var(--button-size) - 2px) * 0.75);
+        height: calc((var(--button-size) - 2px) * 0.75);
         mask: none no-repeat center / contain;
         background-color: var(--surface);
         content: '';
@@ -44,7 +48,7 @@ $mouseButtonSize: 30px;
 @include breakpoints.wide {
     #detailsPane > .toggleButton {
         top: 10px;
-        left: calc($touchButtonSize * -1 + 10px);
+        left: calc(var(--button-size) * -1 + 5px);
     }
     #detailsPane.closed > .toggleButton::after {
         mask-image: url(fa.$fa-svg-path-solid + 'chevron-left.svg');
@@ -57,7 +61,7 @@ $mouseButtonSize: 30px;
 
 @include breakpoints.mediumAndSmaller {
     #detailsPane > .toggleButton {
-        top: calc($touchButtonSize * -1 + 10px);
+        top: calc(var(--button-size) * -1 + 5px);
         left: 10px;
     }
     #detailsPane.closed > .toggleButton::after {
@@ -70,28 +74,20 @@ $mouseButtonSize: 30px;
 
 @media (pointer: fine) and (min-width: breakpoints.$screen-wide-min) and (max-width: breakpoints.$screen-wide-max) {
     #detailsPane > .toggleButton {
-        width: $mouseButtonSize;
-        height: $mouseButtonSize;
-        left: calc($mouseButtonSize * -1 + 5px);
+        left: calc(var(--button-size) * -1 + 3px);
     }
     #detailsPane > .toggleButton::after {
-        top: calc($mouseButtonSize * 0.125);
-        left: calc($mouseButtonSize * 0.125);
-        width: calc(($mouseButtonSize - 2px) * 0.75);
-        height: calc(($mouseButtonSize - 2px) * 0.75);
+        top: calc(var(--button-size) * 0.125);
+        left: calc(var(--button-size) * 0.125);
     }
 }
 
 @media (pointer: fine) and (max-width: breakpoints.$screen-medium-max) {
     #detailsPane > .toggleButton {
-        width: $mouseButtonSize;
-        height: $mouseButtonSize;
-        top: calc($mouseButtonSize * -1 + 5px);
+        top: calc(var(--button-size) * -1 + 3px);
     }
     #detailsPane > .toggleButton::after {
-        top: calc($mouseButtonSize * 0.125);
-        left: calc($mouseButtonSize * 0.125);
-        width: calc(($mouseButtonSize - 2px) * 0.75);
-        height: calc(($mouseButtonSize - 2px) * 0.75);
+        top: calc(var(--button-size) * 0.125);
+        left: calc(var(--button-size) * 0.125);
     }
 }

@@ -25,6 +25,11 @@
     --selected: #FF02;
     --selected-outline: #DD26;
     --focus-style: 1px dotted var(--keyline-color);
+    --density: 1;
+    --line-density: 1;
+    --feature-padding: calc(1em * var(--density));
+    --lineHeight: 1.35em;
+    --report-height: calc(var(--lineHeight) * 1.35);
 }
 
 @mixin darkMode {
@@ -61,6 +66,12 @@
     }
 }
 
+:root.compressedLayout {
+    --density: 0.6;
+    --line-density: 0.8;
+    --report-height: var(--lineHeight);
+}
+
 html, body {
     height: 100%;
 }
@@ -73,10 +84,6 @@ body {
     display: flex;
     flex-direction: column;
     background: var(--page-background);
-
-    >nav {
-        padding: 0 1em;
-    }
 }
 
 @include breakpoints.narrow {
