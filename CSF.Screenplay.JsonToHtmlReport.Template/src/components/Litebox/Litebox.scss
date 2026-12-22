@@ -1,4 +1,4 @@
-@use '../../scss/variables' as vars;
+@use '../../scss/fontAwesome' as fa;
 
 .litebox {
     position: fixed;
@@ -6,10 +6,10 @@
     left: 2em;
     right: 2em;
     bottom: 2em;
-    background: #F0F0F0;
+    background: var(--surface);
     border-radius: 2em;
-    border: 1px solid #999;
-    box-shadow: 3px 3px 5px 2px #00000099;
+    border: 1px solid var(--keyline);
+    box-shadow: 3px 3px 5px 2px var(--shadow);
     padding: 1em;
     display: flex;
     flex-direction: column;
@@ -31,16 +31,16 @@
             margin-left: 12px;
         }
         button:focus {
-            outline: 1px dotted #999;
+            outline: 1px dotted var(--keyline);
         }
         button i {
             display: none;
         }
         .download {
-            background-image: url(vars.$fa-svg-path + 'download.svg');
+            background-image: url(fa.$fa-svg-path-solid + 'download.svg');
         }
         .close {
-            background-image: url(vars.$fa-svg-path + 'circle-xmark.svg');
+            background-image: url(fa.$fa-svg-path-solid + 'circle-xmark.svg');
         }
     }
 

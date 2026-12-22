@@ -1,6 +1,6 @@
 @use '../../../scss/hidden';
 @use '../../../scss/breakpoints';
-@use '../../../scss/variables' as vars;
+@use '../../../scss/fontAwesome' as fa;
 
 $touchButtonSize: 50px;
 $mouseButtonSize: 30px;
@@ -22,12 +22,12 @@ $mouseButtonSize: 30px;
         width: $touchButtonSize;
         height: $touchButtonSize;
         padding: 0;
-        background: #66F none;
-        border: 1px solid vars.$keyline-color;
+        background: var(--hyperlink-muted-hover) none;
+        border: 1px solid var(--keyline-color);
         border-radius: 3px;
-        box-shadow: inset 2px 2px 4px 0 rgba(255, 255, 255, 0.5),
-                    inset -2px -2px 4px 0 rgba(0, 0, 0, 0.3),
-                    1px 1px 3px 0 rgba(0, 0, 0, 0.3);
+        box-shadow: inset 2px 2px 4px 0 var(--bevel-light),
+                    inset -2px -2px 4px 0 var(--bevel-dark),
+                    1px 1px 3px 1px var(--shadow);
     }
     #detailsPane > .toggleButton::after {
         position: absolute;
@@ -36,7 +36,7 @@ $mouseButtonSize: 30px;
         width: calc(($touchButtonSize - 2px) * 0.75);
         height: calc(($touchButtonSize - 2px) * 0.75);
         mask: none no-repeat center / contain;
-        background-color: #DDD;
+        background-color: var(--surface);
         content: '';
     }
 }
@@ -47,10 +47,10 @@ $mouseButtonSize: 30px;
         left: calc($touchButtonSize * -1 + 10px);
     }
     #detailsPane.closed > .toggleButton::after {
-        mask-image: url(vars.$fa-svg-path + 'chevron-left.svg');
+        mask-image: url(fa.$fa-svg-path-solid + 'chevron-left.svg');
     }
     #detailsPane.open > .toggleButton::after {
-        mask-image: url(vars.$fa-svg-path + 'chevron-right.svg');
+        mask-image: url(fa.$fa-svg-path-solid + 'chevron-right.svg');
     }
 }
 
@@ -61,10 +61,10 @@ $mouseButtonSize: 30px;
         left: 10px;
     }
     #detailsPane.closed > .toggleButton::after {
-        mask-image: url(vars.$fa-svg-path + 'chevron-up.svg');
+        mask-image: url(fa.$fa-svg-path-solid + 'chevron-up.svg');
     }
     #detailsPane.open > .toggleButton::after {
-        mask-image: url(vars.$fa-svg-path + 'chevron-down.svg');
+        mask-image: url(fa.$fa-svg-path-solid + 'chevron-down.svg');
     }
 }
 

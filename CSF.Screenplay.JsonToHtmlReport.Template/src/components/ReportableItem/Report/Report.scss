@@ -2,7 +2,7 @@
 
 .reportable {
     >.report.hasPhase::before {
-        color: #888;
+        color: var(--text-muted);
     }
     >.report.phase_Given::before {
         content: 'Given ';
@@ -18,12 +18,12 @@
         min-height: vars.$comfortableSpacing;
     }
     >.report:focus {
-        outline: vars.$focus-style;
+        outline: var(--focus-style);
     }
 }
 .reportable.selected > .report {
-    background: #FFD;
-    outline: 1px solid #EEB;
+    background: var(--selected);
+    outline: 1px solid var(--selected-outline);
 }
 .reportable.selected > .report:focus {
     outline-style: dotted;

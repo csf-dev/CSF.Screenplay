@@ -25,7 +25,7 @@
         display: inline;
     }
     >h4>div:focus {
-        outline: vars.$focus-style;
+        outline: var(--focus-style);
     }
 
     >ol {
@@ -39,7 +39,7 @@
 }
 
 .scenario.failed >h4 {
-    color: #990000;
+    color: var(--error-text);
 }
 
 @include breakpoints.narrow {

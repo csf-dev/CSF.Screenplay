@@ -7,6 +7,7 @@ import { AppProps } from "./AppProps";
 import './App.scss';
 import { useState } from "preact/hooks";
 import { PageMask } from "../PageMask";
+import { useRootClasses } from "./useRootClasses";
 
 export const App = (props : AppProps) => {
     const [selectedImage, setSelectedImage] = useState<PerformableAsset|null>(null)
@@ -14,14 +15,10 @@ export const App = (props : AppProps) => {
     const [compressedMode, setCompressedMode] = useState<boolean>(false);
     const [showHiddenPerformables, setShowHiddenPerformables] = useState<boolean>(false);
 
-    const classes = ['appInner'];
-    if(darkMode) classes.push('contrastDark');
-    else if(darkMode == null) classes.push('contrastInherit')
-    else classes.push('contrastLight');
-    classes.push(compressedMode ? 'layoutCompressed' : 'layoutRelaxed');
+    useRootClasses({darkMode, compressedMode});
 
     return (
-        <div class={classes.join(' ')}>
+        <>
             {props.report ? null : <PageMask><LoadingSpinner /></PageMask>}
             {selectedImage ? <PageMask><Litebox selectedImage={selectedImage} close={() => setSelectedImage(null)} /></PageMask> : null}
             <Header reportTimestamp={props.report?.Metadata.Timestamp} />
@@ -33,6 +30,6 @@ export const App = (props : AppProps) => {
                                              setCompressedMode={m => setCompressedMode(m)}
                                              showHiddenPerformables={showHiddenPerformables}
                                              setShowHiddenPerformables={setShowHiddenPerformables} /> : null}
-        </div>
+        </>
     );
 }
