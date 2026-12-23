@@ -1,8 +1,6 @@
-@use '../../../scss/variables' as vars;
-
 .reportable {
     >.report.hasPhase::before {
-        color: #888;
+        color: var(--text-muted);
     }
     >.report.phase_Given::before {
         content: 'Given ';
@@ -15,15 +13,15 @@
     }
     >.report {
         cursor: pointer;
-        min-height: vars.$comfortableSpacing;
+        min-height: var(--report-height);
     }
     >.report:focus {
-        outline: vars.$focus-style;
+        outline: var(--focus-style);
     }
 }
 .reportable.selected > .report {
-    background: #FFD;
-    outline: 1px solid #EEB;
+    background: var(--selected);
+    outline: 1px solid var(--selected-outline);
 }
 .reportable.selected > .report:focus {
     outline-style: dotted;
@@ -31,10 +29,4 @@
 .reportable 
 .reportable.non_collapsible > .report {
     cursor: text;
-}
-
-@media (pointer: fine) {
-    .reportable > .report {
-        min-height: vars.$condensedSpacing;
-    }
 }

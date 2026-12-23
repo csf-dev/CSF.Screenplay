@@ -1,10 +1,11 @@
-import { ScenarioContainerItem } from "../../ts/ScenarioAggregator";
+import { ScenarioContainer, ScenarioContainerItem } from "../../ts/ScenarioAggregator";
 import { Scenario } from "../ScenarioItem";
 import './Feature.scss';
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
 import { FeatureIdentifier } from "./FeatureIdentifier";
 import { getIdAndName } from "./getIdAndName";
 import { toKeyPressHandler } from "../../ts";
+import { failedOutcome } from "../../ts/ReportLoader";
 
 /**
  * Component renders a single Screenplay Feature
@@ -21,11 +22,9 @@ import { toKeyPressHandler } from "../../ts";
  * @param props The props for a scenario-container
  */
 export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>) => {
-    const featureIdInfo = getIdAndName(props.item);
-    const featureClass = ['feature'];
     const isExpanded = props.context.expandedKeys.has(props.item.itemKey);
-    if(!isExpanded)
-        featureClass.push('collapsed');
+    const featureClass = getClasses(isExpanded, props.item.scenarios);
+    const featureIdInfo = getIdAndName(props.item);
     const selectHandler = () => props.context.toggleExpandedByKey(props.item.itemKey);
 
     return (
@@ -48,6 +47,15 @@ export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>
                 : null }
         </li>
     );
+}
+
+const getClasses = (isExpanded : boolean, scenarios : ScenarioContainer[]) => {
+    const featureClass = ['feature'];
+    if(!isExpanded)
+        featureClass.push('collapsed');
+    if(scenarios.some(s => s.performance.Outcome == failedOutcome))
+        featureClass.push('failures');
+    return featureClass;
 }
 
 

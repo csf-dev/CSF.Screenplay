@@ -2,22 +2,88 @@
 @use '../../scss/typography';
 @use '../../scss/breakpoints';
 
+:root {
+    color-scheme: light;
+    --app-background: #DEF;
+    --page-background: #FFF;
+    --text: #111;
+    --text-muted: #888;
+    --hyperlink-muted: #88A;
+    --hyperlink-muted-hover: #66D;
+    --error-text: #C00;
+    --keyline-color: #0004;
+    --surface: #E3E3E3;
+    --surface-panel: #FFF6;
+    --surface-graphic: #777;
+    --shadow: #0005;
+    --bevel-light: #FFF9;
+    --bevel-dark: #0002;
+    --failure-marker: #D77;
+    --page-mask: #FFF8;
+    --error-badge: #F0F099;
+    --assets-badge: #99F0F0;
+    --selected: #FF02;
+    --selected-outline: #DD26;
+    --focus-style: 1px dotted var(--keyline-color);
+    --density: 1;
+    --line-density: 1;
+    --feature-padding: calc(1em * var(--density));
+    --lineHeight: 1.35em;
+    --report-height: calc(var(--lineHeight) * 1.35);
+}
+
+@mixin darkMode {
+    color-scheme: dark;
+    --app-background: #014;
+    --page-background: #222;
+    --text: #DDD;
+    --text-muted: #999;
+    --hyperlink-muted: #88B;
+    --hyperlink-muted-hover: #66E;
+    --error-text: #E55;
+    --keyline-color: #FFF4;
+    --surface: #444;
+    --surface-panel: #0006;
+    --surface-graphic: #222;
+    --shadow: #000;
+    --bevel-light: #FFF2;
+    --bevel-dark: #0007;
+    --failure-marker: #D00;
+    --page-mask: #0008;
+    --error-badge: #AA2;
+    --assets-badge: #2AA;
+    --selected: #FF03;
+    --selected-outline: #DD25;
+}
+
+:root.darkTheme {
+    @include darkMode;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root.inheritTheme {
+        @include darkMode;
+    }
+}
+
+:root.compressedLayout {
+    --density: 0.6;
+    --line-density: 0.8;
+    --report-height: var(--lineHeight);
+}
+
 html, body {
     height: 100%;
 }
-#app {
-    height: 100%;
+body {
+    background: var(--app-background);
 }
-.appInner {
+#app {
     height: 100%;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    background: #f0fcff;
-
-    >nav {
-        padding: 0 1em;
-    }
+    background: var(--page-background);
 }
 
 @include breakpoints.narrow {

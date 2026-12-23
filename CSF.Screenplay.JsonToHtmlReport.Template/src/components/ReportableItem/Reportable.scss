@@ -4,7 +4,7 @@
 
     .result::before {
         content: "Result: ";
-        color: #888;
+        color: var(--text-muted);
     }
 }
 .reportable::before {
@@ -16,7 +16,7 @@
     position: absolute;
     left: -20px;
     vertical-align: middle;
-    color: #888;
+    color: var(--text-muted);
 }
 .reportable.collapsed::before {
     content: '▶';

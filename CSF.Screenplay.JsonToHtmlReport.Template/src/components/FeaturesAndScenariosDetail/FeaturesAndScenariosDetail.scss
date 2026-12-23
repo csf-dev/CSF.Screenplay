@@ -1,4 +1,4 @@
-@use "../../scss/variables" as vars;
+@use "../../scss/fontAwesome" as fa;
 
 #detailsPane .reportable_detail {
     .asset {
@@ -18,21 +18,21 @@
     }
 
     .asset.image::before {
-        background-image: url(vars.$fa-svg-path + 'file-image.svg');
+        background-image: url(fa.$fa-svg-path-solid + 'file-image.svg');
     }
     .asset.file::before {
-        background-image: url(vars.$fa-svg-path + 'file.svg');
+        background-image: url(fa.$fa-svg-path-solid + 'file.svg');
     }
     .exception {
         font-family: 'Lucida Console', 'Courier New', Courier, monospace;
         white-space: pre;
         font-size: 80%;
-        line-height: 1.2em;
+        line-height: calc(var(--line-height) * 0.85);
         max-height: 15em;
         overflow: auto;
         display: block;
-        border: 1px solid vars.$keyline-color;
+        border: 1px solid var(--keyline);
         padding: 0.2em;
-        background: #FFFFFF66;
+        background: var(--surface-panel);
     }
 }

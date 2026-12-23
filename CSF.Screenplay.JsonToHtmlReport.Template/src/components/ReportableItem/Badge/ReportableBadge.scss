@@ -1,11 +1,10 @@
-@use '../../../scss/variables' as vars;
-
-$sub-badge-ratio: 0.6;
+@use '../../../scss/fontAwesome' as fa;
 
 .reportable .badge {
-    width: vars.$comfortableSpacing;
-    height: vars.$comfortableSpacing;
-    background: #E3E3E3;
+    --sub-badge-ratio: 0.6;
+    width: var(--report-height);
+    height: var(--report-height);
+    background: var(--surface);
     border-radius: 3px;
     margin: 0 0.1em 0 0.5em;
     float: right;
@@ -13,13 +12,13 @@ $sub-badge-ratio: 0.6;
     position: relative;
 
     .error,.assets {
-        width: calc(vars.$comfortableSpacing * $sub-badge-ratio);
-        height: calc(vars.$comfortableSpacing *$sub-badge-ratio);
-        border-radius: calc(vars.$comfortableSpacing * $sub-badge-ratio * 0.5);
+        width: calc(var(--report-height) * var(--sub-badge-ratio));
+        height: calc(var(--report-height) * var(--sub-badge-ratio));
+        border-radius: calc(var(--report-height) * var(--sub-badge-ratio) * 0.5);
         display: inline-block;
         position: absolute;
         z-index: 5;
-        border: 1px solid vars.$keyline-color;
+        border: 1px solid var(--keyline-color);
         bottom: -4px;
     }
 
@@ -30,70 +29,50 @@ $sub-badge-ratio: 0.6;
         width: 60%;
         height: 60%;
         mask: none no-repeat center / contain;
-        background-color: #777;
+        background-color: var(--surface-graphic);
         content: '';
     }
 
     .error {
-        background: yellow;
+        background: var(--error-badge);
         left: -4px;
     }
     .error::after {
-        mask-image: url(vars.$fa-svg-path + 'triangle-exclamation.svg');
+        mask-image: url(fa.$fa-svg-path-solid + 'triangle-exclamation.svg');
     }
 
     .assets {
-        background: cyan;
+        background: var(--assets-badge);
         right: -4px;
     }
     .assets::after {
-        mask-image: url(vars.$fa-svg-path + 'file.svg');
+        mask-image: url(fa.$fa-svg-path-line + 'file.svg');
     }
 }
 
 .reportable .badge::after {
     position: absolute;
-    top: calc(vars.$comfortableSpacing * 0.1);
-    left: calc(vars.$comfortableSpacing * 0.1);
-    width: calc(vars.$comfortableSpacing * 0.8);
-    height: calc(vars.$comfortableSpacing * 0.8);
+    top: calc(var(--report-height) * 0.1);
+    left: calc(var(--report-height) * 0.1);
+    width: calc(var(--report-height) * 0.8);
+    height: calc(var(--report-height) * 0.8);
     mask: none no-repeat center / contain;
-    background-color: #777;
+    background-color: var(--surface-graphic);
     content: '';
 }
 
 .reportable .badge.ActorCreatedReport::after {
-    mask-image: url(vars.$fa-svg-path + 'user-plus.svg');
+    mask-image: url(fa.$fa-svg-path-solid + 'user-large.svg');
 }
 .reportable .badge.ActorGainedAbilityReport::after {
-    mask-image: url(vars.$fa-svg-path + 'user-check.svg');
+    mask-image: url(fa.$fa-svg-path-solid + 'user-plus.svg');
 }
 .reportable .badge.ActorSpotlitReport::after {
-    mask-image: url(vars.$fa-svg-path + 'circle-user.svg');
+    mask-image: url(fa.$fa-svg-path-line + 'circle-user.svg');
 }
 .reportable .badge.SpotlightTurnedOffReport::after {
-    mask-image: url(vars.$fa-svg-path + 'circle-xmark.svg');
+    mask-image: url(fa.$fa-svg-path-line + 'circle-xmark.svg');
 }
 .reportable .badge.PerformableReport::after {
-    mask-image: url(vars.$fa-svg-path + 'list-check.svg');
-}
-
-@media (pointer: fine) {
-    .reportable .badge {
-        width: vars.$condensedSpacing;
-        height: vars.$condensedSpacing;
-
-        .error,.assets {
-            width: calc(vars.$condensedSpacing * $sub-badge-ratio);
-            height: calc(vars.$condensedSpacing * $sub-badge-ratio);
-            border-radius: calc(vars.$condensedSpacing * $sub-badge-ratio * 0.5);
-        }
-    }
-
-    .reportable .badge::after {
-        top: calc(vars.$condensedSpacing * 0.1);
-        left: calc(vars.$condensedSpacing * 0.1);
-        width: calc(vars.$condensedSpacing * 0.8);
-        height: calc(vars.$condensedSpacing * 0.8);
-    }
+    mask-image: url(fa.$fa-svg-path-line + 'check-square.svg');
 }
