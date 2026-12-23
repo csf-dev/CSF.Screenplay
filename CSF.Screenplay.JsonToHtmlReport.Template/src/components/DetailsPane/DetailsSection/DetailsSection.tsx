@@ -2,6 +2,7 @@ import { RenderableProps } from "preact";
 import { useState } from "preact/hooks";
 import { DetailsSectionProps } from "./DetailsSectionProps";
 import { toKeyPressHandler } from "../../../ts";
+import './DetailsSection.scss';
 
 export const DetailsSection = (props : RenderableProps<DetailsSectionProps>) => {
     const [expanded, setExpanded] = useState(props.InitiallyExpanded);

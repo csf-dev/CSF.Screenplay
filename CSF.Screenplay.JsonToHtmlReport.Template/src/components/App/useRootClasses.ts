@@ -21,7 +21,7 @@ export const useRootClasses : (t : UserTheme) => void = theme => {
         const rootElement = document.documentElement;
         rootElement.className = [
             themes.get(theme.darkMode),
-            themes.get(theme.compressedMode)
+            layouts.get(theme.compressedMode)
         ].join(' ');
     }, [theme]);
 }

@@ -1,0 +1,31 @@
+#detailsContent > fieldset {
+    border-bottom: 1px solid var(--keyline-color);
+    padding: 0.48em 0.4em;
+
+    >h3 {
+        background: linear-gradient(var(--bevel-light), var(--bevel-dark));
+        margin: -0.4em -0.333em 0;
+        padding: 0.2em 0.333em;
+    }
+
+    >h3>div {
+        display: inline;
+    }
+
+    >h3::before {
+        content: '▼';
+        font-size: 0.65em;
+        display: inline-block;
+        width: 12px;
+        vertical-align: middle;
+        margin-right: 0.2em;
+    }
+}
+
+#detailsContent > fieldset.collapsed {
+    padding-bottom: 0;
+}
+#detailsContent > fieldset.collapsed > h3::before {
+    content: '▶';
+    font-size: 0.6em;
+}

@@ -1,21 +1,38 @@
+import { TargetedEvent } from 'preact';
 import { ContentProps } from '../../MainContent';
 import { DetailsSection } from '../DetailsSection';
 
 export const GlobalDetails = (props : ContentProps<any>) => {
+    const changeColourScheme = (ev : TargetedEvent<HTMLSelectElement, Event>) => {
+        const scheme = (ev.target as HTMLSelectElement).value;
+        if(scheme == 'system') props.shared.setDarkMode(null);
+        else if(scheme == 'light') props.shared.setDarkMode(false);
+        else if(scheme == 'dark') props.shared.setDarkMode(true);
+    };
+
+    const changeLayout = (ev : TargetedEvent<HTMLSelectElement, Event>) => {
+        const scheme = (ev.target as HTMLSelectElement).value;
+        if(scheme == 'relaxed') props.shared.setCompressedMode(false);
+        else if(scheme == 'compact') props.shared.setCompressedMode(true);
+    };
+
     return (
         <DetailsSection Heading="Global" Id="globalDetails" InitiallyExpanded={false}>
-            <h4>Color scheme</h4>
-            <label htmlFor="systemContrast">Use system scheme</label>
-            <input name="colorScheme" type="radio" id="systemContrast" onClick={() => props.shared.setDarkMode(null)} checked={props.shared.darkMode === null} />
-            <label htmlFor="darkScheme">Dark mode</label>
-            <input name="colorScheme" type="radio" id="darkScheme" onClick={() => props.shared.setDarkMode(true)} checked={props.shared.darkMode === true} />
-            <label htmlFor="lightScheme">Light mode</label>
-            <input name="colorScheme" type="radio" id="lightScheme"  onClick={() => props.shared.setDarkMode(false)} checked={props.shared.darkMode === false} />
-            <h4>Layout</h4>
-            <label htmlFor="relaxedLayout">Relaxed</label>
-            <input name="layoutScheme" type="radio" id="relaxedLayout" onClick={() => props.shared.setCompressedMode(false)} checked={!props.shared.compressedMode} />
-            <label htmlFor="compactLayout">Compact</label>
-            <input name="layoutScheme" type="radio" id="compactLayout" onClick={() => props.shared.setCompressedMode(true)} checked={props.shared.compressedMode} />
+            <div>
+                <label htmlFor="colorScheme">Colour scheme</label>
+                <select id="colorScheme" onChange={changeColourScheme}>
+                    <option value="system" selected={props.shared.darkMode === null}>Use system scheme</option>
+                    <option value="light" selected={props.shared.darkMode === false}>Light mode</option>
+                    <option value="dark" selected={props.shared.darkMode === true}>Dark mode</option>
+                </select>
+            </div>
+            <div>
+                <label htmlFor="layoutScheme">Layout</label>
+                <select id="layoutScheme" onChange={changeLayout}>
+                    <option value="relaxed" selected={props.shared.compressedMode === false}>Relaxed</option>
+                    <option value="compact" selected={props.shared.compressedMode === true}>Compact</option>
+                </select>
+            </div>
         </DetailsSection>
     );
 }
