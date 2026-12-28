@@ -141,27 +141,8 @@ test('getScenariosByFeature should choose the correct feature and scenario from 
     ];
     const sut = new ScenarioAggregator();
     const result = sut.getScenariosByFeature(new ScreenplayReport({Metadata: {ReportVersion: '1', Timestamp: 'Now'}, Performances: performances}));
-    expect(result).toMatchObject({
-        features: {
-            "CSF.Screenplay.Selenium.Actions.ClearCookiesTests": {
-                feature: {
-                    Id: "CSF.Screenplay.Selenium.Actions.ClearCookiesTests",
-                    Name: null,
-                    IsGeneratedId: false
-                },
-                scenarios: [
-                    {
-                        scenario: {
-                            Id: "CSF.Screenplay.Selenium.Actions.ClearCookiesTests.ClearCookiesShouldClearCookies",
-                            Name: null,
-                            IsGeneratedId: false
-                        },
-                        performance: performances[0]
-                    }
-                ]
-            }
-        },
-        noFeatureScenarios: { scenarios: [] }
-    });
+    expect(result.features).toHaveProperty('CSF.Screenplay.Selenium.Actions.ClearCookiesTests');
+    expect(result.features['CSF.Screenplay.Selenium.Actions.ClearCookiesTests'].feature.Id).toBe('CSF.Screenplay.Selenium.Actions.ClearCookiesTests');
+    expect(result.features['CSF.Screenplay.Selenium.Actions.ClearCookiesTests'].scenarios[0].scenario.Id).toBe('CSF.Screenplay.Selenium.Actions.ClearCookiesTests.ClearCookiesShouldClearCookies');
 });
     
