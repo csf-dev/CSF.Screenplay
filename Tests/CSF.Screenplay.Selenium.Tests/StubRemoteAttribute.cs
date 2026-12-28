@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using AutoFixture;
@@ -34,7 +35,7 @@ public class StubRemoteCustomization : ICustomization
             => new Dictionary<string, object>();
 
         protected override Response Execute(string? driverCommandToExecute, Dictionary<string, object?>? parameters)
-            => new Response(null, new Dictionary<string,object>(), WebDriverResult.Success);
+            => new Response(Guid.NewGuid().ToString(), new Dictionary<string,object>(), WebDriverResult.Success);
 
         public StubRemoteWebDriver(ICommandExecutor co, ICapabilities ca) : base(co, ca) {}
     }
