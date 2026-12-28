@@ -33,8 +33,8 @@ public class StubRemoteCustomization : ICustomization
         protected override Dictionary<string, object> GetCapabilitiesDictionary(ICapabilities capabilitiesToConvert)
             => new Dictionary<string, object>();
 
-        protected override Response Execute(string driverCommandToExecute, Dictionary<string, object> parameters)
-            => new Response() { Value = new Dictionary<string,object>() };
+        protected override Response Execute(string? driverCommandToExecute, Dictionary<string, object?>? parameters)
+            => new Response(null, new Dictionary<string,object>(), WebDriverResult.Success);
 
         public StubRemoteWebDriver(ICommandExecutor co, ICapabilities ca) : base(co, ca) {}
     }
