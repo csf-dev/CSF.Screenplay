@@ -1,10 +1,13 @@
 #detailsContent > fieldset {
     border-bottom: 1px solid var(--keyline-color);
     padding: 0.48em 0.4em;
+    flex: auto 0 0;
+    max-width: 100%;
+    min-inline-size: 0;
 
     >h3 {
         background: linear-gradient(var(--bevel-light), var(--bevel-dark));
-        margin: -0.4em -0.333em 0;
+        margin: -0.4em -0.333em 0.4em;
         padding: 0.2em 0.333em;
     }
 
@@ -20,10 +23,32 @@
         vertical-align: middle;
         margin-right: 0.2em;
     }
+    >h4 {
+        margin-top: 0.5em;
+        font-weight: bold;
+    }
+    .field {
+        display: flex;
+        margin-bottom: 0.2em;
+
+        label {
+            flex: 10em 0 0;
+        }
+        select {
+            flex: 8em 0 0
+        }
+    }
+    .field:last-child {
+        margin-bottom: 0;
+    }
 }
 
 #detailsContent > fieldset.collapsed {
     padding-bottom: 0;
+
+    >h3 {
+        margin-bottom: 0;
+    }
 }
 #detailsContent > fieldset.collapsed > h3::before {
     content: '▶';

@@ -19,7 +19,7 @@ export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) =
 
     return (
         <li class={getReportableClasses(props.item, isExpanded, isSelected).join(' ')}
-            aria-label="A reportable item"
+            aria-label={props.item.Report}
             aria-current={isSelected}>
             <ReportableBadge item={props.item} />
             <Report reportable={props.item} collapsibleContext={props.context} />

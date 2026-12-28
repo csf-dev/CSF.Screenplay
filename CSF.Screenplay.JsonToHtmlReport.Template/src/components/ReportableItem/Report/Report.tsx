@@ -25,6 +25,5 @@ export const Report = (props : ReportProps) => {
                 onKeyPress={toKeyPressHandler(selectHandler)}
                 title={reportableTitle}
                 tabIndex={0}
-                role="button"
-                aria-label="The report text">{props.reportable.Report}</div>
+                role="button">{props.reportable.Report}</div>
 }

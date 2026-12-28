@@ -7,9 +7,11 @@ import './DetailsSection.scss';
 export const DetailsSection = (props : RenderableProps<DetailsSectionProps>) => {
     const [expanded, setExpanded] = useState(props.InitiallyExpanded);
     const handler = () => setExpanded(!expanded);
+    const classNames = props.Classes ? [...props.Classes] : [];
+    if(!expanded) classNames.push('collapsed');
 
     return (
-        <fieldset aria-labelledby={props.Id} class={expanded ? '' : 'collapsed'}>
+        <fieldset aria-labelledby={props.Id} class={classNames.join(' ')}>
             <h3 id={props.Id}><div onClick={handler}
                                    onKeyPress={toKeyPressHandler(handler)}
                                    tabIndex={0}

@@ -21,8 +21,12 @@ $animation-duration: 200ms;
 }
 #detailsContent {
     height: 100%;
-    overflow: auto;
+    overflow-y: scroll;
+    overflow-x: hidden;
     width: $landscape-width;
+    max-width: $landscape-width;
+    display: flex;
+    flex-direction: column;
     visibility: visible;
     transition: visibility 0s linear 0s;
 
@@ -60,6 +64,7 @@ $animation-duration: 200ms;
     }
     #detailsContent {
         width: auto;
+        max-width: none;
         height: $mid-portrait-height;
     }
 }

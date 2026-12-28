@@ -18,7 +18,7 @@ export const GlobalDetails = (props : ContentProps<any>) => {
 
     return (
         <DetailsSection Heading="Global" Id="globalDetails" InitiallyExpanded={false}>
-            <div>
+            <div class="field">
                 <label htmlFor="colorScheme">Colour scheme</label>
                 <select id="colorScheme" onChange={changeColourScheme}>
                     <option value="system" selected={props.shared.darkMode === null}>Use system scheme</option>
@@ -26,7 +26,7 @@ export const GlobalDetails = (props : ContentProps<any>) => {
                     <option value="dark" selected={props.shared.darkMode === true}>Dark mode</option>
                 </select>
             </div>
-            <div>
+            <div class="field">
                 <label htmlFor="layoutScheme">Layout</label>
                 <select id="layoutScheme" onChange={changeLayout}>
                     <option value="relaxed" selected={props.shared.compressedMode === false}>Relaxed</option>

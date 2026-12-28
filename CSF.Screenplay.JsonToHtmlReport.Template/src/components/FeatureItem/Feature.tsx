@@ -26,16 +26,19 @@ export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>
     const featureClass = getClasses(isExpanded, props.item.scenarios);
     const featureIdInfo = getIdAndName(props.item);
     const selectHandler = () => props.context.toggleExpandedByKey(props.item.itemKey);
+    const headingId = `feature_${featureIdInfo.Id}`;
 
     return (
-        <li class={featureClass.join(' ')}>
+        <li class={featureClass.join(' ')} aria-labelledby={headingId}>
             {featureIdInfo.hasDistinctId ? FeatureIdentifier(featureIdInfo) : null}
-            <h3><div title="Feature name; click to expand/collapse"
+            <h3 id={headingId}>
+                <div title="Feature name; click to expand/collapse"
                      onClick={selectHandler}
                      onKeyPress={toKeyPressHandler(selectHandler)}
                      tabIndex={0}
                      role="button"
-                     aria-label="The human-readable feature name">{featureIdInfo.getHyphenatedName()}</div></h3>
+                     aria-label={featureIdInfo.Name}>{featureIdInfo.getHyphenatedName()}</div>
+            </h3>
             {isExpanded
                 ? (
                     <ul role="list" aria-label="List of scenarios">

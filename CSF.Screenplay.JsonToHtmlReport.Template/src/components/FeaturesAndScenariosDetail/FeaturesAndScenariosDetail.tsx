@@ -22,7 +22,7 @@ export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailPro
                              scenarioFilter={props.context.scenarioFilter}
                              showHiddenPerformables={props.shared.showHiddenPerformables}
                              setShowHiddenPerformables={props.shared.setShowHiddenPerformables} />
-            <DetailsSection Heading="Reportable" Id="reportableDetails" InitiallyExpanded={true}>
+            <DetailsSection Heading="Reportable" Id="reportableDetails" InitiallyExpanded={true} Classes={['reportable_detail']}>
                 {getCurrentReportableContent(props)}
             </DetailsSection>
         </>

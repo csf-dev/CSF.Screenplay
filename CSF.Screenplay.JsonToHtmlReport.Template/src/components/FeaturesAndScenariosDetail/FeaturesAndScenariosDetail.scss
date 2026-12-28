@@ -1,6 +1,23 @@
 @use "../../scss/fontAwesome" as fa;
 
 #detailsPane .reportable_detail {
+    .reportText {
+        padding-left: 0.4em;
+        border-left: 2px solid var(--keyline-color);
+        font-style: italic;
+    }
+    .reportableProperties {
+        width: 100%;
+
+        col.property {
+            width: 6em;
+        }
+        th {
+            text-align: right;
+            padding-right: 0.4em;
+        }
+    }
+
     .asset {
         --marker-size: 1.0em;
         --marker-gap: 0.5em;
@@ -29,9 +46,10 @@
         font-size: 80%;
         line-height: calc(var(--line-height) * 0.85);
         max-height: 15em;
+        max-width: 100%;
         overflow: auto;
         display: block;
-        border: 1px solid var(--keyline);
+        border: 1px solid var(--keyline-color);
         padding: 0.2em;
         background: var(--surface-panel);
     }
