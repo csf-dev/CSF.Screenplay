@@ -9,6 +9,8 @@ public class GetTheCountOfDisplayedItems : IPerformableWithResult<int>, ICanRepo
 
     public async ValueTask<int> PerformAsAsync(ICanPerform actor, CancellationToken cancellationToken = default)
     {
+        // Delay to wait for the page to stabilise
+        await Task.Delay(100, cancellationToken);
         var displayedTodos = await actor.PerformAsync(FindElementsOnThePage().WhichMatch(TodoApp.DisplayedTodos), cancellationToken);
         return displayedTodos.Count;
     }
