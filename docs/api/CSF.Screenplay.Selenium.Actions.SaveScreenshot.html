@@ -96,7 +96,7 @@
 
   <h1 id="CSF_Screenplay_Selenium_Actions_SaveScreenshot" data-uid="CSF.Screenplay.Selenium.Actions.SaveScreenshot" class="text-break">
     <span dir="auto">Class SaveScreenshot</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L60"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -162,8 +162,7 @@
 
   <h2 id="CSF_Screenplay_Selenium_Actions_SaveScreenshot_examples">Examples</h2>
   <p>
-In this example, the action will save the screenshot with the name <code>Shopping cart items</code>, using the JPEG
-file format.
+In this example, the action will save the screenshot with the name <code>Shopping cart items</code>.
 Note that because of the internal workings of the <a class="xref" href="CSF.Screenplay.Abilities.GetAssetFilePaths.html">GetAssetFilePaths</a> mechanism, the precise file
 name by which the asset is saved is indeterminate. The precise details of file naming are determined by
 <a class="xref" href="CSF.Screenplay.Reporting.AssetPathProvider.html">AssetPathProvider</a>.
@@ -179,8 +178,7 @@ public async ValueTask PerformAsAsync(ICanPerform actor, CancellationToken cance
 {
     // ... other performance logic
     await actor.PerformAsync(SaveTheScreenshot(screenshot)
-                                 .WithTheName("Shopping cart items")
-                                 .WithTheFormat(ScreenshotImageFormat.Jpeg),
+                                 .WithTheName("Shopping cart items"),
                              cancellationToken);
     // ... other performance logic
 }</code></pre>
@@ -198,7 +196,8 @@ achieve is to take the screenshot and save it, the task is likely to be more con
 <p>
 Performing this action with a specified Screenshot object, such as one retrieved via the
 <a class="xref" href="CSF.Screenplay.Selenium.Questions.TakeScreenshot.html">TakeScreenshot</a> question, saves that Screenshot object to disk as
-<a class="xref" href="../glossary/Asset.html">an asset file</a>
+<a class="xref" href="../glossary/Asset.html">an asset file</a>.  The screenshot is saved using the
+lossless PNG image format.
 </p>
 <p>
 To perform this action, the actor <em>must have</em> the ability <a class="xref" href="CSF.Screenplay.Abilities.GetAssetFilePaths.html">GetAssetFilePaths</a>.
@@ -213,9 +212,9 @@ If the actor does not have the ability then this action will throw an exception.
 
   <a id="CSF_Screenplay_Selenium_Actions_SaveScreenshot__ctor_" data-uid="CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor*" data-overload></a>
 
-  <h3 id="CSF_Screenplay_Selenium_Actions_SaveScreenshot__ctor_OpenQA_Selenium_Screenshot_System_String_OpenQA_Selenium_ScreenshotImageFormat_" data-uid="CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor(OpenQA.Selenium.Screenshot,System.String,OpenQA.Selenium.ScreenshotImageFormat)">
-    <span dir="auto">SaveScreenshot(Screenshot, string, ScreenshotImageFormat)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  <h3 id="CSF_Screenplay_Selenium_Actions_SaveScreenshot__ctor_OpenQA_Selenium_Screenshot_System_String_" data-uid="CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor(OpenQA.Selenium.Screenshot,System.String)">
+    <span dir="auto">SaveScreenshot(Screenshot, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L86"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CSF.Screenplay.Selenium.Actions.SaveScreenshot.html">SaveScreenshot</a> class.</p>
@@ -223,7 +222,7 @@ If the actor does not have the ability then this action will throw an exception.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SaveScreenshot(Screenshot screenshot, string name = null, ScreenshotImageFormat format = ScreenshotImageFormat.Png)</code></pre>
+    <pre><code class="lang-csharp hljs">public SaveScreenshot(Screenshot screenshot, string name = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -233,9 +232,6 @@ If the actor does not have the ability then this action will throw an exception.
 </dd>
     <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>A human-readable name for the screenshot, which identifies it within the performance.</p>
-</dd>
-    <dt><code>format</code> <span class="xref">ScreenshotImageFormat</span></dt>
-    <dd><p>An optional format in which to save the screenshot; if omitted then PNG will be used by default.</p>
 </dd>
   </dl>
 
@@ -258,7 +254,7 @@ If the actor does not have the ability then this action will throw an exception.
 
   <h3 id="CSF_Screenplay_Selenium_Actions_SaveScreenshot_GetReportFragment_CSF_Screenplay_Actor_CSF_Screenplay_IFormatsReportFragment_" data-uid="CSF.Screenplay.Selenium.Actions.SaveScreenshot.GetReportFragment(CSF.Screenplay.Actor,CSF.Screenplay.IFormatsReportFragment)">
     <span dir="auto">GetReportFragment(Actor, IFormatsReportFragment)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L66"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a fragment of a Screenplay report, specific to the execution (performables) or gaining
@@ -341,7 +337,7 @@ are seldom presented as paragraphs of prose.
 
   <h3 id="CSF_Screenplay_Selenium_Actions_SaveScreenshot_PerformAsAsync_CSF_Screenplay_ICanPerform_System_Threading_CancellationToken_" data-uid="CSF.Screenplay.Selenium.Actions.SaveScreenshot.PerformAsAsync(CSF.Screenplay.ICanPerform,System.Threading.CancellationToken)">
     <span dir="auto">PerformAsAsync(ICanPerform, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L70"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Performs the action(s) are represented by the current instance.</p>
@@ -389,7 +385,7 @@ are seldom presented as paragraphs of prose.
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L61" class="edit-link">Edit this page</a>
+          <a href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Actions/SaveScreenshot.cs/#L60" class="edit-link">Edit this page</a>
         </div>
 
 

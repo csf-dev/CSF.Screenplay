@@ -192,9 +192,9 @@ As with <a class="xref" href="CSF.Screenplay.Selenium.Actions.SaveScreenshot.htm
 
   <a id="CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot__ctor_" data-uid="CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor*" data-overload></a>
 
-  <h3 id="CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot__ctor_System_String_OpenQA_Selenium_ScreenshotImageFormat_System_Boolean_" data-uid="CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor(System.String,OpenQA.Selenium.ScreenshotImageFormat,System.Boolean)">
-    <span dir="auto">TakeAndSaveScreenshot(string, ScreenshotImageFormat, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Tasks/TakeAndSaveScreenshot.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  <h3 id="CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot__ctor_System_String_System_Boolean_" data-uid="CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor(System.String,System.Boolean)">
+    <span dir="auto">TakeAndSaveScreenshot(string, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Tasks/TakeAndSaveScreenshot.cs/#L69"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.html">TakeAndSaveScreenshot</a> class.</p>
@@ -202,16 +202,13 @@ As with <a class="xref" href="CSF.Screenplay.Selenium.Actions.SaveScreenshot.htm
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TakeAndSaveScreenshot(string name = null, ScreenshotImageFormat format = ScreenshotImageFormat.Png, bool throwIfUnsupported = true)</code></pre>
+    <pre><code class="lang-csharp hljs">public TakeAndSaveScreenshot(string name = null, bool throwIfUnsupported = true)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>An optional human-readable name for the screenshot.</p>
-</dd>
-    <dt><code>format</code> <span class="xref">ScreenshotImageFormat</span></dt>
-    <dd><p>An optional image format by which to save the screenshot.</p>
 </dd>
     <dt><code>throwIfUnsupported</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd><p>If set to <code>true</code>, throws an exception if the WebDriver does not support taking screenshots.</p>
@@ -237,7 +234,7 @@ As with <a class="xref" href="CSF.Screenplay.Selenium.Actions.SaveScreenshot.htm
 
   <h3 id="CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot_GetReportFragment_CSF_Screenplay_Actor_CSF_Screenplay_IFormatsReportFragment_" data-uid="CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.GetReportFragment(CSF.Screenplay.Actor,CSF.Screenplay.IFormatsReportFragment)">
     <span dir="auto">GetReportFragment(Actor, IFormatsReportFragment)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Tasks/TakeAndSaveScreenshot.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Tasks/TakeAndSaveScreenshot.cs/#L48"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a fragment of a Screenplay report, specific to the execution (performables) or gaining
@@ -320,7 +317,7 @@ are seldom presented as paragraphs of prose.
 
   <h3 id="CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot_PerformAsAsync_CSF_Screenplay_ICanPerform_System_Threading_CancellationToken_" data-uid="CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.PerformAsAsync(CSF.Screenplay.ICanPerform,System.Threading.CancellationToken)">
     <span dir="auto">PerformAsAsync(ICanPerform, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Tasks/TakeAndSaveScreenshot.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/csf-dev/CSF.Screenplay/blob/master/CSF.Screenplay.Selenium/Tasks/TakeAndSaveScreenshot.cs/#L52"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Performs the action(s) are represented by the current instance.</p>

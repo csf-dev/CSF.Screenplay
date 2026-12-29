@@ -1417,6 +1417,12 @@ references:
   fullName.vb: CSF.Screenplay.EnumerableResolutionAdapter(Of T).GetEnumerator
   nameWithType: EnumerableResolutionAdapter<T>.GetEnumerator
   nameWithType.vb: EnumerableResolutionAdapter(Of T).GetEnumerator
+- uid: CSF.Screenplay.HideInReportsAttribute
+  name: HideInReportsAttribute
+  href: api/CSF.Screenplay.HideInReportsAttribute.html
+  commentId: T:CSF.Screenplay.HideInReportsAttribute
+  fullName: CSF.Screenplay.HideInReportsAttribute
+  nameWithType: HideInReportsAttribute
 - uid: CSF.Screenplay.ICanPerform
   name: ICanPerform
   href: api/CSF.Screenplay.ICanPerform.html
@@ -4492,6 +4498,19 @@ references:
   isSpec: "True"
   fullName: CSF.Screenplay.ReportModel.PerformableReport.HasResult
   nameWithType: PerformableReport.HasResult
+- uid: CSF.Screenplay.ReportModel.PerformableReport.Hidden
+  name: Hidden
+  href: api/CSF.Screenplay.ReportModel.PerformableReport.html#CSF_Screenplay_ReportModel_PerformableReport_Hidden
+  commentId: P:CSF.Screenplay.ReportModel.PerformableReport.Hidden
+  fullName: CSF.Screenplay.ReportModel.PerformableReport.Hidden
+  nameWithType: PerformableReport.Hidden
+- uid: CSF.Screenplay.ReportModel.PerformableReport.Hidden*
+  name: Hidden
+  href: api/CSF.Screenplay.ReportModel.PerformableReport.html#CSF_Screenplay_ReportModel_PerformableReport_Hidden_
+  commentId: Overload:CSF.Screenplay.ReportModel.PerformableReport.Hidden
+  isSpec: "True"
+  fullName: CSF.Screenplay.ReportModel.PerformableReport.Hidden
+  nameWithType: PerformableReport.Hidden
 - uid: CSF.Screenplay.ReportModel.PerformableReport.Phase
   name: Phase
   href: api/CSF.Screenplay.ReportModel.PerformableReport.html#CSF_Screenplay_ReportModel_PerformableReport_Phase
@@ -7407,15 +7426,15 @@ references:
   commentId: T:CSF.Screenplay.Selenium.Actions.SaveScreenshot
   fullName: CSF.Screenplay.Selenium.Actions.SaveScreenshot
   nameWithType: SaveScreenshot
-- uid: CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor(OpenQA.Selenium.Screenshot,System.String,OpenQA.Selenium.ScreenshotImageFormat)
-  name: SaveScreenshot(Screenshot, string, ScreenshotImageFormat)
-  href: api/CSF.Screenplay.Selenium.Actions.SaveScreenshot.html#CSF_Screenplay_Selenium_Actions_SaveScreenshot__ctor_OpenQA_Selenium_Screenshot_System_String_OpenQA_Selenium_ScreenshotImageFormat_
-  commentId: M:CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor(OpenQA.Selenium.Screenshot,System.String,OpenQA.Selenium.ScreenshotImageFormat)
-  name.vb: New(Screenshot, String, ScreenshotImageFormat)
-  fullName: CSF.Screenplay.Selenium.Actions.SaveScreenshot.SaveScreenshot(OpenQA.Selenium.Screenshot, string, OpenQA.Selenium.ScreenshotImageFormat)
-  fullName.vb: CSF.Screenplay.Selenium.Actions.SaveScreenshot.New(OpenQA.Selenium.Screenshot, String, OpenQA.Selenium.ScreenshotImageFormat)
-  nameWithType: SaveScreenshot.SaveScreenshot(Screenshot, string, ScreenshotImageFormat)
-  nameWithType.vb: SaveScreenshot.New(Screenshot, String, ScreenshotImageFormat)
+- uid: CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor(OpenQA.Selenium.Screenshot,System.String)
+  name: SaveScreenshot(Screenshot, string)
+  href: api/CSF.Screenplay.Selenium.Actions.SaveScreenshot.html#CSF_Screenplay_Selenium_Actions_SaveScreenshot__ctor_OpenQA_Selenium_Screenshot_System_String_
+  commentId: M:CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor(OpenQA.Selenium.Screenshot,System.String)
+  name.vb: New(Screenshot, String)
+  fullName: CSF.Screenplay.Selenium.Actions.SaveScreenshot.SaveScreenshot(OpenQA.Selenium.Screenshot, string)
+  fullName.vb: CSF.Screenplay.Selenium.Actions.SaveScreenshot.New(OpenQA.Selenium.Screenshot, String)
+  nameWithType: SaveScreenshot.SaveScreenshot(Screenshot, string)
+  nameWithType.vb: SaveScreenshot.New(Screenshot, String)
 - uid: CSF.Screenplay.Selenium.Actions.SaveScreenshot.#ctor*
   name: SaveScreenshot
   href: api/CSF.Screenplay.Selenium.Actions.SaveScreenshot.html#CSF_Screenplay_Selenium_Actions_SaveScreenshot__ctor_
@@ -9981,19 +10000,6 @@ references:
   commentId: T:CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder
   fullName: CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder
   nameWithType: SaveScreenshotBuilder
-- uid: CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat)
-  name: WithTheFormat(ScreenshotImageFormat)
-  href: api/CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.html#CSF_Screenplay_Selenium_Builders_SaveScreenshotBuilder_WithTheFormat_OpenQA_Selenium_ScreenshotImageFormat_
-  commentId: M:CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat)
-  fullName: CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat)
-  nameWithType: SaveScreenshotBuilder.WithTheFormat(ScreenshotImageFormat)
-- uid: CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheFormat*
-  name: WithTheFormat
-  href: api/CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.html#CSF_Screenplay_Selenium_Builders_SaveScreenshotBuilder_WithTheFormat_
-  commentId: Overload:CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheFormat
-  isSpec: "True"
-  fullName: CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheFormat
-  nameWithType: SaveScreenshotBuilder.WithTheFormat
 - uid: CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.WithTheName(System.String)
   name: WithTheName(string)
   href: api/CSF.Screenplay.Selenium.Builders.SaveScreenshotBuilder.html#CSF_Screenplay_Selenium_Builders_SaveScreenshotBuilder_WithTheName_System_String_
@@ -10054,19 +10060,6 @@ references:
   commentId: T:CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder
   fullName: CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder
   nameWithType: TakeAndSaveScreenshotBuilder
-- uid: CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat)
-  name: WithTheFormat(ScreenshotImageFormat)
-  href: api/CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.html#CSF_Screenplay_Selenium_Builders_TakeAndSaveScreenshotBuilder_WithTheFormat_OpenQA_Selenium_ScreenshotImageFormat_
-  commentId: M:CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat)
-  fullName: CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheFormat(OpenQA.Selenium.ScreenshotImageFormat)
-  nameWithType: TakeAndSaveScreenshotBuilder.WithTheFormat(ScreenshotImageFormat)
-- uid: CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheFormat*
-  name: WithTheFormat
-  href: api/CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.html#CSF_Screenplay_Selenium_Builders_TakeAndSaveScreenshotBuilder_WithTheFormat_
-  commentId: Overload:CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheFormat
-  isSpec: "True"
-  fullName: CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheFormat
-  nameWithType: TakeAndSaveScreenshotBuilder.WithTheFormat
 - uid: CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.WithTheName(System.String)
   name: WithTheName(string)
   href: api/CSF.Screenplay.Selenium.Builders.TakeAndSaveScreenshotBuilder.html#CSF_Screenplay_Selenium_Builders_TakeAndSaveScreenshotBuilder_WithTheName_System_String_
@@ -17130,15 +17123,15 @@ references:
   commentId: T:CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot
   fullName: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot
   nameWithType: TakeAndSaveScreenshot
-- uid: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor(System.String,OpenQA.Selenium.ScreenshotImageFormat,System.Boolean)
-  name: TakeAndSaveScreenshot(string, ScreenshotImageFormat, bool)
-  href: api/CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.html#CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot__ctor_System_String_OpenQA_Selenium_ScreenshotImageFormat_System_Boolean_
-  commentId: M:CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor(System.String,OpenQA.Selenium.ScreenshotImageFormat,System.Boolean)
-  name.vb: New(String, ScreenshotImageFormat, Boolean)
-  fullName: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.TakeAndSaveScreenshot(string, OpenQA.Selenium.ScreenshotImageFormat, bool)
-  fullName.vb: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.New(String, OpenQA.Selenium.ScreenshotImageFormat, Boolean)
-  nameWithType: TakeAndSaveScreenshot.TakeAndSaveScreenshot(string, ScreenshotImageFormat, bool)
-  nameWithType.vb: TakeAndSaveScreenshot.New(String, ScreenshotImageFormat, Boolean)
+- uid: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor(System.String,System.Boolean)
+  name: TakeAndSaveScreenshot(string, bool)
+  href: api/CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.html#CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot__ctor_System_String_System_Boolean_
+  commentId: M:CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor(System.String,System.Boolean)
+  name.vb: New(String, Boolean)
+  fullName: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.TakeAndSaveScreenshot(string, bool)
+  fullName.vb: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.New(String, Boolean)
+  nameWithType: TakeAndSaveScreenshot.TakeAndSaveScreenshot(string, bool)
+  nameWithType.vb: TakeAndSaveScreenshot.New(String, Boolean)
 - uid: CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.#ctor*
   name: TakeAndSaveScreenshot
   href: api/CSF.Screenplay.Selenium.Tasks.TakeAndSaveScreenshot.html#CSF_Screenplay_Selenium_Tasks_TakeAndSaveScreenshot__ctor_
@@ -19454,9 +19447,9 @@ references:
 - uid: IntegrationGlossaryItem
   name: Integration
   href: glossary/Integration.html
-- uid: NUnit3GettingStartedArticle
+- uid: NUnit4GettingStartedArticle
   name: Screenplay & NUnit tutorial
-  href: docs/gettingStarted/nunit3/index.html
+  href: docs/gettingStarted/nunit4/index.html
 - uid: NamedScriptsArticle
   name: Named JavaScripts
   href: docs/extensions/selenium/NamedScripts.html

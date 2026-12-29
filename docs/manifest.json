@@ -299,7 +299,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "CSF.Screenplay.CastAdapter",
-      "Summary": "<p sourcefile=\"api/CSF.Screenplay.CastAdapter.yml\" sourcestartlinenumber=\"1\">An adapter which enables the use of <xref href=\"CSF.Screenplay.ICast\" data-throw-if-not-resolved=\"false\"></xref> within an NUnit3 test, without needing to parameter-inject the instance\nas <code>Lazy&lt;ICast&gt;</code>.</p>\n"
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.CastAdapter.yml\" sourcestartlinenumber=\"1\">An adapter which enables the use of <xref href=\"CSF.Screenplay.ICast\" data-throw-if-not-resolved=\"false\"></xref> within an NUnit4 test, without needing to parameter-inject the instance\nas <code>Lazy&lt;ICast&gt;</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -342,6 +342,20 @@
       "IsMRef": true,
       "Title": "CSF.Screenplay.EnumerableResolutionAdapter<T>",
       "Summary": "<p sourcefile=\"api/CSF.Screenplay.EnumerableResolutionAdapter-1.yml\" sourcestartlinenumber=\"1\">Adapter class which - when added to DI - permits the BoDi DI container to resolve arbitrary <xref href=\"System.Collections.Generic.IEnumerable%601\" data-throw-if-not-resolved=\"false\"></xref> of\nservice instances.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CSF.Screenplay.HideInReportsAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CSF.Screenplay.HideInReportsAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CSF.Screenplay.HideInReportsAttribute",
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.HideInReportsAttribute.yml\" sourcestartlinenumber=\"1\">An attribute which marks a performable such that it is hidden by default included in a Screenplay report.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1041,7 +1055,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "CSF.Screenplay.PerformanceAdapter",
-      "Summary": "<p sourcefile=\"api/CSF.Screenplay.PerformanceAdapter.yml\" sourcestartlinenumber=\"1\">An adapter which enables the use of <xref href=\"CSF.Screenplay.IPerformance\" data-throw-if-not-resolved=\"false\"></xref> within an NUnit3 test, without needing to parameter-inject the instance\nas <code>Lazy&lt;IPerformance&gt;</code>.</p>\n"
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.PerformanceAdapter.yml\" sourcestartlinenumber=\"1\">An adapter which enables the use of <xref href=\"CSF.Screenplay.IPerformance\" data-throw-if-not-resolved=\"false\"></xref> within an NUnit4 test, without needing to parameter-inject the instance\nas <code>Lazy&lt;IPerformance&gt;</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -4191,7 +4205,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "CSF.Screenplay.StageAdapter",
-      "Summary": "<p sourcefile=\"api/CSF.Screenplay.StageAdapter.yml\" sourcestartlinenumber=\"1\">An adapter which enables the use of <xref href=\"CSF.Screenplay.IStage\" data-throw-if-not-resolved=\"false\"></xref> within an NUnit3 test, without needing to parameter-inject the instance\nas <code>Lazy&lt;IStage&gt;</code>.</p>\n"
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.StageAdapter.yml\" sourcestartlinenumber=\"1\">An adapter which enables the use of <xref href=\"CSF.Screenplay.IStage\" data-throw-if-not-resolved=\"false\"></xref> within an NUnit4 test, without needing to parameter-inject the instance\nas <code>Lazy&lt;IStage&gt;</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -4359,7 +4373,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "CSF.Screenplay.TestMethodBuilder",
-      "Summary": "<p sourcefile=\"api/CSF.Screenplay.TestMethodBuilder.yml\" sourcestartlinenumber=\"1\">Builder class which is used to create NUnit3 test method instances for a Screenplay-based test.</p>\n"
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.TestMethodBuilder.yml\" sourcestartlinenumber=\"1\">Builder class which is used to create NUnit4 test method instances for a Screenplay-based test.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -5109,10 +5123,10 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "docs/gettingStarted/nunit3/index.md",
+      "source_relative_path": "docs/gettingStarted/nunit4/index.md",
       "output": {
         ".html": {
-          "relative_path": "docs/gettingStarted/nunit3/index.html"
+          "relative_path": "docs/gettingStarted/nunit4/index.html"
         }
       },
       "version": ""
