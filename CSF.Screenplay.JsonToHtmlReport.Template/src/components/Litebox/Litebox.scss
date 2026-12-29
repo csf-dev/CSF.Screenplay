@@ -1,5 +1,3 @@
-@use '../../scss/fontAwesome' as fa;
-
 .litebox {
     position: fixed;
     top: 2em;
@@ -37,10 +35,10 @@
             display: none;
         }
         .download {
-            background-image: url(fa.$fa-svg-path-solid + 'download.svg');
+            background-image: url('@fa-svg/solid/download.svg');
         }
         .close {
-            background-image: url(fa.$fa-svg-path-solid + 'circle-xmark.svg');
+            background-image: url('@fa-svg/solid/circle-xmark.svg');
         }
     }
 

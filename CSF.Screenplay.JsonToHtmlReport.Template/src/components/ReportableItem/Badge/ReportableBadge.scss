@@ -1,5 +1,3 @@
-@use '../../../scss/fontAwesome' as fa;
-
 .reportable .badge {
     --sub-badge-ratio: 0.6;
     width: var(--report-height);
@@ -38,7 +36,7 @@
         left: -4px;
     }
     .error::after {
-        mask-image: url(fa.$fa-svg-path-solid + 'triangle-exclamation.svg');
+        mask-image: url('@fa-svg/solid/triangle-exclamation.svg');
     }
 
     .assets {
@@ -46,7 +44,7 @@
         right: -4px;
     }
     .assets::after {
-        mask-image: url(fa.$fa-svg-path-line + 'file.svg');
+        mask-image: url('@fa-svg/regular/file.svg');
     }
 }
 
@@ -62,17 +60,17 @@
 }
 
 .reportable .badge.ActorCreatedReport::after {
-    mask-image: url(fa.$fa-svg-path-solid + 'user-large.svg');
+    mask-image: url('@fa-svg/solid/user-large.svg');
 }
 .reportable .badge.ActorGainedAbilityReport::after {
-    mask-image: url(fa.$fa-svg-path-solid + 'user-plus.svg');
+    mask-image: url('@fa-svg/solid/user-plus.svg');
 }
 .reportable .badge.ActorSpotlitReport::after {
-    mask-image: url(fa.$fa-svg-path-line + 'circle-user.svg');
+    mask-image: url('@fa-svg/regular/circle-user.svg');
 }
 .reportable .badge.SpotlightTurnedOffReport::after {
-    mask-image: url(fa.$fa-svg-path-line + 'circle-xmark.svg');
+    mask-image: url('@fa-svg/regular/circle-xmark.svg');
 }
 .reportable .badge.PerformableReport::after {
-    mask-image: url(fa.$fa-svg-path-line + 'check-square.svg');
+    mask-image: url('@fa-svg/regular/check-square.svg');
 }

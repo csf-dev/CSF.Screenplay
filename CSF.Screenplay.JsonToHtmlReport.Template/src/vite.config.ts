@@ -14,10 +14,7 @@ export default defineConfig({
     },
     resolve: {
         alias: {
-            components: 'components',
-            scss: 'scss',
-            svg: 'svg',
-            ts: 'ts'
+            '@fa-svg': '@fortawesome/fontawesome-free/svgs'
         }
     }
 })
