@@ -6,9 +6,9 @@ export const BasicDetail = (props : ReportableModel) => {
     return (
         <>
             <h4>Report</h4>
-            <p>{props.Report}</p>
+            <p class="reportText">{props.Report}</p>
             <h4>Properties</h4>
-            <table>
+            <table class="reportableProperties">
                 <colgroup>
                     <col class="property" />
                     <col class="value" />

@@ -6,7 +6,8 @@
   "scripts": {
     "build": "vite build",
     "test": "vitest run --coverage",
-    "dev": "vite dev"
+    "dev": "vite dev",
+    "devTest": "vitest watch"
   },
   "repository": {
     "type": "git",

@@ -1,6 +1,5 @@
 @use '../../../scss/hidden';
 @use '../../../scss/breakpoints';
-@use '../../../scss/fontAwesome' as fa;
 
 #detailsPane > .toggleButton {
     display: none;
@@ -51,10 +50,10 @@
         left: calc(var(--button-size) * -1 + 5px);
     }
     #detailsPane.closed > .toggleButton::after {
-        mask-image: url(fa.$fa-svg-path-solid + 'chevron-left.svg');
+        mask-image: url('@fa-svg/solid/chevron-left.svg');
     }
     #detailsPane.open > .toggleButton::after {
-        mask-image: url(fa.$fa-svg-path-solid + 'chevron-right.svg');
+        mask-image: url('@fa-svg/solid/chevron-right.svg');
     }
 }
 
@@ -65,10 +64,10 @@
         left: 10px;
     }
     #detailsPane.closed > .toggleButton::after {
-        mask-image: url(fa.$fa-svg-path-solid + 'chevron-up.svg');
+        mask-image: url('@fa-svg/solid/chevron-up.svg');
     }
     #detailsPane.open > .toggleButton::after {
-        mask-image: url(fa.$fa-svg-path-solid + 'chevron-down.svg');
+        mask-image: url('@fa-svg/solid/chevron-down.svg');
     }
 }
 

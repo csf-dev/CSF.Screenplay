@@ -41,7 +41,7 @@ describe('The reportable item component', () => {
         const rawReportable = {...getMinimalReportable(), Kind: kind} as RawReportableModel;
         const props = getProps(rawReportable);
         render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'A reportable item'});
+        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain(kind);
     })
 
@@ -50,7 +50,7 @@ describe('The reportable item component', () => {
         const props = getProps(rawReportable);
         props.context.expandedKeys.add(props.item.itemKey);
         render(Reportable(props));
-        const element = screen.queryAllByRole('listitem', {name: 'A reportable item'});
+        const element = screen.queryAllByRole('listitem', {name: 'Foo bar baz'});
         expect(element[0].classList).not.toContain('collapsed');
     })
 
@@ -58,7 +58,7 @@ describe('The reportable item component', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Reportables: [getMinimalReportable()]} as RawReportableModel;
         const props = getProps(rawReportable);
         render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'A reportable item'});
+        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain('collapsed');
     })
 
@@ -66,7 +66,7 @@ describe('The reportable item component', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Reportables: [getMinimalReportable()]} as RawReportableModel;
         const props = getProps(rawReportable);
         render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'A reportable item'});
+        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
         expect(element.classList).not.toContain('non_collapsible');
     })
 
@@ -74,7 +74,7 @@ describe('The reportable item component', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel;
         const props = getProps(rawReportable);
         render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'A reportable item'});
+        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain('non_collapsible');
     })
 
@@ -83,7 +83,7 @@ describe('The reportable item component', () => {
         const props = getProps(rawReportable);
         props.context.selectedReportableKey = props.item.itemKey;
         render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'A reportable item'});
+        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain('selected');
     })
 
@@ -91,7 +91,7 @@ describe('The reportable item component', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel;
         const props = getProps(rawReportable);
         render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'A reportable item'});
+        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
         expect(element.classList).not.toContain('selected');
     })
 

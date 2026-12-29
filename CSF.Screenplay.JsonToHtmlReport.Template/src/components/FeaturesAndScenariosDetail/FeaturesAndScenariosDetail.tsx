@@ -22,7 +22,7 @@ export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailPro
                              scenarioFilter={props.context.scenarioFilter}
                              showHiddenPerformables={props.shared.showHiddenPerformables}
                              setShowHiddenPerformables={props.shared.setShowHiddenPerformables} />
-            <DetailsSection Heading="Reportable" Id="reportableDetails" InitiallyExpanded={true}>
+            <DetailsSection Heading="Reportable" Id="reportableDetails" InitiallyExpanded={true} Classes={['reportable_detail']}>
                 {getCurrentReportableContent(props)}
             </DetailsSection>
         </>
@@ -31,7 +31,7 @@ export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailPro
 
 const getCurrentReportableContent = (props : FeaturesAndScenariosDetailProps) => {
     if(!props.context.selectedReportableKey)
-        return <em class="no_selection">Select a reportable to see its details</em>;
+        return <p><em class="no_selection">Select a reportable to see its details</em></p>;
 
     const allReportables = getAllReportables(props.shared.report);
     const reportable = allReportables.get(props.context.selectedReportableKey)!;

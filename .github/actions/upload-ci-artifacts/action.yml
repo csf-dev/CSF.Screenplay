@@ -34,11 +34,13 @@ runs:
       uses: actions/upload-artifact@v7
       with:
         name: Screenplay JSON reports
-        path: Tests/**/ScreenplayReport.json
+        path: |
+          Tests/**/ScreenplayReport.json
+          Samples/**/ScreenplayReport.json
     - name: Convert Screenplay reports to HTML
       continue-on-error: true
       run: |
-        for report in $(find Tests/ -type f -name "ScreenplayReport.json")
+        for report in $(find Tests/ Samples/ -type f -name "ScreenplayReport.json")
         do
           reportDir=$(dirname "$report")
           outputFile="$reportDir/ScreenplayReport.html"
@@ -49,4 +51,6 @@ runs:
       uses: actions/upload-artifact@v7
       with:
         name: Screenplay HTML reports
-        path: Tests/**/ScreenplayReport.html
+        path: |
+          Tests/**/ScreenplayReport.html
+          Samples/**/ScreenplayReport.html

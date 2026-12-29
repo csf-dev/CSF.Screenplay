@@ -63,6 +63,19 @@
 		},
 		{
 			"group": {
+				"kind": "test"
+			},
+			"type": "shell",
+			"command": "npm",
+			"args": ["run", "devTest"],
+			"problemMatcher": [],
+			"label": "npm: devTest (JsonToHtmlReport)",
+			"options": {
+				"cwd": "${workspaceFolder}/CSF.Screenplay.JsonToHtmlReport.Template/src"
+			}
+		},
+		{
+			"group": {
 				"kind": "build"
 			},
 			"command": "dotnet",

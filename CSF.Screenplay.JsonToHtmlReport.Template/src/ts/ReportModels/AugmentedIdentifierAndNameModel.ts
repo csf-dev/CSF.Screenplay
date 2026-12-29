@@ -7,10 +7,10 @@ export class AugmentedIdentifierAndNameModel {
     readonly #identifierAndName: IdentifierAndNameModel;
 
     get Id() { return this.#identifierAndName.Id; }
-    get Name() { return this.#identifierAndName.Name; }
+    get Name() { return this.#identifierAndName.Name || 'No name'; }
     get IsGeneratedId() { return this.#identifierAndName.IsGeneratedId; }
     get hasDistinctId() { return !this.IsGeneratedId && this.Id !== this.Name; }
-    getHyphenatedName() { return hyphenateDotNetName(this.Name) || 'No name'; }
+    getHyphenatedName() { return hyphenateDotNetName(this.Name); }
     getHyphenatedId() { return hyphenateDotNetName(this.Id); }
 
     constructor(idAndName: IdentifierAndNameModel) {

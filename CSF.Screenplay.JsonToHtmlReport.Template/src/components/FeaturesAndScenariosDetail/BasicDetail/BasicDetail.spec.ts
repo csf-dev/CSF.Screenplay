@@ -41,14 +41,14 @@ describe('The performable basic detail component', () => {
         const props = new ReportableModel({...getMinimalReportable(), Started: 400, Ended: 500} as any);
         render(BasicDetail(props));
         const value = screen.getByRole('rowheader', {name: 'Total time'}).nextElementSibling;
-        expect(value?.textContent).toBe('0.0100 ms');
+        expect(value?.textContent).toBe('0.0100ms');
     });
 
     test('should show the reportable\'s own time if it has it', () => {
         const props = new ReportableModel({...getMinimalReportable(), Started: 400, Ended: 500, Reportables: [{...getMinimalReportable(), Started: 425, Ended: 475}]} as any);
         render(BasicDetail(props));
         const value = screen.getByRole('rowheader', {name: 'Own time'}).nextElementSibling;
-        expect(value?.textContent).toBe('0.0050 ms');
+        expect(value?.textContent).toBe('0.0050ms');
     });
 
     test('should not show the phase if it does not have one', () => {

@@ -45,7 +45,7 @@ namespace CSF.Screenplay.Selenium.Actions
         /// <inheritdoc/>
         public async ValueTask PerformAsAsync(ICanPerform actor, CancellationToken cancellationToken = default)
         {
-            await actor.PerformAsync(ExecuteAScript(Scripts.ClearLocalStorage));
+            await actor.PerformAsync(ExecuteAScript(Scripts.ClearLocalStorage), cancellationToken);
         }
     }
 }
