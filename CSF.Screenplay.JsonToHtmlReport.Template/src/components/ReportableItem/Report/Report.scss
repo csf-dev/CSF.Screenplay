@@ -15,16 +15,21 @@
         cursor: pointer;
         min-height: var(--report-height);
     }
-    >.report:focus {
+}
+.reportable:focus {
+    outline: 0 none;
+
+    >.report {
         outline: var(--focus-style);
     }
 }
+
 .reportable.selected > .report {
     background: var(--selected);
     outline: 1px solid var(--selected-outline);
 }
-.reportable.selected > .report:focus {
-    outline-style: dotted;
+.reportable.selected:focus > .report {
+    outline: var(--focus-style);
 }
 .reportable 
 .reportable.non_collapsible > .report {
