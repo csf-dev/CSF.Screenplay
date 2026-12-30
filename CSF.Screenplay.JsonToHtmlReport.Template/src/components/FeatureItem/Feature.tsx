@@ -4,8 +4,9 @@ import './Feature.scss';
 import { FeaturesAndScenariosProps } from "../FeaturesAndScenariosLister";
 import { FeatureIdentifier } from "./FeatureIdentifier";
 import { getIdAndName } from "./getIdAndName";
-import { toKeyPressHandler } from "../../ts";
 import { failedOutcome } from "../../ts/ReportLoader";
+import { useRef } from "preact/hooks";
+import { useAutoFocus } from "../../effects";
 
 /**
  * Component renders a single Screenplay Feature
@@ -25,23 +26,34 @@ export const Feature = (props : FeaturesAndScenariosProps<ScenarioContainerItem>
     const isExpanded = props.context.expandedKeys.has(props.item.itemKey);
     const featureClass = getClasses(isExpanded, props.item.scenarios);
     const featureIdInfo = getIdAndName(props.item);
-    const selectHandler = () => props.context.toggleExpandedByKey(props.item.itemKey);
+    const selectHandler = () => {
+        props.context.toggleExpandedByKey(props.item.itemKey);
+        props.context.setSelectedItemKey(props.item.itemKey);
+    }
     const headingId = `feature_${featureIdInfo.Id}`;
+    const isSelected = props.item.itemKey === props.context.selectedItemKey;
+    const showsDetail = props.item.itemKey === props.context.detailItemKey;
+    const elementRef = useRef<HTMLLIElement>(null);
+    useAutoFocus(elementRef, isSelected);
 
     return (
-        <li class={featureClass.join(' ')} aria-labelledby={headingId}>
+        <li role="treeitem"
+            class={featureClass.join(' ')}
+            aria-labelledby={headingId}
+            aria-expanded={isExpanded}
+            aria-selected={showsDetail}
+            tabindex={isSelected ? 0 : -1}
+            ref={elementRef}>
             {featureIdInfo.hasDistinctId ? FeatureIdentifier(featureIdInfo) : null}
             <h3 id={headingId}>
                 <div title="Feature name; click to expand/collapse"
                      onClick={selectHandler}
-                     onKeyPress={toKeyPressHandler(selectHandler)}
-                     tabIndex={0}
                      role="button"
                      aria-label={featureIdInfo.Name}>{featureIdInfo.getHyphenatedName()}</div>
             </h3>
             {isExpanded
                 ? (
-                    <ul role="list" aria-label="List of scenarios">
+                    <ul role="group" aria-label="List of scenarios">
                         {props.item.scenarios.map(x => (
                             <Scenario context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
                         ))}

@@ -5,13 +5,16 @@ import { ScenarioContainerItem } from "../../ts/ScenarioAggregator";
 import { getExpandedKeys } from './getExpandedKeys';
 
 export const getFeaturesAndScenariosContext : (sc: ScenarioContainerItem[]) => FeaturesAndScenariosContext = (scenarioContainers) => {
-    const [selectedReportableKey, setSelectedReportableKey] = useState<string|null>(null);
+    const [selectedItemKey, setSelectedItemKey] = useState<string|null>(null);
+    const [detailItemKey, setDetailItemKey] = useState<string|null>(null);
     const [expandedKeys,setExpandedKeys] = useState(new Set<string>());
     const [scenarioFilter, setScenarioFilter] = useState<ScenarioFilterSetting>(allScenarios);
 
     return {
-        selectedReportableKey,
-        setSelectedReportableKey,
+        selectedItemKey,
+        setSelectedItemKey,
+        detailItemKey,
+        setDetailItemKey,
         expandedKeys,
         scenarioFilter,
         setScenarioFilter,

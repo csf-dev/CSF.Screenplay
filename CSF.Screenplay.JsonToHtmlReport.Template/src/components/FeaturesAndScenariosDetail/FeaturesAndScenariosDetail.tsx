@@ -29,12 +29,16 @@ export const FeaturesAndScenariosDetail = (props : FeaturesAndScenariosDetailPro
     );
 }
 
+const nothingToReport = (<p><em class="no_selection">Select a reportable to see its details</em></p>);
+
 const getCurrentReportableContent = (props : FeaturesAndScenariosDetailProps) => {
-    if(!props.context.selectedReportableKey)
-        return <p><em class="no_selection">Select a reportable to see its details</em></p>;
+    if(!props.context.detailItemKey)
+        return nothingToReport;
 
     const allReportables = getAllReportables(props.shared.report);
-    const reportable = allReportables.get(props.context.selectedReportableKey)!;
+    const reportable = allReportables.get(props.context.detailItemKey);
+    if(!reportable) return nothingToReport;
+
     return (
         <>
             {BasicDetail(reportable)}

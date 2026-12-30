@@ -16,7 +16,9 @@ import './ReportablesList.scss';
  */
 export const ReportablesList = (props : FeaturesAndScenariosProps<HasReportables>) => {
     return (
-        <ol class="reportableList" role="list" aria-label="List of reportable items">{props.item.Reportables.filter(getFilterPredicate(props)).map(x =>
+        <ol class="reportableList"
+            role="group"
+            aria-label="List of reportable items">{props.item.Reportables.filter(getFilterPredicate(props)).map(x =>
             (
                 <Reportable context={props.context} featuresAndScenarios={props.featuresAndScenarios} shared={props.shared} item={x} key={x.itemKey} />
             ))}

@@ -5,6 +5,8 @@ import { ReportableBadge } from "./Badge";
 import { Report } from "./Report";
 import { ErrorStatement } from "./Error";
 import { ReportablesList } from "../ReportablesList";
+import { useRef } from "preact/hooks";
+import { useAutoFocus } from "../../effects";
 
 /**
  * Component renders a single Screenplay reportable item
@@ -14,13 +16,20 @@ import { ReportablesList } from "../ReportablesList";
 export const Reportable = (props : FeaturesAndScenariosProps<ReportableModel>) => {
     const
         isExpanded = props.context.expandedKeys.has(props.item.itemKey),
-        isSelected = props.context.selectedReportableKey == props.item.itemKey,
-        showReportables = props.item.hasReportables && isExpanded;
+        isSelected = props.context.selectedItemKey == props.item.itemKey,
+        showReportables = props.item.hasReportables && isExpanded,
+        showsDetail = props.item.itemKey === props.context.detailItemKey,
+        elementRef = useRef<HTMLLIElement>(null);
+    useAutoFocus(elementRef, isSelected);
 
     return (
-        <li class={getReportableClasses(props.item, isExpanded, isSelected).join(' ')}
+        <li class={getReportableClasses(props.item, isExpanded, showsDetail).join(' ')}
             aria-label={props.item.Report}
-            aria-current={isSelected}>
+            role="treeitem"
+            aria-selected={showsDetail}
+            tabindex={isSelected ? 0 : -1}
+            ref={elementRef}
+            aria-expanded={isExpanded}>
             <ReportableBadge item={props.item} />
             <Report reportable={props.item} collapsibleContext={props.context} />
             {props.item.HasResult ? <div class="result" role="note" aria-label="The result of the current performable">{props.item.Result}</div> : null}

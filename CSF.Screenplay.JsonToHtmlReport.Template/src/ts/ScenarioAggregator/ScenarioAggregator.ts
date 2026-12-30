@@ -6,7 +6,7 @@ import { v4 as uuid } from 'uuid';
 export class ScenarioAggregator implements GetsFeaturesAndScenarios {
     getScenariosByFeature(report : ScreenplayReport) : FeaturesAndScenarios {
         return report.Performances.reduce((acc : FeaturesAndScenarios, perf) => this.#reducePerformance(acc, perf),
-                                          { features: {}, noFeatureScenarios: { scenarios: [], itemKey: uuid() } });
+                                          { features: {}, noFeatureScenarios: { scenarios: [], itemKey: uuid(), get children() { return [...this.scenarios] } } });
     }
 
     #reducePerformance(accumulator : FeaturesAndScenarios, performance : PerformanceReport) {
@@ -14,7 +14,7 @@ export class ScenarioAggregator implements GetsFeaturesAndScenarios {
         const names = performance.NamingHierarchy;
         const feature = this.#getFeature(names);
         const scenario = this.#getScenario(names);
-        const scenarioContainer = { scenario, performance, itemKey: uuid() };            
+        const scenarioContainer = { scenario, performance, itemKey: uuid(), get children() { return [...this.performance.Reportables] } };            
         const featureContainer = this.#getFeatureContainer(acc, feature);
         
         featureContainer.scenarios.push(scenarioContainer);
@@ -52,7 +52,7 @@ export class ScenarioAggregator implements GetsFeaturesAndScenarios {
     }
 
     #createFeatureContainer(feature : IdentifierAndNameModel) : FeatureContainer {
-        return { feature, itemKey: uuid(), scenarios: [] };
+        return { feature, itemKey: uuid(), scenarios: [], get children() { return [...this.scenarios] } };
     }
 }
 

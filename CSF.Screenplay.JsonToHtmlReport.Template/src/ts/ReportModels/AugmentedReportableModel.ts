@@ -93,6 +93,8 @@ export class AugmentedReportableModel implements Collapsible, HasReportables {
         return total - childTicks;
     }
 
+    get children(): Collapsible[] { return [...this.Reportables]; }
+
     constructor(reportable: ReportableModel, parent : AugmentedReportableModel | null = null) {
         this.#reportable = reportable;
         this.#containedReportables = isPerformable(reportable) && reportable.Reportables?.length
