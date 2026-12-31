@@ -89,6 +89,6 @@ describe('The feature component', () => {
         ];
         render(<Feature {...props} />);
         const listItems = screen.getByRole('group', { name: 'List of scenarios' }).children;
-        expect(listItems.length).toBe(2);
+        expect(listItems).toHaveLength(2);
     });
 });
