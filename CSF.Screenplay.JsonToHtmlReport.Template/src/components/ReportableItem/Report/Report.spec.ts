@@ -14,8 +14,8 @@ describe('The report text component', () => {
             expandByKey: k => {},
             expandedKeys: new Set<string>(),
             toggleExpandedByKey: k => {},
-            selectedReportableKey: 'abc',
-            setSelectedReportableKey: k => {}
+            selectedItemKey: 'abc',
+            setSelectedItemKey: k => {}
         }
     });
 
@@ -51,7 +51,7 @@ describe('The report text component', () => {
         let [expandedClicked, selectedClicked] = [false, false];
         const props = getProps({...getMinimalReportable(), Kind: performableReportKind, Reportables: [getMinimalReportable()]} as RawReportableModel);
         props.collapsibleContext.toggleExpandedByKey = k => expandedClicked = true;
-        props.collapsibleContext.setSelectedReportableKey = k => selectedClicked = true;
+        props.collapsibleContext.setSelectedItemKey = k => selectedClicked = true;
         render(Report(props));
         const element = screen.getByText('Foo bar baz');
         element.click();
@@ -63,7 +63,7 @@ describe('The report text component', () => {
         let [expandedClicked, selectedClicked] = [false, false];
         const props = getProps({...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel);
         props.collapsibleContext.toggleExpandedByKey = k => expandedClicked = true;
-        props.collapsibleContext.setSelectedReportableKey = k => selectedClicked = true;
+        props.collapsibleContext.setSelectedItemKey = k => selectedClicked = true;
         render(Report(props));
         const element = screen.getByText('Foo bar baz');
         element.click();

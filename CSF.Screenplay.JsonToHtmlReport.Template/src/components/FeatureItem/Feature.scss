@@ -46,6 +46,14 @@
     background: linear-gradient(155deg,var(--failure-marker) 0%, var(--page-background) 2rem);
 }
 
+.feature:focus {
+    outline: 0 none;
+    
+    >h3 >div {
+        outline: var(--focus-style);
+    }
+}
+
 @include breakpoints.narrow {
     .feature {
         padding: 0.4em 0.2em;

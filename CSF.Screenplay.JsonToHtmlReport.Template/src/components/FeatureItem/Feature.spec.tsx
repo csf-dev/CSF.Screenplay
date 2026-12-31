@@ -9,8 +9,8 @@ import { AugmentedPerformanceReport } from '../../ts/ReportModels/AugmentedPerfo
 
 describe('The feature component', () => {
     const getMinimalProps : () => FeaturesAndScenariosProps<ScenarioContainerItem> = () => ({
-        item: {feature: new AugmentedIdentifierAndNameModel({Id: '', IsGeneratedId: false, Name: 'Sample feature'}), itemKey: 'xyz', scenarios: []},
-        context: {selectedReportableKey: '', setSelectedReportableKey: () => {}, expandedKeys: new Set<string>(['xyz']), expandByKey: k => {}, collapseByKey: k => {}, toggleExpandedByKey: k => {}},
+        item: {feature: new AugmentedIdentifierAndNameModel({Id: '', IsGeneratedId: false, Name: 'Sample feature'}), itemKey: 'xyz', scenarios: [], children: []},
+        context: {selectedItemKey: '', setSelectedItemKey: () => {}, expandedKeys: new Set<string>(['xyz']), expandByKey: k => {}, collapseByKey: k => {}, toggleExpandedByKey: k => {}},
         shared: {viewMode: 'Features and scenarios', showLitebox: i => {}, setViewMode: v => {}, detailsPaneExpanded: false, setDetailsPaneExpanded: e => {}, report: null!},
         featuresAndScenarios: null!
     });
@@ -18,30 +18,30 @@ describe('The feature component', () => {
     test('should have class \'feature collapsed\' if it is collapsed', () => {
         const props = getMinimalProps();
         props.item = {...props.item, itemKey: 'abc'};
-        render(Feature(props));
+        render(<Feature {...props} />);
         const listItem = screen.getByRole('heading', { level: 3, name: 'Sample feature' }).closest('li');
         expect(listItem).toHaveClass('feature', 'collapsed');
     });
 
     test('should not have class \'collapsed\' if it is expanded', () => {
         const props = getMinimalProps();
-        render(Feature(props));
+        render(<Feature {...props} />);
         const listItem = screen.getByRole('heading', { level: 3, name: 'Sample feature' }).closest('li');
         expect(listItem).not.toHaveClass('collapsed');
     });
 
     test('should show its ID if it has a distinct one', () => {
         const props = getMinimalProps();
-        (<FeatureContainer>props.item).feature = new AugmentedIdentifierAndNameModel({Id: 'FooBar', IsGeneratedId: false, Name: 'Sample feature'});
-        render(Feature(props));
+        (props.item as FeatureContainer).feature = new AugmentedIdentifierAndNameModel({Id: 'FooBar', IsGeneratedId: false, Name: 'Sample feature'});
+        render(<Feature {...props} />);
         const idElement = screen.getByRole('note', { name: 'Unique identifier' });
         expect(idElement).toBeInTheDocument();
     });
 
     test('should not show its ID if it is not distinct', () => {
         const props = getMinimalProps();
-        (<FeatureContainer>props.item).feature = new AugmentedIdentifierAndNameModel({Id: 'FooBar', IsGeneratedId: true, Name: 'Sample feature'});
-        render(Feature(props));
+        (props.item as FeatureContainer).feature = new AugmentedIdentifierAndNameModel({Id: 'FooBar', IsGeneratedId: true, Name: 'Sample feature'});
+        render(<Feature {...props} />);
         const idElement = screen.queryByRole('note', { name: 'Unique identifier' });
         expect(idElement).not.toBeInTheDocument();
     });
@@ -49,15 +49,15 @@ describe('The feature component', () => {
     test('should not display a list of scenarios if it is collapsed', () => {
         const props = getMinimalProps();
         props.item = {...props.item, itemKey: 'abc'};
-        render(Feature(props));
-        const list = screen.queryByRole('list', { name: 'List of scenarios' });
+        render(<Feature {...props} />);
+        const list = screen.queryByRole('group', { name: 'List of scenarios' });
         expect(list).not.toBeInTheDocument();
     });
 
     test('should display a list of scenarios if it is expanded', () => {
         const props = getMinimalProps();
-        render(Feature(props));
-        const list = screen.getByRole('list', { name: 'List of scenarios' });
+        render(<Feature {...props} />);
+        const list = screen.getByRole('group', { name: 'List of scenarios' });
         expect(list).toBeInTheDocument();
     });
 
@@ -65,7 +65,7 @@ describe('The feature component', () => {
         const props = getMinimalProps();
         let clicked = false;
         props.context.toggleExpandedByKey = () => clicked = true;
-        render(Feature(props));
+        render(<Feature {...props} />);
         const listItem = screen.getByRole('button', { name: 'Sample feature' });
         listItem.click();
         expect(clicked).toBe(true);
@@ -77,16 +77,18 @@ describe('The feature component', () => {
             {
                 itemKey: 'def',
                 scenario: new AugmentedIdentifierAndNameModel({Id: '', IsGeneratedId: false, Name: 'Sample scenario 1'}),
-                performance: new AugmentedPerformanceReport({Reportables: [], Started: '', Outcome: 'Success', NamingHierarchy: []})
+                performance: new AugmentedPerformanceReport({Reportables: [], Started: '', Outcome: 'Success', NamingHierarchy: []}),
+                children: []
             },
             {
                 itemKey: 'ghi',
                 scenario: new AugmentedIdentifierAndNameModel({Id: '', IsGeneratedId: false, Name: 'Sample scenario 2'}),
-                performance: new AugmentedPerformanceReport({Reportables: [], Started: '', Outcome: 'Success', NamingHierarchy: []})
+                performance: new AugmentedPerformanceReport({Reportables: [], Started: '', Outcome: 'Success', NamingHierarchy: []}),
+                children: []
             },
         ];
-        render(Feature(props));
-        const listItems = screen.getByRole('list', { name: 'List of scenarios' }).children;
-        expect(listItems.length).toBe(2);
+        render(<Feature {...props} />);
+        const listItems = screen.getByRole('group', { name: 'List of scenarios' }).children;
+        expect(listItems).toHaveLength(2);
     });
 });

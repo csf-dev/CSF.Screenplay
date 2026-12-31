@@ -4,6 +4,7 @@ import { Feature } from "../FeatureItem";
 import { FeaturesAndScenariosDetail } from "../FeaturesAndScenariosDetail";
 import { FeaturesAndScenariosProps } from "./FeaturesAndScenariosProps";
 import { getFilteredFeatures } from "./getFilteredFeatures";
+import { handleKeyPress } from "./handleKeyPress";
 
 /**
  * Component renders a navigable/selectable tree view of Features, Scenarios and the contents of the Screenplay Performances within those scenarios.
@@ -21,7 +22,9 @@ export const FeaturesAndScenariosLister = (props : FeaturesAndScenariosProps<Fea
         <>
             <section id="featuresAndScenarios">
                 <h2>Features &amp; scenarios</h2>
-                <ul class="featureList" role="list" aria-label="List of features">
+                <ul class="featureList" role="tree"
+                    aria-label="Tree view; shows features, scenarios and their performance reports"
+                    onKeyDown={ev => handleKeyPress(ev, props.item.allScenarioContainers, props.context)}>
                     {filteredFeatures.map(x => (
                         <Feature item={x} context={props.context} featuresAndScenarios={props.item} shared={props.shared} key={x.itemKey} />
                     ))}

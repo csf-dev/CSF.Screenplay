@@ -23,8 +23,8 @@ describe('The reportable item component', () => {
             expandByKey: k => {},
             expandedKeys: new Set<string>(),
             toggleExpandedByKey: k => {},
-            selectedReportableKey: 'def',
-            setSelectedReportableKey: k => {}
+            selectedItemKey: 'def',
+            setSelectedItemKey: k => {}
         },
         featuresAndScenarios: {featuresAndScenarios: {features: {}, noFeatureScenarios: {itemKey: 'def', scenarios: []}}, summary: null as unknown as SummaryData},
         shared: {detailsPaneExpanded: false, report: null as unknown as AugmentedScreenplayReport, setDetailsPaneExpanded: () => {}, setViewMode: () => {}, showLitebox: () => {}, viewMode: 'Features and scenarios'},
@@ -40,8 +40,8 @@ describe('The reportable item component', () => {
     ])('should have a class matching its reportable kind: %s', ([kind]) => {
         const rawReportable = {...getMinimalReportable(), Kind: kind} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
+        render(<Reportable {...props} />);
+        const element = screen.getByRole('treeitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain(kind);
     })
 
@@ -49,56 +49,56 @@ describe('The reportable item component', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Reportables: [getMinimalReportable()]} as RawReportableModel;
         const props = getProps(rawReportable);
         props.context.expandedKeys.add(props.item.itemKey);
-        render(Reportable(props));
-        const element = screen.queryAllByRole('listitem', {name: 'Foo bar baz'});
+        render(<Reportable {...props} />);
+        const element = screen.queryAllByRole('treeitem', {name: 'Foo bar baz'});
         expect(element[0].classList).not.toContain('collapsed');
     })
 
     test('should have a class indicating it is collapsed if it is', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Reportables: [getMinimalReportable()]} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
+        render(<Reportable {...props} />);
+        const element = screen.getByRole('treeitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain('collapsed');
     })
 
     test('should not have a class indicating it is non-collapsible if it has children', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Reportables: [getMinimalReportable()]} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
+        render(<Reportable {...props} />);
+        const element = screen.getByRole('treeitem', {name: 'Foo bar baz'});
         expect(element.classList).not.toContain('non_collapsible');
     })
 
     test('should have a class indicating it is non-collapsible if it has no children', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
+        render(<Reportable {...props} />);
+        const element = screen.getByRole('treeitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain('non_collapsible');
     })
 
     test('should have a class indicating it is selected if it is', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel;
         const props = getProps(rawReportable);
-        props.context.selectedReportableKey = props.item.itemKey;
-        render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
+        props.context.detailItemKey = props.item.itemKey;
+        render(<Reportable {...props} />);
+        const element = screen.getByRole('treeitem', {name: 'Foo bar baz'});
         expect(element.classList).toContain('selected');
     })
 
     test('should not have a class indicating it is selected if it is not', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
-        const element = screen.getByRole('listitem', {name: 'Foo bar baz'});
+        render(<Reportable {...props} />);
+        const element = screen.getByRole('treeitem', {name: 'Foo bar baz'});
         expect(element.classList).not.toContain('selected');
     })
 
     test('should show a result if it has one', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Result: 'The result', HasResult: true} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
+        render(<Reportable {...props} />);
         const element = screen.getByRole('note', {name: 'The result of the current performable'});
         expect(element.textContent).toBe('The result');
     })
@@ -106,7 +106,7 @@ describe('The reportable item component', () => {
     test('should not show a result if it does not have one', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Result: 'The result', HasResult: false} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
+        render(<Reportable {...props} />);
         const element = screen.queryByRole('note', {name: 'The result of the current performable'});
         expect(element).not.toBeInTheDocument();
     })
@@ -114,7 +114,7 @@ describe('The reportable item component', () => {
     test('should show an error if it has one', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind, Exception: 'Oh dear'} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
+        render(<Reportable {...props} />);
         const element = screen.getByRole('note', {name: 'Error notice'});
         expect(element).toBeInTheDocument();
     })
@@ -122,7 +122,7 @@ describe('The reportable item component', () => {
     test('should not show an error if it does not have one', () => {
         const rawReportable = {...getMinimalReportable(), Kind: performableReportKind} as RawReportableModel;
         const props = getProps(rawReportable);
-        render(Reportable(props));
+        render(<Reportable {...props} />);
         const element = screen.queryByRole('note', {name: 'Error notice'});
         expect(element).not.toBeInTheDocument();
     })

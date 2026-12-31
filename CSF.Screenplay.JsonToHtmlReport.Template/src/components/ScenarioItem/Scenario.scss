@@ -41,6 +41,14 @@
     color: var(--error-text);
 }
 
+.scenario:focus {
+    outline: 0 none;
+    
+    >h4 >div {
+        outline: var(--focus-style);
+    }
+}
+
 @include breakpoints.narrow {
     .scenario {
         >h4 {

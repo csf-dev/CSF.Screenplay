@@ -24,7 +24,7 @@ describe('The reportables list component', () => {
     test('should show a reportable list item per scenario if it is expanded', () => {
         const props = getMinimalProps();
         render(ReportablesList(props));
-        const listItems = screen.getByRole('list', { name: 'List of reportable items' }).children;
+        const listItems = screen.getByRole('group', { name: 'List of reportable items' }).children;
         expect(listItems.length).toBe(2);
     });
 
@@ -34,7 +34,7 @@ describe('The reportables list component', () => {
         (<any>performance.Reportables[0]).Hidden = true;
         const props = getMinimalProps(performance);
         render(ReportablesList(props));
-        const listItems = screen.getByRole('list', { name: 'List of reportable items' }).children;
+        const listItems = screen.getByRole('group', { name: 'List of reportable items' }).children;
         expect(listItems.length).toBe(1);
     });
 
@@ -45,7 +45,7 @@ describe('The reportables list component', () => {
         const props = getMinimalProps(performance);
         props.shared.showHiddenPerformables = true;
         render(ReportablesList(props));
-        const listItems = screen.getByRole('list', { name: 'List of reportable items' }).children;
+        const listItems = screen.getByRole('group', { name: 'List of reportable items' }).children;
         expect(listItems.length).toBe(2);
     });
 });
