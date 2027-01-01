@@ -41,8 +41,9 @@ namespace CSF.Screenplay.JsonToHtmlReport
         {
             if(!ReportConverterOptionsValidator.IsValid(options.Value))
             {
-                Console.Error.WriteLine("Invalid options specified; ReportPath is mandatory.\n");
+                await Console.Error.WriteLineAsync("Invalid options specified; ReportPath is mandatory.\n");
                 var usageStatement = await UsageStatement.GetUsageStatement();
+                await Console.Error.WriteLineAsync(usageStatement);
                 lifetime.StopApplication();
                 return;
             }
@@ -50,21 +51,21 @@ namespace CSF.Screenplay.JsonToHtmlReport
             try
             {
                 await reportConverter.ConvertAsync(options.Value);
-                Console.Error.WriteLine("Conversion complete; HTML report available at {0}", options.Value.OutputPath);
+                await Console.Error.WriteLineAsync($"Conversion complete; HTML report available at {options.Value.OutputPath}");
             }
             catch(ReportNotFoundException e)
             {
-                Console.Error.WriteLine($"ERROR: {e.Message}");
+                await Console.Error.WriteLineAsync($"ERROR: {e.Message}");
                 Environment.ExitCode = 1;
             }
             catch(InvalidReportException e)
             {
-                Console.Error.WriteLine($"ERROR: {e.Message}");
+                await Console.Error.WriteLineAsync($"ERROR: {e.Message}");
                 Environment.ExitCode = 1;
             }
             catch(Exception e)
             {
-                Console.Error.WriteLine($@"ERROR: Unexpected exception!  Please report this at https://github.com/csf-dev/CSF.Screenplay/issues,
+                await Console.Error.WriteLineAsync($@"ERROR: Unexpected exception!  Please report this at https://github.com/csf-dev/CSF.Screenplay/issues,
 including the information below.\n\n{e}");
                 Environment.ExitCode = 1;
             }

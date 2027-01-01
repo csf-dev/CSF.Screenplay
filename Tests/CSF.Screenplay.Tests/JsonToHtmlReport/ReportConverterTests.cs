@@ -2,7 +2,6 @@ using System.IO;
 using System.Text;
 using CSF.Screenplay.Reporting;
 using CSF.Screenplay.ReportModel;
-using NUnit.Framework.Legacy;
 
 namespace CSF.Screenplay.JsonToHtmlReport;
 
