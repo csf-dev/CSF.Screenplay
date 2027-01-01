@@ -49,6 +49,9 @@
     <EmbeddedResource Include="template/template.html" Type="Non-Resx" WithCulture="false">
       <LogicalName>template.html</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="UsageStatement.txt" Type="Non-Resx" WithCulture="false">
+      <LogicalName>UsageStatement.txt</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
   <Target Name="PackIntoToolsDirectory" Condition="'$(TargetFramework)' == 'net462'">

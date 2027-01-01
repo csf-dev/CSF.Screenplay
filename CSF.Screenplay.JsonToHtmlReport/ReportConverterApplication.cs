@@ -39,8 +39,36 @@ namespace CSF.Screenplay.JsonToHtmlReport
         /// <returns>A task</returns>
         public async Task StartAsync(CancellationToken cancellationToken)
         {
-            await reportConverter.ConvertAsync(options.Value);
-            Console.WriteLine("Conversion complete; HTML report available at {0}", options.Value.OutputPath);
+            if(!ReportConverterOptionsValidator.IsValid(options.Value))
+            {
+                Console.Error.WriteLine("Invalid options specified; ReportPath is mandatory.\n");
+                var usageStatement = await UsageStatement.GetUsageStatement();
+                lifetime.StopApplication();
+                return;
+            }
+
+            try
+            {
+                await reportConverter.ConvertAsync(options.Value);
+                Console.Error.WriteLine("Conversion complete; HTML report available at {0}", options.Value.OutputPath);
+            }
+            catch(ReportNotFoundException e)
+            {
+                Console.Error.WriteLine($"ERROR: {e.Message}");
+                Environment.ExitCode = 1;
+            }
+            catch(InvalidReportException e)
+            {
+                Console.Error.WriteLine($"ERROR: {e.Message}");
+                Environment.ExitCode = 1;
+            }
+            catch(Exception e)
+            {
+                Console.Error.WriteLine($@"ERROR: Unexpected exception!  Please report this at https://github.com/csf-dev/CSF.Screenplay/issues,
+including the information below.\n\n{e}");
+                Environment.ExitCode = 1;
+            }
+
             lifetime.StopApplication();
         }
 
