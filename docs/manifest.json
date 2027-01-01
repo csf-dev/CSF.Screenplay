@@ -653,6 +653,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CSF.Screenplay.JsonToHtmlReport.InvalidReportException",
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.yml\" sourcestartlinenumber=\"1\">Thrown when the report JSON is invalid.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/CSF.Screenplay.JsonToHtmlReport.Program.yml",
       "output": {
         ".html": {
@@ -709,6 +723,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator",
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.yml\" sourcestartlinenumber=\"1\">A validator for instances of <xref href=\"CSF.Screenplay.JsonToHtmlReport.ReportConverterOptions\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException",
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.yml\" sourcestartlinenumber=\"1\">Thrown when the report file cannot be found.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/CSF.Screenplay.JsonToHtmlReport.ServiceRegistrations.yml",
       "output": {
         ".html": {
@@ -734,6 +776,20 @@
       "IsMRef": true,
       "Title": "CSF.Screenplay.JsonToHtmlReport.TemplateReader",
       "Summary": "<p sourcefile=\"api/CSF.Screenplay.JsonToHtmlReport.TemplateReader.yml\" sourcestartlinenumber=\"1\">Provides functionality to read the HTML template which is embedded as a resource into the current assembly.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/CSF.Screenplay.JsonToHtmlReport.UsageStatement.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/CSF.Screenplay.JsonToHtmlReport.UsageStatement.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "CSF.Screenplay.JsonToHtmlReport.UsageStatement",
+      "Summary": "<p sourcefile=\"api/CSF.Screenplay.JsonToHtmlReport.UsageStatement.yml\" sourcestartlinenumber=\"1\">A utility class which provides the usage statement for assisting users on the command line.</p>\n"
     },
     {
       "type": "ManagedReference",

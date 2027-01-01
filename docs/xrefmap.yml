@@ -1965,6 +1965,49 @@ references:
   isSpec: "True"
   fullName: CSF.Screenplay.JsonToHtmlReport.IGetsHtmlTemplate.ReadTemplate
   nameWithType: IGetsHtmlTemplate.ReadTemplate
+- uid: CSF.Screenplay.JsonToHtmlReport.InvalidReportException
+  name: InvalidReportException
+  href: api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.html
+  commentId: T:CSF.Screenplay.JsonToHtmlReport.InvalidReportException
+  fullName: CSF.Screenplay.JsonToHtmlReport.InvalidReportException
+  nameWithType: InvalidReportException
+- uid: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor
+  name: InvalidReportException()
+  href: api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.html#CSF_Screenplay_JsonToHtmlReport_InvalidReportException__ctor
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor
+  name.vb: New()
+  fullName: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.InvalidReportException()
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.New()
+  nameWithType: InvalidReportException.InvalidReportException()
+  nameWithType.vb: InvalidReportException.New()
+- uid: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor(System.String)
+  name: InvalidReportException(string)
+  href: api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.html#CSF_Screenplay_JsonToHtmlReport_InvalidReportException__ctor_System_String_
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor(System.String)
+  name.vb: New(String)
+  fullName: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.InvalidReportException(string)
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.New(String)
+  nameWithType: InvalidReportException.InvalidReportException(string)
+  nameWithType.vb: InvalidReportException.New(String)
+- uid: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor(System.String,System.Exception)
+  name: InvalidReportException(string, Exception)
+  href: api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.html#CSF_Screenplay_JsonToHtmlReport_InvalidReportException__ctor_System_String_System_Exception_
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor(System.String,System.Exception)
+  name.vb: New(String, Exception)
+  fullName: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.InvalidReportException(string, System.Exception)
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.New(String, System.Exception)
+  nameWithType: InvalidReportException.InvalidReportException(string, Exception)
+  nameWithType.vb: InvalidReportException.New(String, Exception)
+- uid: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor*
+  name: InvalidReportException
+  href: api/CSF.Screenplay.JsonToHtmlReport.InvalidReportException.html#CSF_Screenplay_JsonToHtmlReport_InvalidReportException__ctor_
+  commentId: Overload:CSF.Screenplay.JsonToHtmlReport.InvalidReportException.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.InvalidReportException
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.InvalidReportException.New
+  nameWithType: InvalidReportException.InvalidReportException
+  nameWithType.vb: InvalidReportException.New
 - uid: CSF.Screenplay.JsonToHtmlReport.Program
   name: Program
   href: api/CSF.Screenplay.JsonToHtmlReport.Program.html
@@ -2160,6 +2203,68 @@ references:
   isSpec: "True"
   fullName: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptions.ShouldEmbedAllFileTypes
   nameWithType: ReportConverterOptions.ShouldEmbedAllFileTypes
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator
+  name: ReportConverterOptionsValidator
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.html
+  commentId: T:CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator
+  nameWithType: ReportConverterOptionsValidator
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.IsValid(CSF.Screenplay.JsonToHtmlReport.ReportConverterOptions)
+  name: IsValid(ReportConverterOptions)
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.html#CSF_Screenplay_JsonToHtmlReport_ReportConverterOptionsValidator_IsValid_CSF_Screenplay_JsonToHtmlReport_ReportConverterOptions_
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.IsValid(CSF.Screenplay.JsonToHtmlReport.ReportConverterOptions)
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.IsValid(CSF.Screenplay.JsonToHtmlReport.ReportConverterOptions)
+  nameWithType: ReportConverterOptionsValidator.IsValid(ReportConverterOptions)
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.IsValid*
+  name: IsValid
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.html#CSF_Screenplay_JsonToHtmlReport_ReportConverterOptionsValidator_IsValid_
+  commentId: Overload:CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.IsValid
+  isSpec: "True"
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportConverterOptionsValidator.IsValid
+  nameWithType: ReportConverterOptionsValidator.IsValid
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException
+  name: ReportNotFoundException
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.html
+  commentId: T:CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException
+  nameWithType: ReportNotFoundException
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor
+  name: ReportNotFoundException()
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.html#CSF_Screenplay_JsonToHtmlReport_ReportNotFoundException__ctor
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor
+  name.vb: New()
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.ReportNotFoundException()
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.New()
+  nameWithType: ReportNotFoundException.ReportNotFoundException()
+  nameWithType.vb: ReportNotFoundException.New()
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor(System.String)
+  name: ReportNotFoundException(string)
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.html#CSF_Screenplay_JsonToHtmlReport_ReportNotFoundException__ctor_System_String_
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor(System.String)
+  name.vb: New(String)
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.ReportNotFoundException(string)
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.New(String)
+  nameWithType: ReportNotFoundException.ReportNotFoundException(string)
+  nameWithType.vb: ReportNotFoundException.New(String)
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor(System.String,System.Exception)
+  name: ReportNotFoundException(string, Exception)
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.html#CSF_Screenplay_JsonToHtmlReport_ReportNotFoundException__ctor_System_String_System_Exception_
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor(System.String,System.Exception)
+  name.vb: New(String, Exception)
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.ReportNotFoundException(string, System.Exception)
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.New(String, System.Exception)
+  nameWithType: ReportNotFoundException.ReportNotFoundException(string, Exception)
+  nameWithType.vb: ReportNotFoundException.New(String, Exception)
+- uid: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor*
+  name: ReportNotFoundException
+  href: api/CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.html#CSF_Screenplay_JsonToHtmlReport_ReportNotFoundException__ctor_
+  commentId: Overload:CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.ReportNotFoundException
+  fullName.vb: CSF.Screenplay.JsonToHtmlReport.ReportNotFoundException.New
+  nameWithType: ReportNotFoundException.ReportNotFoundException
+  nameWithType.vb: ReportNotFoundException.New
 - uid: CSF.Screenplay.JsonToHtmlReport.ServiceRegistrations
   name: ServiceRegistrations
   href: api/CSF.Screenplay.JsonToHtmlReport.ServiceRegistrations.html
@@ -2198,6 +2303,25 @@ references:
   isSpec: "True"
   fullName: CSF.Screenplay.JsonToHtmlReport.TemplateReader.ReadTemplate
   nameWithType: TemplateReader.ReadTemplate
+- uid: CSF.Screenplay.JsonToHtmlReport.UsageStatement
+  name: UsageStatement
+  href: api/CSF.Screenplay.JsonToHtmlReport.UsageStatement.html
+  commentId: T:CSF.Screenplay.JsonToHtmlReport.UsageStatement
+  fullName: CSF.Screenplay.JsonToHtmlReport.UsageStatement
+  nameWithType: UsageStatement
+- uid: CSF.Screenplay.JsonToHtmlReport.UsageStatement.GetUsageStatement
+  name: GetUsageStatement()
+  href: api/CSF.Screenplay.JsonToHtmlReport.UsageStatement.html#CSF_Screenplay_JsonToHtmlReport_UsageStatement_GetUsageStatement
+  commentId: M:CSF.Screenplay.JsonToHtmlReport.UsageStatement.GetUsageStatement
+  fullName: CSF.Screenplay.JsonToHtmlReport.UsageStatement.GetUsageStatement()
+  nameWithType: UsageStatement.GetUsageStatement()
+- uid: CSF.Screenplay.JsonToHtmlReport.UsageStatement.GetUsageStatement*
+  name: GetUsageStatement
+  href: api/CSF.Screenplay.JsonToHtmlReport.UsageStatement.html#CSF_Screenplay_JsonToHtmlReport_UsageStatement_GetUsageStatement_
+  commentId: Overload:CSF.Screenplay.JsonToHtmlReport.UsageStatement.GetUsageStatement
+  isSpec: "True"
+  fullName: CSF.Screenplay.JsonToHtmlReport.UsageStatement.GetUsageStatement
+  nameWithType: UsageStatement.GetUsageStatement
 - uid: CSF.Screenplay.ObjectContainerExtensions
   name: ObjectContainerExtensions
   href: api/CSF.Screenplay.ObjectContainerExtensions.html
