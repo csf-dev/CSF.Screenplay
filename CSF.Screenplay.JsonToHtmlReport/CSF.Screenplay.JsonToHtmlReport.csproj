@@ -4,15 +4,31 @@
   <Import Project="..\Tools\PackageReadmes.props" />
 
   <PropertyGroup>
-    <TargetFrameworks Condition="'$(TargetFrameworks)' == ''">net462;netstandard2.0;net6.0;net10.0</TargetFrameworks>
+    <SupportedDotnetTfms>net8.0;net10.0</SupportedDotnetTfms>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PackAsDotnetTool)' == 'true'">
+    <TargetFrameworks>$(SupportedDotnetTfms)</TargetFrameworks>
+    <PackageId>CSF.Screenplay.JsonToHtmlReport.Tool</PackageId>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>screenplay-jsontohtml</ToolCommandName>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PackAsDotnetTool)' != 'true'">
+    <TargetFrameworks Condition="'$(TargetFrameworks)' == ''">net462;netstandard2.0;$(SupportedDotnetTfms)</TargetFrameworks>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackIntoToolsDirectory</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PackAsDotnetTool)' != 'true'">
+    <None Remove="README.md" />
+    <None Include="README.nontool.md" Pack="true" PackagePath="\README.md" />
+  </ItemGroup>
+
+  <PropertyGroup>
     <OutputType Condition="'$(TargetFramework)' != 'netstandard2.0'">Exe</OutputType>
     <OutputType Condition="'$(TargetFramework)' == 'netstandard2.0'">Library</OutputType>
-    <NoWarn>NU1903,NU1902</NoWarn>
     <RootNamespace>CSF.Screenplay.JsonToHtmlReport</RootNamespace>
     <DocumentationFile>$(MSBuildProjectDirectory)\bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
-    <!-- It's true that netcoreapp3.1 is already long out of support and net6.0 will be soon, but these are only here for backwards compatibility.
-         This project is multi-targeted and includes up-to-date TFMs -->
-    <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <Description>A tool which produces human-readable HTML-format reports from the JSON-format reports created by CSF.Screenplay</Description>
   </PropertyGroup>
 
@@ -33,6 +49,15 @@
     <EmbeddedResource Include="template/template.html" Type="Non-Resx" WithCulture="false">
       <LogicalName>template.html</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="UsageStatement.txt" Type="Non-Resx" WithCulture="false">
+      <LogicalName>UsageStatement.txt</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
+
+  <Target Name="PackIntoToolsDirectory" Condition="'$(TargetFramework)' == 'net462'">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(OutputPath)**\*" PackagePath="tools\$(TargetFramework)\%(RecursiveDir)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

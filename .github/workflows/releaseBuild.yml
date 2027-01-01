@@ -33,7 +33,9 @@ jobs:
         uses: ./.github/actions/restore-dependencies
       - name: Build CI version
         if: ${{ github.event_name == 'workflow_run' }}
-        run: dotnet pack -p:VersionSuffix=ci.${{ github.run_number }} -o packages
+        run: |
+          dotnet pack -p:VersionSuffix=ci.${{ github.run_number }} -o packages
+          dotnet pack CSF.Screenplay.JsonToHtmlReport -p:PackAsDotnetTool=true -p:VersionSuffix=ci.${{ github.run_number }} -o packages
       - name: Get semantic tag version
         if: ${{ github.event_name == 'push' }}
         id: get_version
@@ -43,7 +45,9 @@ jobs:
         shell: bash
       - name: Build tagged version
         if: ${{ github.event_name == 'push' }}
-        run: dotnet pack -p:Version=${{ steps.get_version.outputs.name }} -o packages
+        run: |
+          dotnet pack -p:Version=${{ steps.get_version.outputs.name }} -o packages
+          dotnet pack CSF.Screenplay.JsonToHtmlReport -p:PackAsDotnetTool=true -p:Version=${{ steps.get_version.outputs.name }} -o packages
       - name: Upload build result artifacts
         uses: actions/upload-artifact@v7
         with:

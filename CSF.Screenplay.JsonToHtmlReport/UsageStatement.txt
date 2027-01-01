@@ -1,0 +1,35 @@
+JSON to HTML Screenplay report converter
+----------------------------------------
+
+This utility reads a JSON-format Screenplay report and produces an interactive, human-readable HTML report
+file from it.  By default, this includes embedding the report's asset files into the HTML output. Because
+HTML format reports are typically read 'offline' as local documents, rather than over the Internet, they are
+most useful when they are self-contained and do not have dependencies upon external files.
+
+Usage (as a .NET tool):
+
+    screenplay-jsontohtml --ReportPath "path\to\the\JSON\report\file.json" [options]
+
+Options:
+
+    --ReportPath    (mandatory)     Specifies the path to the Screenplay JSON report file to be converted.
+
+    --OutputPath                    Specifies the path at which the converted report will be saved.
+
+                                    Defaults to 'ScreenplayReport.html' if omitted.
+    
+    --EmbeddedFileSizeThresholdKb   Specifies a threshold (in Kilobytes) for asset files to be embedded into
+                                    the generated HTML file.  Files larger than this threshold, or whose
+                                    extension does not appear within --EmbeddedFileExtensions, will be
+                                    retained as external files. Those which are equal or smaller will be
+                                    embedded into the report if their extension is allowed.
+
+                                    Defaults to 500 if omitted.
+
+    --EmbeddedFileExtensions        Specifies a comma-separated list of file extensions of asset files which
+                                    may be embedded into the generated HTML file. Asset files are embedded
+                                    into the report if their extension is listed here, and they are of an
+                                    appropriate size, according to --EmbeddedFileSizeThresholdKb.
+
+                                    Defaults to 'jpg,jpeg,png,gif,webp,svg,mp4,mov,avi,wmv,mkv,webm' if
+                                    omitted.

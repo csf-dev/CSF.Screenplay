@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading.Tasks;
 using CSF.Screenplay.ReportModel;
 using CSF.Screenplay.Reporting;
+using System.Text.Json;
 
 namespace CSF.Screenplay.JsonToHtmlReport
 {
@@ -29,8 +30,31 @@ namespace CSF.Screenplay.JsonToHtmlReport
 
         async Task<ScreenplayReport> ReadReport(string path)
         {
-            using (var stream = File.OpenRead(path))
-                return await reportReader.DeserializeAsync(stream).ConfigureAwait(false);
+            try
+            {
+                using (var stream = File.OpenRead(path))
+                    return await reportReader.DeserializeAsync(stream).ConfigureAwait(false);
+            }
+            catch(FileNotFoundException e)
+            {
+                throw new ReportNotFoundException($"The report JSON file at {path} could not be found", e);
+            }
+            catch(DirectoryNotFoundException e)
+            {
+                throw new ReportNotFoundException($"A part of the directory path {Path.GetDirectoryName(path)} could not be found", e);
+            }
+            catch(PathTooLongException e)
+            {
+                throw new ReportNotFoundException($"The path {path} is too long and cannot be traversed", e);
+            }
+            catch(UnauthorizedAccessException e)
+            {
+                throw new ReportNotFoundException($"You do not have appropriate file system permissions to the report at {path}", e);
+            }
+            catch(JsonException e)
+            {
+                throw new InvalidReportException($"The report at {path} contains invalid JSON or is unsupported by this version of the converter tool", e);
+            }
         }
 
         async Task<string> GetModifiedReportJsonAsync(ScreenplayReport report)

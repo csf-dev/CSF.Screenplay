@@ -31,6 +31,15 @@
 		},
 		{
 			"group": {
+				"kind": "build"
+			},
+			"command": "dotnet",
+			"args": ["pack", "CSF.Screenplay.JsonToHtmlReport", "-o", "packages", "-p:PackAsDotnetTool=true"],
+			"problemMatcher": [],
+			"label": "dotnet: pack (PackAsDotnetTool=true)"
+		},
+		{
+			"group": {
 				"kind": "none"
 			},
 			"command": "dotnet",
