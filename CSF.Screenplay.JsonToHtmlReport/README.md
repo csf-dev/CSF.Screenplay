@@ -13,7 +13,7 @@ dotnet tool install --global screenplay-jsontohtml
 You may then use it as [a **dotnet tool**]:
 
 ```txt
-screenplay-jsontohtml --ReportPath "path\to\the\JSON\report\file"
+screenplay-jsontohtml --ReportPath "path\to\the\JSON\report\file.json"
 ```
 
 [Screenplay Report]: https://csf-dev.github.io/CSF.Screenplay/docs/GettingReports.html
