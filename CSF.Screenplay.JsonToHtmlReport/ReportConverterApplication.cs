@@ -44,6 +44,7 @@ namespace CSF.Screenplay.JsonToHtmlReport
                 await Console.Error.WriteLineAsync("Invalid options specified; ReportPath is mandatory.\n");
                 var usageStatement = await UsageStatement.GetUsageStatement();
                 await Console.Error.WriteLineAsync(usageStatement);
+                Environment.ExitCode = 1;
                 lifetime.StopApplication();
                 return;
             }
